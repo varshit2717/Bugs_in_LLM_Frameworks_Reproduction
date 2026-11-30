@@ -1,0 +1,21 @@
+﻿EV ID,Test,Role,Buggy,Fixed,Evidence,Evidence source
+EV-01,test_ev01_t1_dict_json_equivalence,Relation,FAIL,PASS,TypeError: nonempty dict passed to json.loads,Pasted text(20261110-010855).txt; Pasted text(20261110-011731).txt
+EV-01,test_ev01_t2_empty_argument_equivalence,Relation,PASS,PASS,Empty dict and empty JSON both accepted,Pasted text(20261110-010855).txt; Pasted text(20261110-011731).txt
+EV-01,test_ev01_t3_nested_argument_equivalence,Relation,FAIL,PASS,TypeError: nested dict passed to json.loads,Pasted text(20261110-010855).txt; Pasted text(20261110-011731).txt
+EV-01,test_ev01_t4_valid_json_control,Control,PASS,PASS,Valid JSON parsed,Pasted text(20261110-010855).txt; Pasted text(20261110-011731).txt
+EV-02,test_ev02_t1_multi_agent_state_isolation,Relation,FAIL,PASS,Initial state mutation / leakage,Pasted text(20261110-235403).txt
+EV-02,test_ev02_t2_nested_dictionary_isolation,Relation,FAIL,PASS,Nested dictionary mutation,Pasted text(20261110-235403).txt
+EV-02,test_ev02_t3_nested_list_isolation,Relation,FAIL,PASS,Nested list mutation,Pasted text(20261110-235403).txt
+EV-02,test_ev02_t4_scalar_state_control,Control,PASS,PASS,Scalar isolation passed,Pasted text(20261110-235403).txt
+EV-03,test_ev03_t1_ellipsis_list,Relation,FAIL,PASS,Returned [Ellipsis] instead of None,EV-03 terminal logs in conversation
+EV-03,test_ev03_t2_non_serializable_dictionary,Relation,FAIL,PASS,Returned dictionary containing Ellipsis,EV-03 terminal logs in conversation
+EV-03,test_ev03_t3_rendering_fallback,Relation,FAIL,PASS,TypeError: ellipsis not JSON serializable,EV-03 terminal logs in conversation
+EV-03,test_ev03_t4_valid_json_control,Control,PASS,PASS,Valid JSON formatted,EV-03 terminal logs in conversation
+EV-04,test_ev04_t1_nested_schema_equivalence,Relation,FAIL,PASS,integer instead of array,Pasted text(20261114-233026).txt
+EV-04,test_ev04_t2_argument_reconstruction,Relation,FAIL,PASS,ValidationError for valid nested arguments,Pasted text(20261114-233026).txt
+EV-04,test_ev04_t3_flattened_arguments_rejected,Relation,FAIL,PASS,Invalid flat input accepted,Pasted text(20261114-233026).txt
+EV-04,test_ev04_t4_scalar_variadic_control,Control,PASS,PASS,Scalar variadic valid,Pasted text(20261114-233026).txt
+EV-05,test_ev05_t1_string_default_equivalence,Relation,FAIL,PASS,FieldInfo instead of Berlin,Pasted text(20261115-031810).txt
+EV-05,test_ev05_t2_multiple_defaults,Relation,FAIL,PASS,TypeError multiplying FieldInfo values,Pasted text(20261115-031810).txt
+EV-05,test_ev05_t3_async_default_equivalence,Relation,FAIL,PASS,FieldInfo instead of ready,Pasted text(20261115-031810).txt
+EV-05,test_ev05_t4_explicit_override_control,Control,PASS,PASS,Explicit override preserved,Pasted text(20261115-031810).txt

@@ -1,0 +1,6 @@
+﻿Experiment,Case_ID,Payload_Depth,Expected_Depth,Buggy_Source_Depth,Buggy_Model_Completed,Buggy_Observed_Depth,Buggy_Typed_Nodes_Valid,Buggy_Outcome,Buggy_Relation_Status,Fixed_Source_Depth,Fixed_Model_Completed,Fixed_Observed_Depth,Fixed_Typed_Nodes_Valid,Fixed_Outcome,Fixed_Relation_Status
+PV05,R2_depth_1,1,1,1,False,,,Failed,Not_Evaluable,1,True,1,True,Passed,Satisfied
+PV05,R2_depth_2,2,2,2,False,,,Failed,Not_Evaluable,2,True,2,True,Passed,Satisfied
+PV05,R2_depth_3,3,3,3,False,,,Failed,Not_Evaluable,3,True,3,True,Passed,Satisfied
+PV05,R2_depth_5,5,5,5,False,,,Failed,Not_Evaluable,5,True,5,True,Passed,Satisfied
+PV05,R2_depth_10,10,10,10,False,,,Failed,Not_Evaluable,10,True,10,True,Passed,Satisfied

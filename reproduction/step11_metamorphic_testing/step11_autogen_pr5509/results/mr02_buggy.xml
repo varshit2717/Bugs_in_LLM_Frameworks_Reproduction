@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="1.069" timestamp="2026-11-07T14:39:13.249889-05:00" hostname="Varshit"><testcase classname="test_mr02_autogen" name="test_empty_ids_preserve_result_association_after_permutation[order0]" time="0.024"><failure message="AssertionError: MR-02 violated: request order ('alpha', 'beta', 'gamma'); actual summary ['result:alpha', 'result:alpha', 'result:alpha']; expected correctly matched results ['result:alpha', 'result:beta', 'result:gamma']&#10;assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']&#10;  &#10;  At index 1 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:alpha#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:beta#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  &#10;[+6 more lines; full report in element text]">order = ('alpha', 'beta', 'gamma')
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('order', [
+        ('alpha', 'beta', 'gamma'),
+        ('gamma', 'alpha', 'beta'),
+        ('beta', 'gamma', 'alpha'),
+    ])
+    async def test_empty_ids_preserve_result_association_after_permutation(order):
+        # Controlled LLM output: distinct requests, identical empty call IDs.
+        calls = [
+            FunctionCall(id='', name='distinct_tool', arguments=json.dumps({'input': item}))
+            for item in order
+        ]
+        client = ReplayChatCompletionClient([
+            CreateResult(
+                content=calls,
+                finish_reason='function_calls',
+                usage=RequestUsage(prompt_tokens=1, completion_tokens=1),
+                cached=False,
+            )
+        ])
+        client._model_info['function_calling'] = True  # historical replay client property
+        agent = AssistantAgent('mr02_assistant', model_client=client, tools=[distinct_tool])
+        run = await agent.run(task='execute all independent tool requests')
+        summaries = [m for m in run.messages if isinstance(m, ToolCallSummaryMessage)]
+        execution = [m for m in run.messages if isinstance(m, ToolCallExecutionEvent)]
+        assert len(summaries) == 1, 'Expected one summary message'
+        assert len(execution) == 1, 'Expected one tool execution event'
+    
+        actual = summaries[0].content.splitlines()
+        expected = [f'result:{item}' for item in order]
+&gt;       assert actual == expected, (
+            f'MR-02 violated: request order {order}; actual summary {actual}; '
+            f'expected correctly matched results {expected}'
+        )
+E       AssertionError: MR-02 violated: request order ('alpha', 'beta', 'gamma'); actual summary ['result:alpha', 'result:alpha', 'result:alpha']; expected correctly matched results ['result:alpha', 'result:beta', 'result:gamma']
+E       assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']
+E         
+E         At index 1 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:alpha#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:beta#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[90m #x1B[39;49;00m [#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[90m #x1B[39;49;00m     'result:alpha',#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[91m-     'result:beta',#x1B[39;49;00m#x1B[90m#x1B[39;49;00m...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr02_autogen.py:53: AssertionError</failure></testcase><testcase classname="test_mr02_autogen" name="test_empty_ids_preserve_result_association_after_permutation[order1]" time="0.003"><failure message="AssertionError: MR-02 violated: request order ('gamma', 'alpha', 'beta'); actual summary ['result:gamma', 'result:gamma', 'result:gamma']; expected correctly matched results ['result:gamma', 'result:alpha', 'result:beta']&#10;assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']&#10;  &#10;  At index 1 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:gamma#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:alpha#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  &#10;[+6 more lines; full report in element text]">order = ('gamma', 'alpha', 'beta')
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('order', [
+        ('alpha', 'beta', 'gamma'),
+        ('gamma', 'alpha', 'beta'),
+        ('beta', 'gamma', 'alpha'),
+    ])
+    async def test_empty_ids_preserve_result_association_after_permutation(order):
+        # Controlled LLM output: distinct requests, identical empty call IDs.
+        calls = [
+            FunctionCall(id='', name='distinct_tool', arguments=json.dumps({'input': item}))
+            for item in order
+        ]
+        client = ReplayChatCompletionClient([
+            CreateResult(
+                content=calls,
+                finish_reason='function_calls',
+                usage=RequestUsage(prompt_tokens=1, completion_tokens=1),
+                cached=False,
+            )
+        ])
+        client._model_info['function_calling'] = True  # historical replay client property
+        agent = AssistantAgent('mr02_assistant', model_client=client, tools=[distinct_tool])
+        run = await agent.run(task='execute all independent tool requests')
+        summaries = [m for m in run.messages if isinstance(m, ToolCallSummaryMessage)]
+        execution = [m for m in run.messages if isinstance(m, ToolCallExecutionEvent)]
+        assert len(summaries) == 1, 'Expected one summary message'
+        assert len(execution) == 1, 'Expected one tool execution event'
+    
+        actual = summaries[0].content.splitlines()
+        expected = [f'result:{item}' for item in order]
+&gt;       assert actual == expected, (
+            f'MR-02 violated: request order {order}; actual summary {actual}; '
+            f'expected correctly matched results {expected}'
+        )
+E       AssertionError: MR-02 violated: request order ('gamma', 'alpha', 'beta'); actual summary ['result:gamma', 'result:gamma', 'result:gamma']; expected correctly matched results ['result:gamma', 'result:alpha', 'result:beta']
+E       assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']
+E         
+E         At index 1 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:gamma#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:alpha#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[90m #x1B[39;49;00m [#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[90m #x1B[39;49;00m     'result:gamma',#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[91m-     'result:alpha',#x1B[39;49;00m#x1B[90m#x1B[39;49;00m...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr02_autogen.py:53: AssertionError</failure></testcase><testcase classname="test_mr02_autogen" name="test_empty_ids_preserve_result_association_after_permutation[order2]" time="0.003"><failure message="AssertionError: MR-02 violated: request order ('beta', 'gamma', 'alpha'); actual summary ['result:beta', 'result:beta', 'result:beta']; expected correctly matched results ['result:beta', 'result:gamma', 'result:alpha']&#10;assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']&#10;  &#10;  At index 1 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:beta#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:gamma#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  &#10;[+6 more lines; full report in element text]">order = ('beta', 'gamma', 'alpha')
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('order', [
+        ('alpha', 'beta', 'gamma'),
+        ('gamma', 'alpha', 'beta'),
+        ('beta', 'gamma', 'alpha'),
+    ])
+    async def test_empty_ids_preserve_result_association_after_permutation(order):
+        # Controlled LLM output: distinct requests, identical empty call IDs.
+        calls = [
+            FunctionCall(id='', name='distinct_tool', arguments=json.dumps({'input': item}))
+            for item in order
+        ]
+        client = ReplayChatCompletionClient([
+            CreateResult(
+                content=calls,
+                finish_reason='function_calls',
+                usage=RequestUsage(prompt_tokens=1, completion_tokens=1),
+                cached=False,
+            )
+        ])
+        client._model_info['function_calling'] = True  # historical replay client property
+        agent = AssistantAgent('mr02_assistant', model_client=client, tools=[distinct_tool])
+        run = await agent.run(task='execute all independent tool requests')
+        summaries = [m for m in run.messages if isinstance(m, ToolCallSummaryMessage)]
+        execution = [m for m in run.messages if isinstance(m, ToolCallExecutionEvent)]
+        assert len(summaries) == 1, 'Expected one summary message'
+        assert len(execution) == 1, 'Expected one tool execution event'
+    
+        actual = summaries[0].content.splitlines()
+        expected = [f'result:{item}' for item in order]
+&gt;       assert actual == expected, (
+            f'MR-02 violated: request order {order}; actual summary {actual}; '
+            f'expected correctly matched results {expected}'
+        )
+E       AssertionError: MR-02 violated: request order ('beta', 'gamma', 'alpha'); actual summary ['result:beta', 'result:beta', 'result:beta']; expected correctly matched results ['result:beta', 'result:gamma', 'result:alpha']
+E       assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']
+E         
+E         At index 1 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:beta#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mresult:gamma#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[90m #x1B[39;49;00m [#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[90m #x1B[39;49;00m     'result:beta',#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[91m-     'result:gamma',#x1B[39;49;00m#x1B[90m#x1B[39;49;00m...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr02_autogen.py:53: AssertionError</failure></testcase><testcase classname="test_mr02_autogen" name="test_record_imported_autogen_modules" time="0.000" /></testsuite></testsuites>

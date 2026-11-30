@@ -1,0 +1,29 @@
+{
+  "Run_ID": "20261115_180523_680334",
+  "Platform": "Windows-10-10.0.26300-SP0",
+  "Controller_Python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "Measured_Repetitions": 1,
+  "Warmup_Repetitions": 1,
+  "Experiments": [
+    "MR01"
+  ],
+  "Expected_Measured_Executions": 4,
+  "Expected_Warmup_Executions": 4,
+  "Completion_Status": "Completed",
+  "Environments": [
+    {
+      "Defect": "MR01",
+      "Revision": "buggy",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\.venv_mr\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\historical\\buggy\\llama-index-integrations\\vector_stores\\llama-index-vector-stores-qdrant\\llama_index\\vector_stores\\qdrant\\__init__.py"
+    },
+    {
+      "Defect": "MR01",
+      "Revision": "fixed",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\.venv_mr\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\historical\\fixed\\llama-index-integrations\\vector_stores\\llama-index-vector-stores-qdrant\\llama_index\\vector_stores\\qdrant\\__init__.py"
+    }
+  ]
+}

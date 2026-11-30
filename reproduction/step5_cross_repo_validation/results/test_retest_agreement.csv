@@ -1,0 +1,5 @@
+﻿Dimension,Compared_PRs,Agreements,Exact_Agreement_Percent,Cohens_Kappa
+Bug_Status,100,97,97.0,0.9368
+Root_Cause,63,57,90.48,0.843
+Symptom,63,49,77.78,0.6604
+Component,63,56,88.89,0.8343

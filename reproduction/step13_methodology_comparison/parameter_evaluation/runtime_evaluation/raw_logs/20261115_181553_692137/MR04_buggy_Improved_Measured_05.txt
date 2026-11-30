@@ -1,0 +1,202 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+________________________ test_mr04_v2_r1_explicit_zero ________________________
+
+source_result = {'history': [{'role': 'user', 'content': 'existing-message'}], 'history_length': 1, 'list_count': 1, 'create_count': 1, ...}
+
+    @pytest.mark.asyncio
+    async def test_mr04_v2_r1_explicit_zero(
+        source_result,
+    ):
+    
+>       await verify_zero_transformation(
+            source_result,
+            "explicit_zero",
+        )
+
+improved_metamorphic_tests\test_mr04_v2_history_relation.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_result = {'history': [{'role': 'user', 'content': 'existing-message'}], 'history_length': 1, 'list_count': 1, 'create_count': 1, ...}
+mode = 'explicit_zero'
+
+    async def verify_zero_transformation(
+        source_result,
+        mode,
+    ):
+    
+        followup = await observe_history(mode)
+    
+        # Source validity checks.
+    
+        assert source_result["history_length"] == 1
+    
+        assert source_result["history"][0][
+            "content"
+        ] == "existing-message"
+    
+        assert source_result["list_count"] == 1
+    
+        assert source_result["create_count"] == 1
+    
+        assert source_result["session_id"] == (
+            "mr04-session-id"
+        )
+    
+        assert source_result["list_args"].kwargs == {
+            "conversation_id": "mr04-session-id",
+            "limit": 1,
+            "order": "desc",
+        }
+    
+        # MR-1: History reduction under
+        # a positive-to-zero limit transformation.
+    
+>       assert followup["history"] == (
+            source_result["history"][:0]
+        ), (
+            f"BUG: zero limit did not eliminate "
+            f"source history for {mode}"
+        )
+E       AssertionError: BUG: zero limit did not eliminate source history for explicit_zero
+E       assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr04_v2_history_relation.py:175: AssertionError
+________________________ test_mr04_v2_r2_settings_zero ________________________
+
+source_result = {'history': [{'role': 'user', 'content': 'existing-message'}], 'history_length': 1, 'list_count': 1, 'create_count': 1, ...}
+
+    @pytest.mark.asyncio
+    async def test_mr04_v2_r2_settings_zero(
+        source_result,
+    ):
+    
+>       await verify_zero_transformation(
+            source_result,
+            "settings_zero",
+        )
+
+improved_metamorphic_tests\test_mr04_v2_history_relation.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_result = {'history': [{'role': 'user', 'content': 'existing-message'}], 'history_length': 1, 'list_count': 1, 'create_count': 1, ...}
+mode = 'settings_zero'
+
+    async def verify_zero_transformation(
+        source_result,
+        mode,
+    ):
+    
+        followup = await observe_history(mode)
+    
+        # Source validity checks.
+    
+        assert source_result["history_length"] == 1
+    
+        assert source_result["history"][0][
+            "content"
+        ] == "existing-message"
+    
+        assert source_result["list_count"] == 1
+    
+        assert source_result["create_count"] == 1
+    
+        assert source_result["session_id"] == (
+            "mr04-session-id"
+        )
+    
+        assert source_result["list_args"].kwargs == {
+            "conversation_id": "mr04-session-id",
+            "limit": 1,
+            "order": "desc",
+        }
+    
+        # MR-1: History reduction under
+        # a positive-to-zero limit transformation.
+    
+>       assert followup["history"] == (
+            source_result["history"][:0]
+        ), (
+            f"BUG: zero limit did not eliminate "
+            f"source history for {mode}"
+        )
+E       AssertionError: BUG: zero limit did not eliminate source history for settings_zero
+E       assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr04_v2_history_relation.py:175: AssertionError
+________________________ test_mr04_v2_r3_override_zero ________________________
+
+source_result = {'history': [{'role': 'user', 'content': 'existing-message'}], 'history_length': 1, 'list_count': 1, 'create_count': 1, ...}
+
+    @pytest.mark.asyncio
+    async def test_mr04_v2_r3_override_zero(
+        source_result,
+    ):
+    
+>       await verify_zero_transformation(
+            source_result,
+            "override_zero",
+        )
+
+improved_metamorphic_tests\test_mr04_v2_history_relation.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_result = {'history': [{'role': 'user', 'content': 'existing-message'}], 'history_length': 1, 'list_count': 1, 'create_count': 1, ...}
+mode = 'override_zero'
+
+    async def verify_zero_transformation(
+        source_result,
+        mode,
+    ):
+    
+        followup = await observe_history(mode)
+    
+        # Source validity checks.
+    
+        assert source_result["history_length"] == 1
+    
+        assert source_result["history"][0][
+            "content"
+        ] == "existing-message"
+    
+        assert source_result["list_count"] == 1
+    
+        assert source_result["create_count"] == 1
+    
+        assert source_result["session_id"] == (
+            "mr04-session-id"
+        )
+    
+        assert source_result["list_args"].kwargs == {
+            "conversation_id": "mr04-session-id",
+            "limit": 1,
+            "order": "desc",
+        }
+    
+        # MR-1: History reduction under
+        # a positive-to-zero limit transformation.
+    
+>       assert followup["history"] == (
+            source_result["history"][:0]
+        ), (
+            f"BUG: zero limit did not eliminate "
+            f"source history for {mode}"
+        )
+E       AssertionError: BUG: zero limit did not eliminate source history for override_zero
+E       assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr04_v2_history_relation.py:175: AssertionError
+=========================== short test summary info ===========================
+FAILED improved_metamorphic_tests/test_mr04_v2_history_relation.py::test_mr04_v2_r1_explicit_zero
+FAILED improved_metamorphic_tests/test_mr04_v2_history_relation.py::test_mr04_v2_r2_settings_zero
+FAILED improved_metamorphic_tests/test_mr04_v2_history_relation.py::test_mr04_v2_r3_override_zero
+3 failed in 1.83s

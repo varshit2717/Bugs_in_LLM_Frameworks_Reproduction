@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.290" timestamp="2026-11-15T18:06:52.634303-05:00" hostname="Varshit"><testcase classname="improved_metamorphic_tests.test_mr03_v2_context_relation" name="test_mr03_v2_r1_buffer_increment_3" time="0.001"><failure message="AssertionError: BUG: source context type was not preserved&#10;assert &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt; is BufferedChatCompletionContext">source_result = (ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_c...t', config={}), &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt;)
+
+    def test_mr03_v2_r1_buffer_increment_3(
+        source_result,
+    ):
+    
+&gt;       verify_transformation(
+            source_result,
+            delta=3,
+        )
+
+improved_metamorphic_tests\test_mr03_v2_context_relation.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_result = (ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_c...t', config={}), &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt;)
+delta = 3
+
+    def verify_transformation(
+        source_result,
+        delta,
+    ):
+    
+        (
+            source_original,
+            source_restored,
+            source_type,
+        ) = source_result
+    
+        followup_size = (
+            SOURCE_BUFFER_SIZE + delta
+        )
+    
+        (
+            followup_original,
+            followup_restored,
+            followup_type,
+        ) = restore_context(
+            followup_size
+        )
+    
+        # Source validity checks.
+        # Prevent vacuous equality when both
+        # contexts are incorrectly discarded.
+    
+&gt;       assert source_type is (
+            BufferedChatCompletionContext
+        ), (
+            "BUG: source context type was not preserved"
+        )
+E       AssertionError: BUG: source context type was not preserved
+E       assert &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt; is BufferedChatCompletionContext
+
+improved_metamorphic_tests\test_mr03_v2_context_relation.py:109: AssertionError</failure></testcase><testcase classname="improved_metamorphic_tests.test_mr03_v2_context_relation" name="test_mr03_v2_r2_buffer_increment_6" time="0.001"><failure message="AssertionError: BUG: source context type was not preserved&#10;assert &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt; is BufferedChatCompletionContext">source_result = (ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_c...t', config={}), &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt;)
+
+    def test_mr03_v2_r2_buffer_increment_6(
+        source_result,
+    ):
+    
+&gt;       verify_transformation(
+            source_result,
+            delta=6,
+        )
+
+improved_metamorphic_tests\test_mr03_v2_context_relation.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_result = (ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_c...t', config={}), &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt;)
+delta = 6
+
+    def verify_transformation(
+        source_result,
+        delta,
+    ):
+    
+        (
+            source_original,
+            source_restored,
+            source_type,
+        ) = source_result
+    
+        followup_size = (
+            SOURCE_BUFFER_SIZE + delta
+        )
+    
+        (
+            followup_original,
+            followup_restored,
+            followup_type,
+        ) = restore_context(
+            followup_size
+        )
+    
+        # Source validity checks.
+        # Prevent vacuous equality when both
+        # contexts are incorrectly discarded.
+    
+&gt;       assert source_type is (
+            BufferedChatCompletionContext
+        ), (
+            "BUG: source context type was not preserved"
+        )
+E       AssertionError: BUG: source context type was not preserved
+E       assert &lt;class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'&gt; is BufferedChatCompletionContext
+
+improved_metamorphic_tests\test_mr03_v2_context_relation.py:109: AssertionError</failure></testcase><testcase classname="improved_metamorphic_tests.test_mr03_v2_context_relation" name="test_mr03_v2_default_context_control" time="0.000" /></testsuite></testsuites>

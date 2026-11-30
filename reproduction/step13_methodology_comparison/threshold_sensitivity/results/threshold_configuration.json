@@ -1,0 +1,41 @@
+{
+  "Benchmark": "20261115_181553_692137",
+  "Measured_Executions": 200,
+  "Matched_Defects": 5,
+  "Runtime_Thresholds": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "Test_Reduction_Thresholds": [
+    0,
+    10,
+    20,
+    30
+  ],
+  "Invocation_Overhead_Thresholds": [
+    0,
+    10,
+    20,
+    30
+  ],
+  "Detection_Rate_Thresholds": [
+    60,
+    80,
+    90,
+    100
+  ],
+  "Minimum_Failure_Thresholds": [
+    1,
+    2,
+    3
+  ],
+  "Failure_Proportion_Thresholds": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "Interpretation": "Exploratory retrospective sensitivity analysis; not industry standards."
+}

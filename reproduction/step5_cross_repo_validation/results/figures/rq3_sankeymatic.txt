@@ -1,0 +1,16 @@
+R1 API Misuse [1] S1 Crash
+R2 Incompatibility [2] S1 Crash
+R3 Assignment Issue [1] S1 Crash
+R3 Assignment Issue [4] S2 Incorrect Functionality
+R3 Assignment Issue [1] S3 Unexpected Output
+R4 Parameter/Argument Issue [8] S1 Crash
+R4 Parameter/Argument Issue [5] S2 Incorrect Functionality
+R4 Parameter/Argument Issue [1] S3 Unexpected Output
+R4 Parameter/Argument Issue [1] S6 Unidentified
+R5 Code Logic Issue [9] S1 Crash
+R5 Code Logic Issue [20] S2 Incorrect Functionality
+R5 Code Logic Issue [7] S3 Unexpected Output
+R5 Code Logic Issue [1] S4 Hang
+R8 Incorrect Exception Handling [1] S1 Crash
+R8 Incorrect Exception Handling [1] S4 Hang
+R9 Incorrect Numerical Computation [1] S3 Unexpected Output

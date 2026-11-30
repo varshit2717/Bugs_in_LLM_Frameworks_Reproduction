@@ -1,0 +1,13 @@
+﻿Metric,Threshold_Type,Threshold_pct,Observed_pct,Threshold_Satisfied
+Behavioral_Test_Reduction,Minimum,0,22.2222,True
+Behavioral_Test_Reduction,Minimum,10,22.2222,True
+Behavioral_Test_Reduction,Minimum,20,22.2222,True
+Behavioral_Test_Reduction,Minimum,30,22.2222,False
+Planned_Invocation_Overhead,Maximum,0,16.6667,False
+Planned_Invocation_Overhead,Maximum,10,16.6667,False
+Planned_Invocation_Overhead,Maximum,20,16.6667,True
+Planned_Invocation_Overhead,Maximum,30,16.6667,True
+Candidate_Detection_Rate,Minimum,60,100.0,True
+Candidate_Detection_Rate,Minimum,80,100.0,True
+Candidate_Detection_Rate,Minimum,90,100.0,True
+Candidate_Detection_Rate,Minimum,100,100.0,True

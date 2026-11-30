@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.374" timestamp="2026-11-15T18:06:46.021017-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t1_original_order" time="0.002"><failure message="AssertionError: assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']&#10;  &#10;  At index 1 diff: 'result:alpha' != 'result:beta'&#10;  Use -v to get more diff">@pytest.mark.asyncio
+    async def test_bl02_t1_original_order():
+    
+        summary, execution = await execute_tool_requests(
+            ("alpha", "beta", "gamma")
+        )
+    
+        expected = [
+            "result:alpha",
+            "result:beta",
+            "result:gamma",
+        ]
+    
+&gt;       assert summary == expected
+E       AssertionError: assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']
+E         
+E         At index 1 diff: 'result:alpha' != 'result:beta'
+E         Use -v to get more diff
+
+baseline_tests\test_bl02_tool_association.py:131: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t2_first_permutation" time="0.002"><failure message="AssertionError: assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']&#10;  &#10;  At index 1 diff: 'result:gamma' != 'result:alpha'&#10;  Use -v to get more diff">@pytest.mark.asyncio
+    async def test_bl02_t2_first_permutation():
+    
+        summary, execution = await execute_tool_requests(
+            ("gamma", "alpha", "beta")
+        )
+    
+        expected = [
+            "result:gamma",
+            "result:alpha",
+            "result:beta",
+        ]
+    
+&gt;       assert summary == expected
+E       AssertionError: assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']
+E         
+E         At index 1 diff: 'result:gamma' != 'result:alpha'
+E         Use -v to get more diff
+
+baseline_tests\test_bl02_tool_association.py:150: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t3_second_permutation" time="0.016"><failure message="AssertionError: assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']&#10;  &#10;  At index 1 diff: 'result:beta' != 'result:gamma'&#10;  Use -v to get more diff">@pytest.mark.asyncio
+    async def test_bl02_t3_second_permutation():
+    
+        summary, execution = await execute_tool_requests(
+            ("beta", "gamma", "alpha")
+        )
+    
+        expected = [
+            "result:beta",
+            "result:gamma",
+            "result:alpha",
+        ]
+    
+&gt;       assert summary == expected
+E       AssertionError: assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']
+E         
+E         At index 1 diff: 'result:beta' != 'result:gamma'
+E         Use -v to get more diff
+
+baseline_tests\test_bl02_tool_association.py:169: AssertionError</failure></testcase></testsuite></testsuites>

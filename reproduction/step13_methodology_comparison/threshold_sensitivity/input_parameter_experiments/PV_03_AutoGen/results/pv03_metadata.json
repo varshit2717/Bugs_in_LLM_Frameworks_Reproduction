@@ -1,0 +1,116 @@
+{
+  "Experiment": "PV03",
+  "Framework": "AutoGen",
+  "PR": 6337,
+  "Root_Cause": "R3",
+  "Symptom": "S2",
+  "Component": "AC",
+  "Source_Buffer_Size": 2,
+  "Tested_Buffer_Sizes": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10,
+    20,
+    50
+  ],
+  "Parameter_Cases": 9,
+  "Total_Observations": 18,
+  "Historical_Defects": 1,
+  "Defect_Manifestation_Cases": [
+    "P01_buffer_1",
+    "P02_buffer_2",
+    "P03_buffer_3",
+    "P04_buffer_5",
+    "P05_buffer_8",
+    "P06_buffer_10",
+    "P07_buffer_20",
+    "P08_buffer_50"
+  ],
+  "Buggy_Source": {
+    "Requested_Buffer_Size": 2,
+    "Construction_Valid": true,
+    "Serialization_Valid": true,
+    "Original_Type": "BufferedChatCompletionContext",
+    "Restored_Type": "UnboundedChatCompletionContext",
+    "Original_Provider": "autogen_core.model_context.BufferedChatCompletionContext",
+    "Restored_Provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+    "Original_Configuration": {
+      "provider": "autogen_core.model_context.BufferedChatCompletionContext",
+      "component_type": "chat_completion_context",
+      "version": 1,
+      "component_version": 1,
+      "description": "A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.",
+      "label": "BufferedChatCompletionContext",
+      "config": {
+        "buffer_size": 2
+      }
+    },
+    "Restored_Configuration": {
+      "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+      "component_type": "chat_completion_context",
+      "version": 1,
+      "component_version": 1,
+      "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+      "label": "UnboundedChatCompletionContext",
+      "config": {}
+    },
+    "Restored_Buffer_Size": null,
+    "Type_Preserved": false,
+    "Buffer_Preserved": false,
+    "Provider_Preserved": false,
+    "Configuration_Preserved": false
+  },
+  "Fixed_Source": {
+    "Requested_Buffer_Size": 2,
+    "Construction_Valid": true,
+    "Serialization_Valid": true,
+    "Original_Type": "BufferedChatCompletionContext",
+    "Restored_Type": "BufferedChatCompletionContext",
+    "Original_Provider": "autogen_core.model_context.BufferedChatCompletionContext",
+    "Restored_Provider": "autogen_core.model_context.BufferedChatCompletionContext",
+    "Original_Configuration": {
+      "provider": "autogen_core.model_context.BufferedChatCompletionContext",
+      "component_type": "chat_completion_context",
+      "version": 1,
+      "component_version": 1,
+      "description": "A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.",
+      "label": "BufferedChatCompletionContext",
+      "config": {
+        "buffer_size": 2
+      }
+    },
+    "Restored_Configuration": {
+      "provider": "autogen_core.model_context.BufferedChatCompletionContext",
+      "component_type": "chat_completion_context",
+      "version": 1,
+      "component_version": 1,
+      "description": "A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.",
+      "label": "BufferedChatCompletionContext",
+      "config": {
+        "buffer_size": 2
+      }
+    },
+    "Restored_Buffer_Size": 2,
+    "Type_Preserved": true,
+    "Buffer_Preserved": true,
+    "Provider_Preserved": true,
+    "Configuration_Preserved": true
+  },
+  "Test_SHA256": "59f3fce96c6d6a8e7263b7f73d050e5cafcee95544dd813a4d218f946f609d9c",
+  "Execution_Errors": 0,
+  "Outcome_Inconsistencies": 0,
+  "External_LLM": false,
+  "Limitations": [
+    "One known historical defect.",
+    "Selected positive buffer sizes only.",
+    "Shared source creates dependent cases.",
+    "Tests configuration restoration, not conversation truncation.",
+    "Provider equality can pass on incorrect restored contexts.",
+    "Numerical relation is unevaluable when required properties are absent.",
+    "Oracle comparison is retrospective.",
+    "An unevaluable relation may be flagged by other testing policies."
+  ]
+}

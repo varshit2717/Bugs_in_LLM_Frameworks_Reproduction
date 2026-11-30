@@ -1,0 +1,4 @@
+﻿Comparison_Group,Frameworks,Historical_Defects,Collected_Tests,Behavioral_Tests,Environment_Tests,Buggy_Behavioral_Failures,Buggy_Behavioral_Passes,Fixed_Behavioral_Passes,Candidate_Defects_Detected,Candidate_Detection_Rate_pct,Behavioral_Failure_Rate_pct,Fixed_Behavioral_Pass_Rate_pct
+All_Conventional_10,5,10,55,52,3,27,25,52,10,100.0,51.92,100.0
+Matched_Conventional_5,4,5,21,18,3,13,5,18,5,100.0,72.22,100.0
+Matched_Improved_5,4,5,14,14,0,11,3,14,5,100.0,78.57,100.0

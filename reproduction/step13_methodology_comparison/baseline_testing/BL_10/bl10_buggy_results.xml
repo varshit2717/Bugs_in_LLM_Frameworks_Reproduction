@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="8" time="2.018" timestamp="2026-11-15T15:58:54.219858-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t1_explicit_string_default" time="0.002" /><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t2_omitted_string_default" time="0.001"><failure message="AssertionError: assert FieldInfo(annotation=NoneType, required=False, default='Berlin') == 'Berlin'">def test_bl10_t2_omitted_string_default():
+    
+        tool = FunctionTool.from_defaults(fn=get_weather)
+    
+        actual = tool.call().raw_output
+    
+&gt;       assert actual == "Berlin"
+E       AssertionError: assert FieldInfo(annotation=NoneType, required=False, default='Berlin') == 'Berlin'
+
+baseline_tests\test_bl10_field_defaults.py:61: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t3_explicit_numeric_defaults" time="0.001" /><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t4_omitted_numeric_defaults" time="0.001"><failure message="TypeError: unsupported operand type(s) for *: 'FieldInfo' and 'FieldInfo'">def test_bl10_t4_omitted_numeric_defaults():
+    
+        tool = FunctionTool.from_defaults(fn=calculate)
+    
+&gt;       actual = tool.call().raw_output
+                 ^^^^^^^^^^^
+
+baseline_tests\test_bl10_field_defaults.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\llama_index_instrumentation\dispatcher.py:413: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+llama-index-core\llama_index\core\tools\function_tool.py:311: in call
+    raw_output = self._fn(*args, **all_kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+quantity = FieldInfo(annotation=NoneType, required=False, default=3)
+price = FieldInfo(annotation=NoneType, required=False, default=5)
+
+    def calculate(
+        quantity: int = Field(default=3),
+        price: int = Field(default=5),
+    ) -&gt; int:
+&gt;       return quantity * price
+               ^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'FieldInfo' and 'FieldInfo'
+
+baseline_tests\test_bl10_field_defaults.py:33: TypeError</failure></testcase><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t5_explicit_async_default" time="0.002" /><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t6_omitted_async_default" time="0.002"><failure message="assert FieldInfo(annotation=NoneType, required=False, default='ready') == 'ready'&#10; +  where FieldInfo(annotation=NoneType, required=False, default='ready') = ToolOutput(blocks=[TextBlock(block_type='text', text=&quot;annotation=NoneType required=False default='ready'&quot;)], tool_name='get_status', raw_input={'args': (), 'kwargs': {}}, raw_output=FieldInfo(annotation=NoneType, required=False, default='ready'), is_error=False).raw_output">@pytest.mark.asyncio
+    async def test_bl10_t6_omitted_async_default():
+    
+        tool = FunctionTool.from_defaults(
+            async_fn=get_status
+        )
+    
+        result = await tool.acall()
+    
+&gt;       assert result.raw_output == "ready"
+E       assert FieldInfo(annotation=NoneType, required=False, default='ready') == 'ready'
+E        +  where FieldInfo(annotation=NoneType, required=False, default='ready') = ToolOutput(blocks=[TextBlock(block_type='text', text="annotation=NoneType required=False default='ready'")], tool_name='get_status', raw_input={'args': (), 'kwargs': {}}, raw_output=FieldInfo(annotation=NoneType, required=False, default='ready'), is_error=False).raw_output
+
+baseline_tests\test_bl10_field_defaults.py:114: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t7_explicit_default_control" time="0.001" /><testcase classname="baseline_tests.test_bl10_field_defaults" name="test_bl10_t8_explicit_override_control" time="0.001" /></testsuite></testsuites>

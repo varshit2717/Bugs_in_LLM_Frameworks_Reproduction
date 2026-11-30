@@ -1,0 +1,6 @@
+﻿Experiment,Parameter,Observed_Finding,Methodology_Improvement,Limitation
+PV01,Shard identifier value and type,Integer zero exposes a boundary defect not observed for tested nonzero and string identifiers.,Boundary and data-type-aware testing,Local Qdrant and mocked selector; not production shard routing.
+PV02,Tool count and association,Incorrect tool summaries can satisfy a transformation relation.,Independent output correctness checks,Deterministic replay client and selected tool-call configurations.
+PV03,Context buffer size,"Restored context loses its type and buffer property, making the numerical relation unevaluable.",Structural and relation precondition validation,Shared source and selected positive sizes; no conversation truncation test.
+PV04,History limit and size,An empty history can be returned correctly despite an unnecessary listing invocation.,Dependency interaction verification,Mocked listing interactions rather than actual network requests.
+PV05,Schema and payload depth,Recursive model construction exceptions prevent nested payload evaluation.,Exception-aware and nested structural validation,Cached recursive results; selected structural properties only. No buggy payload-depth threshold proven.

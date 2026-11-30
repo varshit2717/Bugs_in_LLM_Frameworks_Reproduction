@@ -1,0 +1,34 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+______________________ test_mr01_v2_r1_zero_substitution ______________________
+
+source_calls = [call(1)]
+
+    @pytest.mark.asyncio
+    async def test_mr01_v2_r1_zero_substitution(source_calls):
+    
+        followup_calls = await observe_selector_calls(0)
+    
+        # Source sanity check prevents vacuous satisfaction.
+        assert len(source_calls) == 1
+        assert source_calls[0].args == (1,)
+    
+        # MR: preserve selector invocation count.
+>       assert len(followup_calls) == len(source_calls), (
+            "BUG: zero identifier changed selector call count"
+        )
+E       AssertionError: BUG: zero identifier changed selector call count
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +  and   1 = len([call(1)])
+
+improved_metamorphic_tests\test_mr01_v2_shard_relation.py:106: AssertionError
+============================== warnings summary ===============================
+improved_metamorphic_tests/test_mr01_v2_shard_relation.py::test_mr01_v2_r1_zero_substitution
+  V:\Concordia\Fall 2026\PROJECT\Project-1\Bugs_in_LLM_Frameworks\reproduction\step11_metamorphic_testing\step11_pr22169\historical\buggy\llama-index-integrations\vector_stores\llama-index-vector-stores-qdrant\llama_index\vector_stores\qdrant\base.py:924: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+    await self._aclient.create_payload_index(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED improved_metamorphic_tests/test_mr01_v2_shard_relation.py::test_mr01_v2_r1_zero_substitution
+1 failed, 1 passed, 1 warning in 1.86s

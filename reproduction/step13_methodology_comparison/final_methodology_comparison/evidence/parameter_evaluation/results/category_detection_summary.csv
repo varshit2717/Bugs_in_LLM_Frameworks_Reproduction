@@ -1,0 +1,42 @@
+﻿Comparison_Group,Category_Type,Category,Evaluated_Defects,Candidate_Detected,Candidate_Detection_Rate_pct
+All_Conventional_10,Framework,AutoGen,2,2,100.0
+All_Conventional_10,Framework,CrewAI,2,2,100.0
+All_Conventional_10,Framework,Haystack,1,1,100.0
+All_Conventional_10,Framework,LlamaIndex,3,3,100.0
+All_Conventional_10,Framework,OpenAI Agents SDK,2,2,100.0
+All_Conventional_10,Root_Cause,R3,2,2,100.0
+All_Conventional_10,Root_Cause,R4,3,3,100.0
+All_Conventional_10,Root_Cause,R5,5,5,100.0
+All_Conventional_10,Symptom,S1,2,2,100.0
+All_Conventional_10,Symptom,S2,7,7,100.0
+All_Conventional_10,Symptom,S3,1,1,100.0
+All_Conventional_10,Component,AC,4,4,100.0
+All_Conventional_10,Component,CS,3,3,100.0
+All_Conventional_10,Component,DP,1,1,100.0
+All_Conventional_10,Component,FM,2,2,100.0
+Matched_Conventional_5,Framework,AutoGen,2,2,100.0
+Matched_Conventional_5,Framework,CrewAI,1,1,100.0
+Matched_Conventional_5,Framework,LlamaIndex,1,1,100.0
+Matched_Conventional_5,Framework,OpenAI Agents SDK,1,1,100.0
+Matched_Conventional_5,Root_Cause,R3,1,1,100.0
+Matched_Conventional_5,Root_Cause,R4,1,1,100.0
+Matched_Conventional_5,Root_Cause,R5,3,3,100.0
+Matched_Conventional_5,Symptom,S2,4,4,100.0
+Matched_Conventional_5,Symptom,S3,1,1,100.0
+Matched_Conventional_5,Component,AC,2,2,100.0
+Matched_Conventional_5,Component,CS,1,1,100.0
+Matched_Conventional_5,Component,DP,1,1,100.0
+Matched_Conventional_5,Component,FM,1,1,100.0
+Matched_Improved_5,Framework,AutoGen,2,2,100.0
+Matched_Improved_5,Framework,CrewAI,1,1,100.0
+Matched_Improved_5,Framework,LlamaIndex,1,1,100.0
+Matched_Improved_5,Framework,OpenAI Agents SDK,1,1,100.0
+Matched_Improved_5,Root_Cause,R3,1,1,100.0
+Matched_Improved_5,Root_Cause,R4,1,1,100.0
+Matched_Improved_5,Root_Cause,R5,3,3,100.0
+Matched_Improved_5,Symptom,S2,4,4,100.0
+Matched_Improved_5,Symptom,S3,1,1,100.0
+Matched_Improved_5,Component,AC,2,2,100.0
+Matched_Improved_5,Component,CS,1,1,100.0
+Matched_Improved_5,Component,DP,1,1,100.0
+Matched_Improved_5,Component,FM,1,1,100.0

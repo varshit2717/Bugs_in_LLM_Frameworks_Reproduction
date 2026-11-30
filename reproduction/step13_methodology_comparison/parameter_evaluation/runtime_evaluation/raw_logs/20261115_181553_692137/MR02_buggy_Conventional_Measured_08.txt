@@ -1,0 +1,73 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_________________________ test_bl02_t1_original_order _________________________
+
+    @pytest.mark.asyncio
+    async def test_bl02_t1_original_order():
+    
+        summary, execution = await execute_tool_requests(
+            ("alpha", "beta", "gamma")
+        )
+    
+        expected = [
+            "result:alpha",
+            "result:beta",
+            "result:gamma",
+        ]
+    
+>       assert summary == expected
+E       AssertionError: assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']
+E         
+E         At index 1 diff: 'result:alpha' != 'result:beta'
+E         Use -v to get more diff
+
+baseline_tests\test_bl02_tool_association.py:131: AssertionError
+_______________________ test_bl02_t2_first_permutation ________________________
+
+    @pytest.mark.asyncio
+    async def test_bl02_t2_first_permutation():
+    
+        summary, execution = await execute_tool_requests(
+            ("gamma", "alpha", "beta")
+        )
+    
+        expected = [
+            "result:gamma",
+            "result:alpha",
+            "result:beta",
+        ]
+    
+>       assert summary == expected
+E       AssertionError: assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']
+E         
+E         At index 1 diff: 'result:gamma' != 'result:alpha'
+E         Use -v to get more diff
+
+baseline_tests\test_bl02_tool_association.py:150: AssertionError
+_______________________ test_bl02_t3_second_permutation _______________________
+
+    @pytest.mark.asyncio
+    async def test_bl02_t3_second_permutation():
+    
+        summary, execution = await execute_tool_requests(
+            ("beta", "gamma", "alpha")
+        )
+    
+        expected = [
+            "result:beta",
+            "result:gamma",
+            "result:alpha",
+        ]
+    
+>       assert summary == expected
+E       AssertionError: assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']
+E         
+E         At index 1 diff: 'result:beta' != 'result:gamma'
+E         Use -v to get more diff
+
+baseline_tests\test_bl02_tool_association.py:169: AssertionError
+=========================== short test summary info ===========================
+FAILED baseline_tests/test_bl02_tool_association.py::test_bl02_t1_original_order
+FAILED baseline_tests/test_bl02_tool_association.py::test_bl02_t2_first_permutation
+FAILED baseline_tests/test_bl02_tool_association.py::test_bl02_t3_second_permutation
+3 failed, 1 deselected in 0.34s

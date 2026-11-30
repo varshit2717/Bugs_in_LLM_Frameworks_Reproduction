@@ -1,0 +1,3 @@
+Framework,Reviewed,Included,Excluded,Unresolved,Top_Root_Cause,Top_Root_Cause_Percent,Top_Symptom,Top_Symptom_Percent
+Google ADK,50,25,17,8,R5,56.00,S2,64.00
+OpenAI Agents SDK,50,30,18,2,R5,46.67,S1,56.67

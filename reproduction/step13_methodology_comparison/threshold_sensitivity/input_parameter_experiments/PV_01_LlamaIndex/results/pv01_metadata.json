@@ -1,0 +1,18 @@
+{
+  "Experiment": "PV01",
+  "Framework": "LlamaIndex",
+  "PR": 22169,
+  "Target": "QdrantVectorStore.aquery",
+  "Root_Cause": "R5",
+  "Symptom": "S2",
+  "Component": "DP",
+  "Source_Identifier": 1,
+  "Parameter_Cases": 11,
+  "Total_Observations": 22,
+  "Test_SHA256": "2a401d9b223a5b8ff7187e182097c5f341bfc6c536f9ee5c479c986bf3b3966b",
+  "Outcome_Inconsistencies": 0,
+  "Defect_Manifestation_Cases": [
+    "P01_integer_zero"
+  ],
+  "Limitation": "Mocked shard selector with local in-memory Qdrant; not production routing."
+}

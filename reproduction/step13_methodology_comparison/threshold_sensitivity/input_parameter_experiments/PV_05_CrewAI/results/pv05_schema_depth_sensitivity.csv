@@ -1,0 +1,9 @@
+﻿Experiment,Case_ID,Group,Schema_Depth,Payload_Depth,Buggy_Source_Valid,Buggy_Followup_Completed,Buggy_Followup_Valid,Buggy_Followup_Reused,Buggy_Relation_Status,Buggy_Followup_Exception_Type,Buggy_Classification,Buggy_Outcome,Fixed_Source_Valid,Fixed_Followup_Completed,Fixed_Followup_Valid,Fixed_Followup_Reused,Fixed_Relation_Status,Fixed_Followup_Exception_Type,Fixed_Classification,Fixed_Outcome,Defect_Manifestation
+PV05,R1_depth_2,R1_Resolve_Refs,2,,True,True,False,False,Violated,,Schema_Structure_Lost,Failed,True,True,True,False,Satisfied,,Passed,Passed,True
+PV05,R1_depth_3,R1_Resolve_Refs,3,,True,True,False,True,Violated,,Schema_Structure_Lost,Failed,True,True,True,True,Satisfied,,Passed,Passed,True
+PV05,R1_depth_5,R1_Resolve_Refs,5,,True,True,False,True,Violated,,Schema_Structure_Lost,Failed,True,True,True,True,Satisfied,,Passed,Passed,True
+PV05,R1_depth_10,R1_Resolve_Refs,10,,True,True,False,True,Violated,,Schema_Structure_Lost,Failed,True,True,True,True,Satisfied,,Passed,Passed,True
+PV05,R3_depth_2,R3_Strict_Sanitization,2,,True,True,False,True,Violated,,Schema_Structure_Lost,Failed,True,True,True,True,Satisfied,,Passed,Passed,True
+PV05,R3_depth_3,R3_Strict_Sanitization,3,,True,True,False,True,Violated,,Schema_Structure_Lost,Failed,True,True,True,True,Satisfied,,Passed,Passed,True
+PV05,R3_depth_5,R3_Strict_Sanitization,5,,True,True,False,False,Violated,,Schema_Structure_Lost,Failed,True,True,True,False,Satisfied,,Passed,Passed,True
+PV05,R3_depth_10,R3_Strict_Sanitization,10,,True,True,False,True,Violated,,Schema_Structure_Lost,Failed,True,True,True,True,Satisfied,,Passed,Passed,True

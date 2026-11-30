@@ -1,0 +1,57 @@
+{
+  "Primary_Scope": "Five matched historical defects",
+  "Secondary_Scope": "Ten historical defects",
+  "Methodologies": [
+    "M1_Conventional",
+    "M2_Initial_MR",
+    "M3_Improved_MR"
+  ],
+  "Matched_Experiments": 15,
+  "Test_Count_Reduction_pct": 22.22,
+  "Planned_Invocation_Overhead_pct": 16.67,
+  "Runtime_Benchmark_ID": "20261115_181553_692137",
+  "Initial_MR_Diagnostic_Exclusions": {
+    "MR01": 0,
+    "MR02": 1,
+    "MR03": 1,
+    "MR04": 1,
+    "MR05": 0
+  },
+  "Initial_MR_Evidence_Type": "Prior recorded summary; raw XML not verified during consolidation",
+  "Parameter_Sensitivity": {
+    "Total_Cases": "65",
+    "Total_Observations": "130",
+    "Buggy_Passed": "27",
+    "Buggy_Failed": "38",
+    "Fixed_Passed": "65",
+    "Fixed_Failed": "0",
+    "Defect_Manifesting_Configurations": "38",
+    "Historical_Defects_Reproduced": "5",
+    "Buggy_Pass_Rate_pct": "41.54",
+    "Fixed_Pass_Rate_pct": "100.0"
+  },
+  "Retrospective_Oracle_Ablation": {
+    "Defect_Manifestations": "38",
+    "Restricted_Detected": "23",
+    "Restricted_Evaluable_Missed": "2",
+    "Restricted_Unevaluable": "13",
+    "Restricted_Detection_pct": "60.53",
+    "Hybrid_Detected": "38",
+    "Hybrid_Detection_pct": "100.0",
+    "Additional_Detected": "15",
+    "Detection_Improvement_pp": "39.47",
+    "Comparison_Type": "Retrospective heterogeneous oracle ablation"
+  },
+  "Archived_Evidence_Files": 32,
+  "Limitations": [
+    "All historical defects were known before test design.",
+    "Initial MR evidence has lower verification strength.",
+    "Diagnostic exclusions for initial MR are based on prior experiment records.",
+    "Initial MR planned invocation counts are not independently consolidated.",
+    "Runtime comparison covers M1 and M3 only.",
+    "Test-case grouping influences test counts.",
+    "Taxonomy classifications use a single reviewer and include provisional labels.",
+    "Parameter configurations are dependent.",
+    "No statistical superiority or prospective detection effectiveness is claimed."
+  ]
+}

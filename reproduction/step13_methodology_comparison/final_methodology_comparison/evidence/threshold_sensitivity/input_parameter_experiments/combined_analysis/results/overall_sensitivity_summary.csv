@@ -1,0 +1,2 @@
+﻿Total_Cases,Total_Observations,Buggy_Passed,Buggy_Failed,Fixed_Passed,Fixed_Failed,Defect_Manifesting_Configurations,Historical_Defects_Reproduced,Buggy_Pass_Rate_pct,Fixed_Pass_Rate_pct
+65,130,27,38,65,0,38,5,41.54,100.0

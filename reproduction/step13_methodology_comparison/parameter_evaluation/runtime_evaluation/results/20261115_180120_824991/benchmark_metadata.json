@@ -1,0 +1,15 @@
+{
+  "Run_ID": "20261115_180120_824991",
+  "Platform": "Windows-10-10.0.26300-SP0",
+  "Controller_Python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "Measured_Repetitions": 1,
+  "Warmup_Repetitions": 1,
+  "Experiments": [
+    "MR01"
+  ],
+  "Expected_Measured_Executions": 4,
+  "Expected_Warmup_Executions": 4,
+  "Completion_Status": "Incomplete",
+  "Environments": [],
+  "Error": "MR01 installation failed: V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step13_methodology_comparison\\parameter_evaluation\\runtime_evaluation\\raw_logs\\20261115_180120_824991\\MR01_buggy_install.txt"
+}

@@ -1,0 +1,3 @@
+﻿Scope,Methodology,Historical_Defects,Frameworks,Collected_Tests,Environment_Tests,Behavioral_Tests,Buggy_Failures,Buggy_Passes,Fixed_Passes,Fixed_Failures,Historical_Defects_Detected,Detection_Rate_pct,Behavioral_Failure_Rate_pct,Fixed_Pass_Rate_pct,Planned_Target_Invocations,Evidence_Type
+Broad_10,M1_Conventional,10,5,55,3,52,27,25,52,0,10,100.0,51.92,100.0,N/A,XML-derived validated summary
+Broad_10,M2_Initial_MR_and_EV,10,5,41,3,38,27,11,38,0,10,100.0,71.05,100.0,N/A,Master experimental summary; Prior recorded summary

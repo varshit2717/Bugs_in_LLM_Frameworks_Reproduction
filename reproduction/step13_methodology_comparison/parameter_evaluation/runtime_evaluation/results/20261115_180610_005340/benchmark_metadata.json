@@ -1,0 +1,89 @@
+{
+  "Run_ID": "20261115_180610_005340",
+  "Platform": "Windows-10-10.0.26300-SP0",
+  "Controller_Python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "Measured_Repetitions": 1,
+  "Warmup_Repetitions": 1,
+  "Experiments": [
+    "MR01",
+    "MR02",
+    "MR03",
+    "MR04",
+    "MR05"
+  ],
+  "Expected_Measured_Executions": 20,
+  "Expected_Warmup_Executions": 20,
+  "Completion_Status": "Completed",
+  "Environments": [
+    {
+      "Defect": "MR01",
+      "Revision": "buggy",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\.venv_mr\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\historical\\buggy\\llama-index-integrations\\vector_stores\\llama-index-vector-stores-qdrant\\llama_index\\vector_stores\\qdrant\\__init__.py"
+    },
+    {
+      "Defect": "MR01",
+      "Revision": "fixed",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\.venv_mr\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_pr22169\\historical\\fixed\\llama-index-integrations\\vector_stores\\llama-index-vector-stores-qdrant\\llama_index\\vector_stores\\qdrant\\__init__.py"
+    },
+    {
+      "Defect": "MR02",
+      "Revision": "buggy",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr5509\\.venv_buggy\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr5509\\.venv_buggy\\Lib\\site-packages\\autogen_agentchat\\__init__.py"
+    },
+    {
+      "Defect": "MR02",
+      "Revision": "fixed",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr5509\\.venv_fixed\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr5509\\.venv_fixed\\Lib\\site-packages\\autogen_agentchat\\__init__.py"
+    },
+    {
+      "Defect": "MR03",
+      "Revision": "buggy",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr6337\\.venv_buggy\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr6337\\.venv_buggy\\Lib\\site-packages\\autogen_agentchat\\__init__.py"
+    },
+    {
+      "Defect": "MR03",
+      "Revision": "fixed",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr6337\\.venv_fixed\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_autogen_pr6337\\.venv_fixed\\Lib\\site-packages\\autogen_agentchat\\__init__.py"
+    },
+    {
+      "Defect": "MR04",
+      "Revision": "buggy",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_openai_agents_pr4365\\.venv_buggy\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_openai_agents_pr4365\\.venv_buggy\\Lib\\site-packages\\agents\\memory\\openai_conversations_session.py"
+    },
+    {
+      "Defect": "MR04",
+      "Revision": "fixed",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_openai_agents_pr4365\\.venv_fixed\\Scripts\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\step11_openai_agents_pr4365\\.venv_fixed\\Lib\\site-packages\\agents\\memory\\openai_conversations_session.py"
+    },
+    {
+      "Defect": "MR05",
+      "Revision": "buggy",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\MR_05_CrewAI\\crewAI_buggy\\.venv\\Scripts\\python.exe",
+      "version": "3.13.18 (main, Oct 26 2026, 14:10:48) [MSC v.1944 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\MR_05_CrewAI\\crewAI_buggy\\lib\\crewai\\src\\crewai\\utilities\\pydantic_schema_utils.py"
+    },
+    {
+      "Defect": "MR05",
+      "Revision": "fixed",
+      "python": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\MR_05_CrewAI\\crewAI_fixed\\.venv\\Scripts\\python.exe",
+      "version": "3.13.18 (main, Oct 26 2026, 14:10:48) [MSC v.1944 64 bit (AMD64)]",
+      "module": "V:\\Concordia\\Fall 2026\\PROJECT\\Project-1\\Bugs_in_LLM_Frameworks\\reproduction\\step11_metamorphic_testing\\MR_05_CrewAI\\crewAI_fixed\\lib\\crewai\\src\\crewai\\utilities\\pydantic_schema_utils.py"
+    }
+  ]
+}

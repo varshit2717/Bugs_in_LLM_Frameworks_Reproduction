@@ -1,0 +1,87 @@
+FFF.                                                                     [100%]
+================================== FAILURES ===================================
+_________________________ test_bl04_t1_explicit_zero __________________________
+
+    @pytest.mark.asyncio
+    async def test_bl04_t1_explicit_zero():
+    
+        client = mock_client()
+    
+        session = OpenAIConversationsSession(
+            openai_client=client,
+        )
+    
+        output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id"
+    
+        client.conversations.create.assert_awaited_once_with(
+            items=[]
+        )
+    
+>       assert output == []
+E       AssertionError: assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+baseline_tests\test_bl04_history_limit.py:92: AssertionError
+_________________________ test_bl04_t2_settings_zero __________________________
+
+    @pytest.mark.asyncio
+    async def test_bl04_t2_settings_zero():
+    
+        client = mock_client()
+    
+        session = OpenAIConversationsSession(
+            openai_client=client,
+            session_settings=SessionSettings(limit=0),
+        )
+    
+        output = await session.get_items()
+    
+        assert session.session_id == "mr04-session-id"
+    
+        client.conversations.create.assert_awaited_once_with(
+            items=[]
+        )
+    
+>       assert output == []
+E       AssertionError: assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+baseline_tests\test_bl04_history_limit.py:117: AssertionError
+_________________________ test_bl04_t3_override_zero __________________________
+
+    @pytest.mark.asyncio
+    async def test_bl04_t3_override_zero():
+    
+        client = mock_client()
+    
+        session = OpenAIConversationsSession(
+            openai_client=client,
+            session_settings=SessionSettings(limit=5),
+        )
+    
+        output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id"
+    
+        client.conversations.create.assert_awaited_once_with(
+            items=[]
+        )
+    
+>       assert output == []
+E       AssertionError: assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+baseline_tests\test_bl04_history_limit.py:142: AssertionError
+=========================== short test summary info ===========================
+FAILED baseline_tests/test_bl04_history_limit.py::test_bl04_t1_explicit_zero
+FAILED baseline_tests/test_bl04_history_limit.py::test_bl04_t2_settings_zero
+FAILED baseline_tests/test_bl04_history_limit.py::test_bl04_t3_override_zero
+3 failed, 1 passed, 1 deselected in 1.91s

@@ -1,0 +1,11 @@
+Final_Root_Cause,Final_Symptom,Count
+R2,S1,1
+R2,S2,1
+R3,S2,3
+R4,S1,1
+R4,S2,2
+R4,S5,1
+R5,S1,4
+R5,S2,10
+R6,S1,1
+R8,S1,1

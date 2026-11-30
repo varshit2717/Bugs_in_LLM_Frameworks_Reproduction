@@ -1,0 +1,9 @@
+timestamp_utc,framework,pr,revision,commit,case,identifier,selector_calls,outcome,source_expression
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,buggy,5891d5f4f3e934973c18334902ca8ea4eb6a2e12,integer zero,0,[],FAIL,self._generate_shard_key_selector(shard_identifier) if shard_identifier else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,buggy,5891d5f4f3e934973c18334902ca8ea4eb6a2e12,positive integer,1,[1],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,buggy,5891d5f4f3e934973c18334902ca8ea4eb6a2e12,nonempty string,'shard-a',['shard-a'],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,buggy,5891d5f4f3e934973c18334902ca8ea4eb6a2e12,absent identifier,None,[],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,fixed,7212c48f2240e880459814058db4d66dde3ce8f5,integer zero,0,[0],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier is not None else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,fixed,7212c48f2240e880459814058db4d66dde3ce8f5,positive integer,1,[1],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier is not None else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,fixed,7212c48f2240e880459814058db4d66dde3ce8f5,nonempty string,'shard-a',['shard-a'],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier is not None else None
+2026-11-07T18:32:11.746976+00:00,LlamaIndex,22169,fixed,7212c48f2240e880459814058db4d66dde3ce8f5,absent identifier,None,[],PASS,self._generate_shard_key_selector(shard_identifier) if shard_identifier is not None else None

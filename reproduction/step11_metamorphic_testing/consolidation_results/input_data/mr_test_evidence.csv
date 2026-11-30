@@ -1,0 +1,22 @@
+﻿MR ID,Test case / condition,Role,Buggy status,Fixed status,Observation / caveat
+MR-01,shard_id=0,Metamorphic,FAIL,PASS,Buggy omitted explicit zero; fixed propagates it
+MR-01,shard_id=1,Control,PASS,PASS,Truthy integer passed
+MR-01,shard_id='shard-a',Control,PASS,PASS,Truthy string passed
+MR-02,permutation case 1,Metamorphic,FAIL,PASS,Incorrect independent request/result mapping
+MR-02,permutation case 2,Metamorphic,FAIL,PASS,Incorrect independent request/result mapping
+MR-02,permutation case 3,Metamorphic,FAIL,PASS,Incorrect independent request/result mapping
+MR-02,import control,Control,PASS,PASS,Basic import remains functional
+MR-03,buffer_size=2,Metamorphic,FAIL,PASS,Restored type/config was not bounded
+MR-03,buffer_size=5,Metamorphic,FAIL,PASS,Restored type/config was not bounded
+MR-03,buffer_size=8,Metamorphic,FAIL,PASS,Restored type/config was not bounded
+MR-03,control 1 (details to confirm),Control,PASS,PASS,Test identifier not available
+MR-03,control 2 (details to confirm),Control,PASS,PASS,Test identifier not available
+MR-04,explicit_zero,Metamorphic,FAIL,PASS,Unexpected existing message instead of []
+MR-04,settings_zero,Metamorphic,FAIL,PASS,Unexpected existing message instead of []
+MR-04,explicit_override_zero,Metamorphic,FAIL,PASS,Unexpected existing message instead of []
+MR-04,positive limit control,Control,PASS,PASS,Positive limit behavior unchanged
+MR-04,import control,Control,PASS,PASS,Import behavior unchanged
+MR-05,T1: recursive type preservation,Metamorphic,FAIL,PASS,Buggy resolve_refs produced {} for recursive child; fixed preserved object type
+MR-05,T2: recursive model construction,Metamorphic,FAIL,PASS,Buggy raised error during recursive model construction; fixed constructed and validated nested model
+MR-05,T3: strict schema sanitization,Metamorphic,FAIL,PASS,Buggy produced jsonref.JsonRefError (unresolvable #/$defs/Node); fixed completed strict sanitization
+MR-05,T4: non-recursive schema control,Control,PASS,PASS,Simple non-recursive definition preserved on both revisions

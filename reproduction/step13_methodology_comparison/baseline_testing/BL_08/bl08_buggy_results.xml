@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="8" time="0.907" timestamp="2026-11-15T11:51:51.357354-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t1_valid_list" time="0.001" /><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t2_ellipsis_list" time="0.001"><failure message="assert [Ellipsis] is None">def test_bl08_t2_ellipsis_list():
+    
+        text = "[...]"
+    
+        actual = _try_parse_structured(text)
+    
+&gt;       assert actual is None
+E       assert [Ellipsis] is None
+
+baseline_tests\test_bl08_cli_rendering.py:45: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t3_valid_dictionary" time="0.001" /><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t4_non_serializable_dictionary" time="0.001"><failure message="AssertionError: assert {'status': Ellipsis} is None">def test_bl08_t4_non_serializable_dictionary():
+    
+        text = "{'status': ...}"
+    
+        actual = _try_parse_structured(text)
+    
+&gt;       assert actual is None
+E       AssertionError: assert {'status': Ellipsis} is None
+
+baseline_tests\test_bl08_cli_rendering.py:69: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t5_valid_streamed_output" time="0.000" /><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t6_rendering_fallback" time="0.001"><failure message="TypeError: Object of type ellipsis is not JSON serializable">def test_bl08_t6_rendering_fallback():
+    
+        text = "pandas,[...]"
+    
+        expected = "pandas,[...]"
+    
+&gt;       actual = _format_json_in_text(text)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+baseline_tests\test_bl08_cli_rendering.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+lib\cli\src\crewai_cli\crew_run_tui.py:122: in _format_json_in_text
+    formatted = _json.dumps(
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py:430: in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py:326: in _iterencode_list
+    yield from chunks
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py:439: in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;json.encoder.JSONEncoder object at 0x0000015AFD281B90&gt;, o = Ellipsis
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+&gt;       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type ellipsis is not JSON serializable
+
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py:180: TypeError</failure></testcase><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t7_valid_json_parsing" time="0.000" /><testcase classname="baseline_tests.test_bl08_cli_rendering" name="test_bl08_t8_valid_json_formatting" time="0.000" /></testsuite></testsuites>

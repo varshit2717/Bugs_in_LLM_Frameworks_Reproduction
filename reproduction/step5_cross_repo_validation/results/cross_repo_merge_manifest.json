@@ -1,0 +1,57 @@
+{
+  "sources_sha256": {
+    "A1_assignments_labeled(1).csv": "6fc235ac268e3c14b2403cd14a2c9e81722a2614489074069689790fc9ab5f5b",
+    "A2_assignments_independent_labeled(1).csv": "303fb2c74a1907e8efebf946746b9782bfa9fb54d79bf29f28137db678d3e28d",
+    "cross_repo_disagreement_review(2).csv": "63369129540f496c14c60e64e2be518997a89578aa07f17dff422f4c1f9fe289",
+    "final_validated_dataset.csv": "7844f1ef833cc2ac4d78b8ec58ffa4e0e671ea5d419be38a395cad1c86e53ae2"
+  },
+  "record_count": 100,
+  "disagreement_count": 26,
+  "final_status": {
+    "Include": 64,
+    "Exclude": 33,
+    "Unsure": 3
+  },
+  "unresolved_ids": [
+    "V0064",
+    "V0067",
+    "V0089"
+  ],
+  "agreement": [
+    {
+      "Dimension": "Bug_Status",
+      "Compared_PRs": 100,
+      "Agreements": 97,
+      "Exact_Agreement_Percent": 97.0,
+      "Cohens_Kappa": 0.9368
+    },
+    {
+      "Dimension": "Root_Cause",
+      "Compared_PRs": 63,
+      "Agreements": 57,
+      "Exact_Agreement_Percent": 90.48,
+      "Cohens_Kappa": 0.843
+    },
+    {
+      "Dimension": "Symptom",
+      "Compared_PRs": 63,
+      "Agreements": 49,
+      "Exact_Agreement_Percent": 77.78,
+      "Cohens_Kappa": 0.6604
+    },
+    {
+      "Dimension": "Component",
+      "Compared_PRs": 63,
+      "Agreements": 56,
+      "Exact_Agreement_Percent": 88.89,
+      "Cohens_Kappa": 0.8343
+    }
+  ],
+  "caveats": [
+    "Single human annotator; test-retest not independent inter-rater reliability",
+    "Delay/blinding between passes not independently verified",
+    "74 agreement cases carried forward without external verification",
+    "V0063 previously exposed to suggested labels",
+    "Multi-bug PRs and PR-vs-bug unit differences may limit comparability"
+  ]
+}

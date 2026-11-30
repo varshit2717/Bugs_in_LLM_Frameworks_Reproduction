@@ -1,0 +1,53 @@
+V:\Concordia\Fall 2026\PROJECT\Project-1\Bugs_in_LLM_Frameworks\reproduction\step11_metamorphic_testing\step11_autogen_pr6337\.venv_buggy\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFF.                                                                     [100%]
+================================== FAILURES ===================================
+_________________________ test_bl03_t1_buffer_size_2 __________________________
+
+    def test_bl03_t1_buffer_size_2():
+    
+        restored_context = restore_buffered_agent(2)
+    
+>       assert isinstance(
+            restored_context,
+            BufferedChatCompletionContext,
+        )
+E       assert False
+E        +  where False = isinstance(<autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000002AACBA45450>, BufferedChatCompletionContext)
+
+baseline_tests\test_bl03_context_restoration.py:69: AssertionError
+_________________________ test_bl03_t2_buffer_size_5 __________________________
+
+    def test_bl03_t2_buffer_size_5():
+    
+        restored_context = restore_buffered_agent(5)
+    
+>       assert isinstance(
+            restored_context,
+            BufferedChatCompletionContext,
+        )
+E       assert False
+E        +  where False = isinstance(<autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000002AACBA44A50>, BufferedChatCompletionContext)
+
+baseline_tests\test_bl03_context_restoration.py:85: AssertionError
+_________________________ test_bl03_t3_buffer_size_8 __________________________
+
+    def test_bl03_t3_buffer_size_8():
+    
+        restored_context = restore_buffered_agent(8)
+    
+>       assert isinstance(
+            restored_context,
+            BufferedChatCompletionContext,
+        )
+E       assert False
+E        +  where False = isinstance(<autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000002AACBAB65D0>, BufferedChatCompletionContext)
+
+baseline_tests\test_bl03_context_restoration.py:101: AssertionError
+=========================== short test summary info ===========================
+FAILED baseline_tests/test_bl03_context_restoration.py::test_bl03_t1_buffer_size_2
+FAILED baseline_tests/test_bl03_context_restoration.py::test_bl03_t2_buffer_size_5
+FAILED baseline_tests/test_bl03_context_restoration.py::test_bl03_t3_buffer_size_8
+3 failed, 1 passed, 1 deselected in 0.31s

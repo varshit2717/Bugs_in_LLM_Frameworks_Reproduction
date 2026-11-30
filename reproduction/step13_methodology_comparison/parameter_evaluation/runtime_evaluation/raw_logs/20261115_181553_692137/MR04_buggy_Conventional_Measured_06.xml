@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="1.797" timestamp="2026-11-15T18:19:37.939342-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl04_history_limit" name="test_bl04_t1_explicit_zero" time="0.003"><failure message="AssertionError: assert [{'role': 'us...ing-message'}] == []&#10;  &#10;  Left contains one more item: {'role': 'user', 'content': 'existing-message'}&#10;  Use -v to get more diff">@pytest.mark.asyncio
+    async def test_bl04_t1_explicit_zero():
+    
+        client = mock_client()
+    
+        session = OpenAIConversationsSession(
+            openai_client=client,
+        )
+    
+        output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id"
+    
+        client.conversations.create.assert_awaited_once_with(
+            items=[]
+        )
+    
+&gt;       assert output == []
+E       AssertionError: assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+baseline_tests\test_bl04_history_limit.py:92: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl04_history_limit" name="test_bl04_t2_settings_zero" time="0.003"><failure message="AssertionError: assert [{'role': 'us...ing-message'}] == []&#10;  &#10;  Left contains one more item: {'role': 'user', 'content': 'existing-message'}&#10;  Use -v to get more diff">@pytest.mark.asyncio
+    async def test_bl04_t2_settings_zero():
+    
+        client = mock_client()
+    
+        session = OpenAIConversationsSession(
+            openai_client=client,
+            session_settings=SessionSettings(limit=0),
+        )
+    
+        output = await session.get_items()
+    
+        assert session.session_id == "mr04-session-id"
+    
+        client.conversations.create.assert_awaited_once_with(
+            items=[]
+        )
+    
+&gt;       assert output == []
+E       AssertionError: assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+baseline_tests\test_bl04_history_limit.py:117: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl04_history_limit" name="test_bl04_t3_override_zero" time="0.002"><failure message="AssertionError: assert [{'role': 'us...ing-message'}] == []&#10;  &#10;  Left contains one more item: {'role': 'user', 'content': 'existing-message'}&#10;  Use -v to get more diff">@pytest.mark.asyncio
+    async def test_bl04_t3_override_zero():
+    
+        client = mock_client()
+    
+        session = OpenAIConversationsSession(
+            openai_client=client,
+            session_settings=SessionSettings(limit=5),
+        )
+    
+        output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id"
+    
+        client.conversations.create.assert_awaited_once_with(
+            items=[]
+        )
+    
+&gt;       assert output == []
+E       AssertionError: assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+E         Use -v to get more diff
+
+baseline_tests\test_bl04_history_limit.py:142: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl04_history_limit" name="test_bl04_t4_positive_limit" time="0.002" /></testsuite></testsuites>

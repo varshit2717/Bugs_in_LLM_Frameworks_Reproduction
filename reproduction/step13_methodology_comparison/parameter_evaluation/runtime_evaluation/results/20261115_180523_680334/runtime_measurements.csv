@@ -1,0 +1,9 @@
+﻿Defect_ID,Framework,Revision,Methodology,Phase,Repetition,Wall_Time_s,Pytest_Suite_Time_s,Behavioral_Tests,Passed,Failed,Errors,Skipped,Outcome_Consistent,Exit_Code,Log_File,XML_File
+MR01,LlamaIndex,buggy,Improved,Warmup,0,2.976164,2.078,2,1,1,0,0,True,1,MR01_buggy_Improved_Warmup_00.txt,MR01_buggy_Improved_Warmup_00.xml
+MR01,LlamaIndex,buggy,Conventional,Warmup,0,2.590732,1.88,3,2,1,0,0,True,1,MR01_buggy_Conventional_Warmup_00.txt,MR01_buggy_Conventional_Warmup_00.xml
+MR01,LlamaIndex,buggy,Conventional,Measured,1,2.613736,1.969,3,2,1,0,0,True,1,MR01_buggy_Conventional_Measured_01.txt,MR01_buggy_Conventional_Measured_01.xml
+MR01,LlamaIndex,buggy,Improved,Measured,1,2.521113,1.866,2,1,1,0,0,True,1,MR01_buggy_Improved_Measured_01.txt,MR01_buggy_Improved_Measured_01.xml
+MR01,LlamaIndex,fixed,Improved,Warmup,0,2.445699,1.777,2,2,0,0,0,True,0,MR01_fixed_Improved_Warmup_00.txt,MR01_fixed_Improved_Warmup_00.xml
+MR01,LlamaIndex,fixed,Conventional,Warmup,0,2.328653,1.645,3,3,0,0,0,True,0,MR01_fixed_Conventional_Warmup_00.txt,MR01_fixed_Conventional_Warmup_00.xml
+MR01,LlamaIndex,fixed,Conventional,Measured,1,2.280232,1.619,3,3,0,0,0,True,0,MR01_fixed_Conventional_Measured_01.txt,MR01_fixed_Conventional_Measured_01.xml
+MR01,LlamaIndex,fixed,Improved,Measured,1,2.560918,1.908,2,2,0,0,0,True,0,MR01_fixed_Improved_Measured_01.txt,MR01_fixed_Improved_Measured_01.xml

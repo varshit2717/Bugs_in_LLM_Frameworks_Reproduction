@@ -1,0 +1,8 @@
+﻿7212c48 vbump
+d57c3f7 Merge branch 'main' into fix/aquery-shard-identifier-falsy
+33c0ab4 fix(github-reader): add asyncio_mode=auto to unblock async tests in CI (#21937)
+bc2a060 Fix/sonnet 5 function calling (#22217)
+791f625 feat(vector-stores/vertexai): Expand support of V2 API for `VertexAIVectorStore` (#22085)
+f4f97b7 feat(anthropic): Add support for Claude Sonnet 5 (#22202)
+91fa1ec feat(bedrock-converse): Add support for Claude Sonnet 5 (#22201)
+e43751a fix(qdrant): aquery() drops falsy shard_identifier values (e.g. 0)

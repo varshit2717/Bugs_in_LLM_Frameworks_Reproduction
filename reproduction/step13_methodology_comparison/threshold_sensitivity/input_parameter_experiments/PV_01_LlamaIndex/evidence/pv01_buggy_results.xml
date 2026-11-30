@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="2.425" timestamp="2026-11-15T18:55:48.849312-05:00" hostname="Varshit"><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P01_integer_zero]" time="0.014"><failure message="AssertionError: PV01: selector call count changed for identifier=0&#10;assert 0 == 1&#10; +  where 0 = len([])&#10; +  and   1 = len([call(0)])">identifier = 0, source_calls = [call(1)]
+request = &lt;FixtureRequest for &lt;Coroutine test_pv01_shard_variation[P01_integer_zero]&gt;&gt;
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "identifier",
+        PARAMETERS,
+    )
+    async def test_pv01_shard_variation(
+        identifier,
+        source_calls,
+        request,
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        if identifier is None:
+    
+            # Conventional no-shard control.
+            expected = []
+    
+            oracle_type = "Explicit control"
+    
+        else:
+    
+            expected = transform_calls(
+                source_calls,
+                identifier,
+            )
+    
+            oracle_type = "Metamorphic substitution"
+    
+        try:
+    
+            followup_calls = (
+                await observe_selector_calls(identifier)
+            )
+    
+        except Exception as exc:
+    
+            observation = {
+                "Case_ID": case_id,
+                "Identifier": identifier,
+                "Identifier_Type": type(identifier).__name__,
+                "Oracle_Type": oracle_type,
+                "Source_Valid": True,
+                "Followup_Completed": False,
+                "Exception_Type": type(exc).__name__,
+                "Exception_Message": str(exc),
+                "Relation_Satisfied": None,
+                "Oracle_Satisfied": None,
+                "Outcome": "Execution_Error",
+            }
+    
+            print(
+                "PV01_OBSERVATION "
+                + json.dumps(observation)
+            )
+    
+            raise
+    
+        satisfied = (
+            followup_calls == expected
+        )
+    
+        observation = {
+            "Case_ID": case_id,
+            "Identifier": identifier,
+            "Identifier_Type": type(identifier).__name__,
+            "Oracle_Type": oracle_type,
+            "Source_Valid": True,
+            "Followup_Completed": True,
+            "Source_Call_Count": len(source_calls),
+            "Expected_Call_Count": len(expected),
+            "Observed_Call_Count": len(followup_calls),
+            "Source_Calls": repr(source_calls),
+            "Expected_Calls": repr(expected),
+            "Observed_Calls": repr(followup_calls),
+            "Relation_Satisfied": (
+                satisfied
+                if identifier is not None
+                else None
+            ),
+            "Oracle_Satisfied": satisfied,
+            "Outcome": (
+                "Passed"
+                if satisfied
+                else "Failed"
+            ),
+        }
+    
+        print(
+            "PV01_OBSERVATION "
+            + json.dumps(observation)
+        )
+    
+&gt;       assert len(followup_calls) == len(expected), (
+            f"PV01: selector call count changed "
+            f"for identifier={identifier!r}"
+        )
+E       AssertionError: PV01: selector call count changed for identifier=0
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +  and   1 = len([call(0)])
+
+parameter_variation_tests\test_pv01_shard_variation.py:253: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P02_integer_one]" time="0.030" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P03_integer_two]" time="0.030" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P04_integer_five]" time="0.007" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P05_integer_ten]" time="0.007" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P06_integer_hundred]" time="0.007" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P07_string_zero]" time="0.007" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P08_string_one]" time="0.009" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P09_shard_a]" time="0.007" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[P10_shard_b]" time="0.008" /><testcase classname="parameter_variation_tests.test_pv01_shard_variation" name="test_pv01_shard_variation[C01_none_control]" time="0.008" /></testsuite></testsuites>

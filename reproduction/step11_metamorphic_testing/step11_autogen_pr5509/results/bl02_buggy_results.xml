@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="0.974" timestamp="2026-11-15T17:01:24.342482-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t1_original_order" time="0.004"><failure message="AssertionError: assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']&#10;  &#10;  At index 1 diff: 'result:alpha' != 'result:beta'&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;        'result:alpha',&#10;  -     'result:beta',...&#10;  &#10;  ...Full output truncated, use '-vv' to show">@pytest.mark.asyncio
+    async def test_bl02_t1_original_order():
+    
+        summary, execution = await execute_tool_requests(
+            ("alpha", "beta", "gamma")
+        )
+    
+        expected = [
+            "result:alpha",
+            "result:beta",
+            "result:gamma",
+        ]
+    
+&gt;       assert summary == expected
+E       AssertionError: assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']
+E         
+E         At index 1 diff: 'result:alpha' != 'result:beta'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'result:alpha',
+E         -     'result:beta',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+baseline_tests\test_bl02_tool_association.py:131: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t2_first_permutation" time="0.002"><failure message="AssertionError: assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']&#10;  &#10;  At index 1 diff: 'result:gamma' != 'result:alpha'&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;        'result:gamma',&#10;  -     'result:alpha',...&#10;  &#10;  ...Full output truncated, use '-vv' to show">@pytest.mark.asyncio
+    async def test_bl02_t2_first_permutation():
+    
+        summary, execution = await execute_tool_requests(
+            ("gamma", "alpha", "beta")
+        )
+    
+        expected = [
+            "result:gamma",
+            "result:alpha",
+            "result:beta",
+        ]
+    
+&gt;       assert summary == expected
+E       AssertionError: assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']
+E         
+E         At index 1 diff: 'result:gamma' != 'result:alpha'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'result:gamma',
+E         -     'result:alpha',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+baseline_tests\test_bl02_tool_association.py:150: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t3_second_permutation" time="0.002"><failure message="AssertionError: assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']&#10;  &#10;  At index 1 diff: 'result:beta' != 'result:gamma'&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;        'result:beta',&#10;  -     'result:gamma',...&#10;  &#10;  ...Full output truncated, use '-vv' to show">@pytest.mark.asyncio
+    async def test_bl02_t3_second_permutation():
+    
+        summary, execution = await execute_tool_requests(
+            ("beta", "gamma", "alpha")
+        )
+    
+        expected = [
+            "result:beta",
+            "result:gamma",
+            "result:alpha",
+        ]
+    
+&gt;       assert summary == expected
+E       AssertionError: assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']
+E         
+E         At index 1 diff: 'result:beta' != 'result:gamma'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'result:beta',
+E         -     'result:gamma',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+baseline_tests\test_bl02_tool_association.py:169: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl02_tool_association" name="test_bl02_t4_record_imported_modules" time="0.000" /></testsuite></testsuites>

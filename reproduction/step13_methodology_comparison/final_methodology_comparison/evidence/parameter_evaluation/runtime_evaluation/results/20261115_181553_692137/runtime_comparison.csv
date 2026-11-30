@@ -1,0 +1,11 @@
+﻿Defect_ID,Revision,Baseline_Median_s,Improved_Median_s,Baseline_Repetitions,Improved_Repetitions,Runtime_Reduction_pct
+MR01,buggy,2.498503,2.607965,10,10,-4.38
+MR01,fixed,2.402865,2.420241,10,10,-0.72
+MR02,buggy,0.720468,0.701167,10,10,2.68
+MR02,fixed,0.634978,0.646197,10,10,-1.77
+MR03,buggy,0.695685,0.69244,10,10,0.47
+MR03,fixed,0.631533,0.645367,10,10,-2.19
+MR04,buggy,2.448806,2.569276,10,10,-4.92
+MR04,fixed,2.492334,2.476853,10,10,0.62
+MR05,buggy,4.054627,3.9833,10,10,1.76
+MR05,fixed,3.637794,3.677061,10,10,-1.08

@@ -1,0 +1,4 @@
+﻿Experiment,Oracle,Observed_Defect_Manifestations,Evaluable_Configurations,Detected_Manifestations,Evaluable_But_Missed,Unevaluable_Configurations,Detection_Among_Evaluable_pct,Detection_Across_All_Manifestations_pct,Historical_Defects_Detected
+PV03,Provider_Equality_Only,8,8,0,8,0,0.0,0.0,0
+PV03,Numerical_Relation_Only,8,0,0,0,8,N/A,0.0,0
+PV03,Hybrid_Oracle,8,8,8,0,0,100.0,100.0,1

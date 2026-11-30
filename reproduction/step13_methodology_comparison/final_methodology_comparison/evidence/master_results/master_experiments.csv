@@ -1,0 +1,11 @@
+﻿Experiment,Phase,Framework,PR,Tests,Buggy failures,Buggy passes,Fixed passes,Fixed failures,Root cause,Symptom,Component,Property,Evidence source,Label status
+MR-01,MR,LlamaIndex,22169,3,1,2,3,0,R5,S2,DP,Shard identifier preservation,Prior recorded summary; raw MR CSV unavailable,Provisional
+MR-02,MR,AutoGen,5509,4,3,1,4,0,R5,S2,AC,Tool result association,Prior recorded summary; raw MR CSV unavailable,Provisional
+MR-03,MR,AutoGen,6337,5,3,2,5,0,R3,S2,AC,Context restoration,Prior recorded summary; raw MR CSV unavailable,Provisional
+MR-04,MR,OpenAI Agents SDK,4365,5,3,2,5,0,R4,S2,FM,History limit zero,Prior recorded summary; raw MR CSV unavailable,Provisional
+MR-05,MR,CrewAI,5500,4,3,1,4,0,R5,S3,CS,Recursive schema preservation,Prior recorded summary; raw MR CSV unavailable,Provisional
+EV-01,EV,Haystack,12790,4,2,2,4,0,R4,S1,CS,JSON/dictionary equivalence,Pasted text(20261110-010855).txt; Pasted text(20261110-011731).txt,Reviewed; single reviewer
+EV-02,EV,LlamaIndex,21780,4,3,1,4,0,R3,S2,AC,State isolation,Pasted text(20261110-235403).txt,Reviewed; single reviewer
+EV-03,EV,CrewAI,7435,4,3,1,4,0,R5,S1,FM,Rendering robustness,EV-03 terminal logs in conversation,Reviewed; single reviewer
+EV-04,EV,OpenAI Agents SDK,4655,4,3,1,4,0,R5,S2,CS,Type/structure preservation,Pasted text(20261114-233026).txt,Reviewed; single reviewer
+EV-05,EV,LlamaIndex,20839,4,3,1,4,0,R4,S2,AC,Default equivalence,Pasted text(20261115-031810).txt,Reviewed; single reviewer

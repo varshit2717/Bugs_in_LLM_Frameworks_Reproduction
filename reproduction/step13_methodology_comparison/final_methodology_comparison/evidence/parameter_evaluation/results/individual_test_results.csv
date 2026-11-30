@@ -1,0 +1,325 @@
+﻿Experiment,Defect_ID,Framework,Methodology,Include_Final,Revision,Test_ID,Test_Name,Test_Type,Status,Test_Duration_Seconds,Failure_Message
+BL_01,MR01,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl01_shard_identifier::test_bl01_t1_zero_identifier,test_bl01_t1_zero_identifier,Behavioral,Failed,0.016,"AssertionError: assert [] == [((0,), {})]
+  
+  Right contains one more item: ((0,), {})
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  + []
+  - [
+  -     (...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_01,MR01,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl01_shard_identifier::test_bl01_t2_positive_identifier,test_bl01_t2_positive_identifier,Behavioral,Passed,0.008,
+BL_01,MR01,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl01_shard_identifier::test_bl01_t3_string_identifier,test_bl01_t3_string_identifier,Behavioral,Passed,0.007,
+BL_01,MR01,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl01_shard_identifier::test_bl01_t1_zero_identifier,test_bl01_t1_zero_identifier,Behavioral,Passed,0.008,
+BL_01,MR01,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl01_shard_identifier::test_bl01_t2_positive_identifier,test_bl01_t2_positive_identifier,Behavioral,Passed,0.006,
+BL_01,MR01,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl01_shard_identifier::test_bl01_t3_string_identifier,test_bl01_t3_string_identifier,Behavioral,Passed,0.006,
+BL_02,MR02,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl02_tool_association::test_bl02_t1_original_order,test_bl02_t1_original_order,Behavioral,Failed,0.004,"AssertionError: assert ['result:alph...result:alpha'] == ['result:alph...result:gamma']
+  
+  At index 1 diff: 'result:alpha' != 'result:beta'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        'result:alpha',
+  -     'result:beta',...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_02,MR02,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl02_tool_association::test_bl02_t2_first_permutation,test_bl02_t2_first_permutation,Behavioral,Failed,0.002,"AssertionError: assert ['result:gamm...result:gamma'] == ['result:gamm...'result:beta']
+  
+  At index 1 diff: 'result:gamma' != 'result:alpha'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        'result:gamma',
+  -     'result:alpha',...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_02,MR02,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl02_tool_association::test_bl02_t3_second_permutation,test_bl02_t3_second_permutation,Behavioral,Failed,0.002,"AssertionError: assert ['result:beta...'result:beta'] == ['result:beta...result:alpha']
+  
+  At index 1 diff: 'result:beta' != 'result:gamma'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        'result:beta',
+  -     'result:gamma',...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_02,MR02,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl02_tool_association::test_bl02_t4_record_imported_modules,test_bl02_t4_record_imported_modules,Environment,Passed,0.0,
+BL_02,MR02,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl02_tool_association::test_bl02_t1_original_order,test_bl02_t1_original_order,Behavioral,Passed,0.002,
+BL_02,MR02,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl02_tool_association::test_bl02_t2_first_permutation,test_bl02_t2_first_permutation,Behavioral,Passed,0.002,
+BL_02,MR02,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl02_tool_association::test_bl02_t3_second_permutation,test_bl02_t3_second_permutation,Behavioral,Passed,0.001,
+BL_02,MR02,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl02_tool_association::test_bl02_t4_record_imported_modules,test_bl02_t4_record_imported_modules,Environment,Passed,0.0,
+BL_03,MR03,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl03_context_restoration::test_bl03_t1_buffer_size_2,test_bl03_t1_buffer_size_2,Behavioral,Failed,0.001,"assert False
+ +  where False = isinstance(<autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001B5B1EFDDD0>, BufferedChatCompletionContext)"
+BL_03,MR03,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl03_context_restoration::test_bl03_t2_buffer_size_5,test_bl03_t2_buffer_size_5,Behavioral,Failed,0.001,"assert False
+ +  where False = isinstance(<autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001B5B1EFDD50>, BufferedChatCompletionContext)"
+BL_03,MR03,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl03_context_restoration::test_bl03_t3_buffer_size_8,test_bl03_t3_buffer_size_8,Behavioral,Failed,0.001,"assert False
+ +  where False = isinstance(<autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001B5B1EFF890>, BufferedChatCompletionContext)"
+BL_03,MR03,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl03_context_restoration::test_bl03_t4_default_context,test_bl03_t4_default_context,Behavioral,Passed,0.001,
+BL_03,MR03,AutoGen,Conventional,True,Buggy,baseline_tests.test_bl03_context_restoration::test_bl03_t5_record_loaded_modules,test_bl03_t5_record_loaded_modules,Environment,Passed,0.0,
+BL_03,MR03,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl03_context_restoration::test_bl03_t1_buffer_size_2,test_bl03_t1_buffer_size_2,Behavioral,Passed,0.001,
+BL_03,MR03,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl03_context_restoration::test_bl03_t2_buffer_size_5,test_bl03_t2_buffer_size_5,Behavioral,Passed,0.001,
+BL_03,MR03,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl03_context_restoration::test_bl03_t3_buffer_size_8,test_bl03_t3_buffer_size_8,Behavioral,Passed,0.0,
+BL_03,MR03,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl03_context_restoration::test_bl03_t4_default_context,test_bl03_t4_default_context,Behavioral,Passed,0.0,
+BL_03,MR03,AutoGen,Conventional,True,Fixed,baseline_tests.test_bl03_context_restoration::test_bl03_t5_record_loaded_modules,test_bl03_t5_record_loaded_modules,Environment,Passed,0.0,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl04_history_limit::test_bl04_t1_explicit_zero,test_bl04_t1_explicit_zero,Behavioral,Failed,0.004,"AssertionError: assert [{'role': 'us...ing-message'}] == []
+  
+  Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl04_history_limit::test_bl04_t2_settings_zero,test_bl04_t2_settings_zero,Behavioral,Failed,0.003,"AssertionError: assert [{'role': 'us...ing-message'}] == []
+  
+  Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl04_history_limit::test_bl04_t3_override_zero,test_bl04_t3_override_zero,Behavioral,Failed,0.002,"AssertionError: assert [{'role': 'us...ing-message'}] == []
+  
+  Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl04_history_limit::test_bl04_t4_positive_limit,test_bl04_t4_positive_limit,Behavioral,Passed,0.002,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl04_history_limit::test_bl04_t5_record_import_path,test_bl04_t5_record_import_path,Environment,Passed,0.001,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl04_history_limit::test_bl04_t1_explicit_zero,test_bl04_t1_explicit_zero,Behavioral,Passed,0.003,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl04_history_limit::test_bl04_t2_settings_zero,test_bl04_t2_settings_zero,Behavioral,Passed,0.002,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl04_history_limit::test_bl04_t3_override_zero,test_bl04_t3_override_zero,Behavioral,Passed,0.002,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl04_history_limit::test_bl04_t4_positive_limit,test_bl04_t4_positive_limit,Behavioral,Passed,0.003,
+BL_04,MR04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl04_history_limit::test_bl04_t5_record_import_path,test_bl04_t5_record_import_path,Environment,Passed,0.0,
+BL_05,MR05,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl05_recursive_schema::test_bl05_t4_non_recursive_control,test_bl05_t4_non_recursive_control,Behavioral,Passed,0.001,
+BL_05,MR05,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl05_recursive_schema::test_bl05_t1_recursive_reference_resolution,test_bl05_t1_recursive_reference_resolution,Behavioral,Failed,0.001,assert {} != {}
+BL_05,MR05,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl05_recursive_schema::test_bl05_t3_strict_schema_sanitization,test_bl05_t3_strict_schema_sanitization,Behavioral,Failed,0.001,assert {} != {}
+BL_05,MR05,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl05_recursive_schema::test_bl05_t2_recursive_model_construction,test_bl05_t2_recursive_model_construction,Behavioral,Failed,0.001,jsonref.JsonRefError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+BL_05,MR05,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl05_recursive_schema::test_bl05_t1_recursive_reference_resolution,test_bl05_t1_recursive_reference_resolution,Behavioral,Passed,0.001,
+BL_05,MR05,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl05_recursive_schema::test_bl05_t3_strict_schema_sanitization,test_bl05_t3_strict_schema_sanitization,Behavioral,Passed,0.001,
+BL_05,MR05,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl05_recursive_schema::test_bl05_t4_non_recursive_control,test_bl05_t4_non_recursive_control,Behavioral,Passed,0.001,
+BL_05,MR05,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl05_recursive_schema::test_bl05_t2_recursive_model_construction,test_bl05_t2_recursive_model_construction,Behavioral,Passed,0.002,
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t1_valid_json,test_bl06_t1_valid_json,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t2_valid_dictionary,test_bl06_t2_valid_dictionary,Behavioral,Failed,0.0,"TypeError: the JSON object must be str, bytes or bytearray, not dict"
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t3_empty_json,test_bl06_t3_empty_json,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t4_empty_dictionary,test_bl06_t4_empty_dictionary,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t5_nested_json,test_bl06_t5_nested_json,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t6_nested_dictionary,test_bl06_t6_nested_dictionary,Behavioral,Failed,0.0,"TypeError: the JSON object must be str, bytes or bytearray, not dict"
+BL_06,EV01,Haystack,Conventional,True,Buggy,baseline_tests.test_bl06_tool_arguments::test_bl06_t7_simple_json,test_bl06_t7_simple_json,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t1_valid_json,test_bl06_t1_valid_json,Behavioral,Passed,0.001,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t2_valid_dictionary,test_bl06_t2_valid_dictionary,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t3_empty_json,test_bl06_t3_empty_json,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t4_empty_dictionary,test_bl06_t4_empty_dictionary,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t5_nested_json,test_bl06_t5_nested_json,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t6_nested_dictionary,test_bl06_t6_nested_dictionary,Behavioral,Passed,0.0,
+BL_06,EV01,Haystack,Conventional,True,Fixed,baseline_tests.test_bl06_tool_arguments::test_bl06_t7_simple_json,test_bl06_t7_simple_json,Behavioral,Passed,0.0,
+BL_07,EV02,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl07_state_isolation::test_bl07_t1_multi_agent_state,test_bl07_t1_multi_agent_state,Behavioral,Failed,0.003,"AssertionError: assert {'counter': 1...y': ['run-1']} == {'counter': 0, 'history': []}
+  
+  Differing items:
+  {'counter': 10} != {'counter': 0}
+  {'history': ['run-1']} != {'history': []}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_07,EV02,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl07_state_isolation::test_bl07_t2_nested_dictionary,test_bl07_t2_nested_dictionary,Behavioral,Failed,0.002,"AssertionError: assert {'settings': ...': 'default'}} == {'settings': ...': 'default'}}
+  
+  Differing items:
+  {'settings': {'temperature': 0.9, 'mode': 'default'}} != {'settings': {'temperature': 0.5, 'mode': 'default'}}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'settings': {...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_07,EV02,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl07_state_isolation::test_bl07_t3_nested_list,test_bl07_t3_nested_list,Behavioral,Failed,0.002,"AssertionError: assert {'messages': ... 'modified']}} == {'messages': ...['baseline']}}
+  
+  Differing items:
+  {'metadata': {'tags': ['baseline', 'modified']}} != {'metadata': {'tags': ['baseline']}}
+  {'messages': ['initial', 'new-message']} != {'messages': ['initial']}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {...
+  
+  ...Full output truncated, use '-vv' to show"
+BL_07,EV02,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl07_state_isolation::test_bl07_t4_scalar_control,test_bl07_t4_scalar_control,Behavioral,Passed,0.001,
+BL_07,EV02,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl07_state_isolation::test_bl07_t1_multi_agent_state,test_bl07_t1_multi_agent_state,Behavioral,Passed,0.003,
+BL_07,EV02,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl07_state_isolation::test_bl07_t2_nested_dictionary,test_bl07_t2_nested_dictionary,Behavioral,Passed,0.002,
+BL_07,EV02,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl07_state_isolation::test_bl07_t3_nested_list,test_bl07_t3_nested_list,Behavioral,Passed,0.001,
+BL_07,EV02,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl07_state_isolation::test_bl07_t4_scalar_control,test_bl07_t4_scalar_control,Behavioral,Passed,0.001,
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t1_valid_list,test_bl08_t1_valid_list,Behavioral,Passed,0.001,
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t2_ellipsis_list,test_bl08_t2_ellipsis_list,Behavioral,Failed,0.001,assert [Ellipsis] is None
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t3_valid_dictionary,test_bl08_t3_valid_dictionary,Behavioral,Passed,0.001,
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t4_non_serializable_dictionary,test_bl08_t4_non_serializable_dictionary,Behavioral,Failed,0.001,AssertionError: assert {'status': Ellipsis} is None
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t5_valid_streamed_output,test_bl08_t5_valid_streamed_output,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t6_rendering_fallback,test_bl08_t6_rendering_fallback,Behavioral,Failed,0.001,TypeError: Object of type ellipsis is not JSON serializable
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t7_valid_json_parsing,test_bl08_t7_valid_json_parsing,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Buggy,baseline_tests.test_bl08_cli_rendering::test_bl08_t8_valid_json_formatting,test_bl08_t8_valid_json_formatting,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t1_valid_list,test_bl08_t1_valid_list,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t2_ellipsis_list,test_bl08_t2_ellipsis_list,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t3_valid_dictionary,test_bl08_t3_valid_dictionary,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t4_non_serializable_dictionary,test_bl08_t4_non_serializable_dictionary,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t5_valid_streamed_output,test_bl08_t5_valid_streamed_output,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t6_rendering_fallback,test_bl08_t6_rendering_fallback,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t7_valid_json_parsing,test_bl08_t7_valid_json_parsing,Behavioral,Passed,0.0,
+BL_08,EV03,CrewAI,Conventional,True,Fixed,baseline_tests.test_bl08_cli_rendering::test_bl08_t8_valid_json_formatting,test_bl08_t8_valid_json_formatting,Behavioral,Passed,0.0,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t1_explicit_collection_schema,test_bl09_t1_explicit_collection_schema,Behavioral,Passed,0.002,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t2_variadic_tuple_schema,test_bl09_t2_variadic_tuple_schema,Behavioral,Failed,0.001,"AssertionError: assert 'integer' == 'array'
+  
+  - array
+  + integer"
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t3_explicit_collection_invocation,test_bl09_t3_explicit_collection_invocation,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t4_variadic_tuple_invocation,test_bl09_t4_variadic_tuple_invocation,Behavioral,Failed,0.001,"pydantic_core._pydantic_core.ValidationError: 2 validation errors for tuple_variadic_args
+args.0
+  Input should be a valid integer [type=int_type, input_value=[1, 2], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type
+args.1
+  Input should be a valid integer [type=int_type, input_value=[3, 4], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type"
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t5_invalid_explicit_collection,test_bl09_t5_invalid_explicit_collection,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t6_invalid_variadic_tuple,test_bl09_t6_invalid_variadic_tuple,Behavioral,Failed,0.001,Failed: DID NOT RAISE ValidationError
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Buggy,baseline_tests.test_bl09_variadic_schema::test_bl09_t7_scalar_variadic_control,test_bl09_t7_scalar_variadic_control,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t1_explicit_collection_schema,test_bl09_t1_explicit_collection_schema,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t2_variadic_tuple_schema,test_bl09_t2_variadic_tuple_schema,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t3_explicit_collection_invocation,test_bl09_t3_explicit_collection_invocation,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t4_variadic_tuple_invocation,test_bl09_t4_variadic_tuple_invocation,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t5_invalid_explicit_collection,test_bl09_t5_invalid_explicit_collection,Behavioral,Passed,0.002,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t6_invalid_variadic_tuple,test_bl09_t6_invalid_variadic_tuple,Behavioral,Passed,0.001,
+BL_09,EV04,OpenAI Agents SDK,Conventional,True,Fixed,baseline_tests.test_bl09_variadic_schema::test_bl09_t7_scalar_variadic_control,test_bl09_t7_scalar_variadic_control,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t1_explicit_string_default,test_bl10_t1_explicit_string_default,Behavioral,Passed,0.002,
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t2_omitted_string_default,test_bl10_t2_omitted_string_default,Behavioral,Failed,0.001,"AssertionError: assert FieldInfo(annotation=NoneType, required=False, default='Berlin') == 'Berlin'"
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t3_explicit_numeric_defaults,test_bl10_t3_explicit_numeric_defaults,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t4_omitted_numeric_defaults,test_bl10_t4_omitted_numeric_defaults,Behavioral,Failed,0.001,TypeError: unsupported operand type(s) for *: 'FieldInfo' and 'FieldInfo'
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t5_explicit_async_default,test_bl10_t5_explicit_async_default,Behavioral,Passed,0.002,
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t6_omitted_async_default,test_bl10_t6_omitted_async_default,Behavioral,Failed,0.002,"assert FieldInfo(annotation=NoneType, required=False, default='ready') == 'ready'
+ +  where FieldInfo(annotation=NoneType, required=False, default='ready') = ToolOutput(blocks=[TextBlock(block_type='text', text=""annotation=NoneType required=False default='ready'"")], tool_name='get_status', raw_input={'args': (), 'kwargs': {}}, raw_output=FieldInfo(annotation=NoneType, required=False, default='ready'), is_error=False).raw_output"
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t7_explicit_default_control,test_bl10_t7_explicit_default_control,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Buggy,baseline_tests.test_bl10_field_defaults::test_bl10_t8_explicit_override_control,test_bl10_t8_explicit_override_control,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t1_explicit_string_default,test_bl10_t1_explicit_string_default,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t2_omitted_string_default,test_bl10_t2_omitted_string_default,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t3_explicit_numeric_defaults,test_bl10_t3_explicit_numeric_defaults,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t4_omitted_numeric_defaults,test_bl10_t4_omitted_numeric_defaults,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t5_explicit_async_default,test_bl10_t5_explicit_async_default,Behavioral,Passed,0.002,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t6_omitted_async_default,test_bl10_t6_omitted_async_default,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t7_explicit_default_control,test_bl10_t7_explicit_default_control,Behavioral,Passed,0.001,
+BL_10,EV05,LlamaIndex,Conventional,True,Fixed,baseline_tests.test_bl10_field_defaults::test_bl10_t8_explicit_override_control,test_bl10_t8_explicit_override_control,Behavioral,Passed,0.001,
+MR_01_V2,MR01,LlamaIndex,Improved,True,Buggy,improved_metamorphic_tests.test_mr01_v2_shard_relation::test_mr01_v2_r1_zero_substitution,test_mr01_v2_r1_zero_substitution,Behavioral,Failed,0.056,"AssertionError: BUG: zero identifier changed selector call count
+assert 0 == 1
+ +  where 0 = len([])
+ +  and   1 = len([call(1)])"
+MR_01_V2,MR01,LlamaIndex,Improved,True,Buggy,improved_metamorphic_tests.test_mr01_v2_shard_relation::test_mr01_v2_r2_string_substitution,test_mr01_v2_r2_string_substitution,Behavioral,Passed,0.006,
+MR_01_V2,MR01,LlamaIndex,Improved,True,Fixed,improved_metamorphic_tests.test_mr01_v2_shard_relation::test_mr01_v2_r1_zero_substitution,test_mr01_v2_r1_zero_substitution,Behavioral,Passed,0.012,
+MR_01_V2,MR01,LlamaIndex,Improved,True,Fixed,improved_metamorphic_tests.test_mr01_v2_shard_relation::test_mr01_v2_r2_string_substitution,test_mr01_v2_r2_string_substitution,Behavioral,Passed,0.048,
+MR_02_V2,MR02,AutoGen,Improved,True,Buggy,improved_metamorphic_tests.test_mr02_v2_permutation::test_mr02_v2_r1_first_permutation,test_mr02_v2_r1_first_permutation,Behavioral,Failed,0.005,"AssertionError: BUG: summary permutation relation violated
+assert ['result:gamm...result:gamma'] == ['result:alph...result:alpha']
+  
+  At index 0 diff: 'result:gamma' != 'result:alpha'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+  -     'result:alpha',
+  ?              ^^^...
+  
+  ...Full output truncated, use '-vv' to show"
+MR_02_V2,MR02,AutoGen,Improved,True,Buggy,improved_metamorphic_tests.test_mr02_v2_permutation::test_mr02_v2_r2_second_permutation,test_mr02_v2_r2_second_permutation,Behavioral,Failed,0.003,"AssertionError: BUG: summary permutation relation violated
+assert ['result:beta...'result:beta'] == ['result:alph...result:alpha']
+  
+  At index 0 diff: 'result:beta' != 'result:alpha'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+  -     'result:alpha',
+  ?             ^^^^...
+  
+  ...Full output truncated, use '-vv' to show"
+MR_02_V2,MR02,AutoGen,Improved,True,Fixed,improved_metamorphic_tests.test_mr02_v2_permutation::test_mr02_v2_r1_first_permutation,test_mr02_v2_r1_first_permutation,Behavioral,Passed,0.004,
+MR_02_V2,MR02,AutoGen,Improved,True,Fixed,improved_metamorphic_tests.test_mr02_v2_permutation::test_mr02_v2_r2_second_permutation,test_mr02_v2_r2_second_permutation,Behavioral,Passed,0.002,
+MR_03_V2,MR03,AutoGen,Improved,True,Buggy,improved_metamorphic_tests.test_mr03_v2_context_relation::test_mr03_v2_r1_buffer_increment_3,test_mr03_v2_r1_buffer_increment_3,Behavioral,Failed,0.001,"AssertionError: BUG: source context type was not preserved
+assert <class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'> is BufferedChatCompletionContext"
+MR_03_V2,MR03,AutoGen,Improved,True,Buggy,improved_metamorphic_tests.test_mr03_v2_context_relation::test_mr03_v2_r2_buffer_increment_6,test_mr03_v2_r2_buffer_increment_6,Behavioral,Failed,0.001,"AssertionError: BUG: source context type was not preserved
+assert <class 'autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext'> is BufferedChatCompletionContext"
+MR_03_V2,MR03,AutoGen,Improved,True,Buggy,improved_metamorphic_tests.test_mr03_v2_context_relation::test_mr03_v2_default_context_control,test_mr03_v2_default_context_control,Behavioral,Passed,0.001,
+MR_03_V2,MR03,AutoGen,Improved,True,Fixed,improved_metamorphic_tests.test_mr03_v2_context_relation::test_mr03_v2_r1_buffer_increment_3,test_mr03_v2_r1_buffer_increment_3,Behavioral,Passed,0.001,
+MR_03_V2,MR03,AutoGen,Improved,True,Fixed,improved_metamorphic_tests.test_mr03_v2_context_relation::test_mr03_v2_r2_buffer_increment_6,test_mr03_v2_r2_buffer_increment_6,Behavioral,Passed,0.0,
+MR_03_V2,MR03,AutoGen,Improved,True,Fixed,improved_metamorphic_tests.test_mr03_v2_context_relation::test_mr03_v2_default_context_control,test_mr03_v2_default_context_control,Behavioral,Passed,0.0,
+MR_04_V2,MR04,OpenAI Agents SDK,Improved,True,Buggy,improved_metamorphic_tests.test_mr04_v2_history_relation::test_mr04_v2_r1_explicit_zero,test_mr04_v2_r1_explicit_zero,Behavioral,Failed,0.028,"AssertionError: BUG: zero limit did not eliminate source history for explicit_zero
+assert [{'role': 'us...ing-message'}] == []
+  
+  Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {...
+  
+  ...Full output truncated, use '-vv' to show"
+MR_04_V2,MR04,OpenAI Agents SDK,Improved,True,Buggy,improved_metamorphic_tests.test_mr04_v2_history_relation::test_mr04_v2_r2_settings_zero,test_mr04_v2_r2_settings_zero,Behavioral,Failed,0.003,"AssertionError: BUG: zero limit did not eliminate source history for settings_zero
+assert [{'role': 'us...ing-message'}] == []
+  
+  Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {...
+  
+  ...Full output truncated, use '-vv' to show"
+MR_04_V2,MR04,OpenAI Agents SDK,Improved,True,Buggy,improved_metamorphic_tests.test_mr04_v2_history_relation::test_mr04_v2_r3_override_zero,test_mr04_v2_r3_override_zero,Behavioral,Failed,0.014,"AssertionError: BUG: zero limit did not eliminate source history for override_zero
+assert [{'role': 'us...ing-message'}] == []
+  
+  Left contains one more item: {'role': 'user', 'content': 'existing-message'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {...
+  
+  ...Full output truncated, use '-vv' to show"
+MR_04_V2,MR04,OpenAI Agents SDK,Improved,True,Fixed,improved_metamorphic_tests.test_mr04_v2_history_relation::test_mr04_v2_r1_explicit_zero,test_mr04_v2_r1_explicit_zero,Behavioral,Passed,0.02,
+MR_04_V2,MR04,OpenAI Agents SDK,Improved,True,Fixed,improved_metamorphic_tests.test_mr04_v2_history_relation::test_mr04_v2_r2_settings_zero,test_mr04_v2_r2_settings_zero,Behavioral,Passed,0.002,
+MR_04_V2,MR04,OpenAI Agents SDK,Improved,True,Fixed,improved_metamorphic_tests.test_mr04_v2_history_relation::test_mr04_v2_r3_override_zero,test_mr04_v2_r3_override_zero,Behavioral,Passed,0.003,
+MR_05_V2,MR05,CrewAI,Improved,False,Buggy,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_r3_strict_sanitization,test_mr05_v2_r3_strict_sanitization,Behavioral,Failed,0.001,"AssertionError: BUG: strict sanitization changed child type
+assert None == 'object'
+ +  where None = <built-in method get of dict object at 0x000001D93142E6C0>('type')
+ +    where <built-in method get of dict object at 0x000001D93142E6C0> = {}.get
+ +  and   'object' = <built-in method get of dict object at 0x000001D97FE60940>('type')
+ +    where <built-in method get of dict object at 0x000001D97FE60940> = {'additionalProperties': False, 'properties': {'children': {'items': {'additionalProperties': False, 'properties': {}, 'required': [], 'type': 'object'}, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': ['name', 'children'], 'type': 'object'}.get"
+MR_05_V2,MR05,CrewAI,Improved,False,Buggy,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_r1_reference_substitution,test_mr05_v2_r1_reference_substitution,Behavioral,Failed,0.001,"AssertionError: BUG: recursive child object type changed
+assert None == 'object'
+ +  where None = <built-in method get of dict object at 0x000001D931894280>('type')
+ +    where <built-in method get of dict object at 0x000001D931894280> = {}.get
+ +  and   'object' = <built-in method get of dict object at 0x000001D931897EC0>('type')
+ +    where <built-in method get of dict object at 0x000001D931897EC0> = {'properties': {'children': {'items': {'type': 'object'}, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': ['name'], 'type': 'object'}.get"
+MR_05_V2,MR05,CrewAI,Improved,False,Buggy,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_non_recursive_control,test_mr05_v2_non_recursive_control,Behavioral,Passed,0.0,
+MR_05_V2,MR05,CrewAI,Improved,False,Buggy,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_r2_model_validation,test_mr05_v2_r2_model_validation,Behavioral,Failed,0.001,jsonref.JsonRefError: Error while resolving `#/$defs/Leaf`: Unresolvable JSON pointer: '/$defs/Leaf'
+MR_05_V2,MR05,CrewAI,Improved,False,Fixed,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_r3_strict_sanitization,test_mr05_v2_r3_strict_sanitization,Behavioral,Passed,0.001,
+MR_05_V2,MR05,CrewAI,Improved,False,Fixed,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_r1_reference_substitution,test_mr05_v2_r1_reference_substitution,Behavioral,Passed,0.001,
+MR_05_V2,MR05,CrewAI,Improved,False,Fixed,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_non_recursive_control,test_mr05_v2_non_recursive_control,Behavioral,Passed,0.0,
+MR_05_V2,MR05,CrewAI,Improved,False,Fixed,improved_metamorphic_tests.test_mr05_v2_recursive_relation::test_mr05_v2_r2_model_validation,test_mr05_v2_r2_model_validation,Behavioral,Passed,0.007,
+MR_05_V3,MR05,CrewAI,Improved,True,Buggy,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v2_non_recursive_control,test_mr05_v2_non_recursive_control,Behavioral,Passed,0.001,
+MR_05_V3,MR05,CrewAI,Improved,True,Buggy,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v3_r3_strict_sanitization,test_mr05_v3_r3_strict_sanitization,Behavioral,Failed,0.001,"AssertionError: BUG: strict sanitization changed child type
+assert None == 'object'
+ +  where None = <built-in method get of dict object at 0x000001CE34799780>('type')
+ +    where <built-in method get of dict object at 0x000001CE34799780> = {}.get
+ +  and   'object' = <built-in method get of dict object at 0x000001CE34799400>('type')
+ +    where <built-in method get of dict object at 0x000001CE34799400> = {'additionalProperties': False, 'properties': {'children': {'items': {'additionalProperties': False, 'properties': {}, 'required': [], 'type': 'object'}, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': ['name', 'children'], 'type': 'object'}.get"
+MR_05_V3,MR05,CrewAI,Improved,True,Buggy,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v3_r1_reference_substitution,test_mr05_v3_r1_reference_substitution,Behavioral,Failed,0.001,"AssertionError: BUG: recursive child object type changed
+assert None == 'object'
+ +  where None = <built-in method get of dict object at 0x000001CE348D3AC0>('type')
+ +    where <built-in method get of dict object at 0x000001CE348D3AC0> = {}.get
+ +  and   'object' = <built-in method get of dict object at 0x000001CE34799A80>('type')
+ +    where <built-in method get of dict object at 0x000001CE34799A80> = {'properties': {'children': {'items': {'type': 'object'}, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': ['name'], 'type': 'object'}.get"
+MR_05_V3,MR05,CrewAI,Improved,True,Buggy,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v3_r2_model_validation,test_mr05_v3_r2_model_validation,Behavioral,Failed,0.007,jsonref.JsonRefError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+MR_05_V3,MR05,CrewAI,Improved,True,Fixed,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v2_non_recursive_control,test_mr05_v2_non_recursive_control,Behavioral,Passed,0.001,
+MR_05_V3,MR05,CrewAI,Improved,True,Fixed,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v3_r3_strict_sanitization,test_mr05_v3_r3_strict_sanitization,Behavioral,Passed,0.001,
+MR_05_V3,MR05,CrewAI,Improved,True,Fixed,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v3_r1_reference_substitution,test_mr05_v3_r1_reference_substitution,Behavioral,Passed,0.0,
+MR_05_V3,MR05,CrewAI,Improved,True,Fixed,improved_metamorphic_tests.test_mr05_v3_recursive_relation::test_mr05_v3_r2_model_validation,test_mr05_v3_r2_model_validation,Behavioral,Passed,0.003,

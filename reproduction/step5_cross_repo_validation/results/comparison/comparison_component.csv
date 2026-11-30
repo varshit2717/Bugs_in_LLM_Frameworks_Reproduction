@@ -1,0 +1,5 @@
+Dimension,Code,Category,Paper_Count,Paper_Pct,Reproduction_Count,Reproduction_Pct,Validation_Count,Validation_Pct,Validation_minus_Paper_pp,Validation_minus_Reproduction_pp
+Component,DP,Data Preprocessing,408,39.77,87,42.44,2,3.12,-36.65,-39.32
+Component,CS,Core Schema,247,24.07,57,27.8,14,21.88,-2.19,-5.92
+Component,AC,Agent Construction,100,9.75,37,18.05,27,42.19,32.44,24.14
+Component,FM,Featured Module,271,26.41,24,11.71,21,32.81,6.4,21.1

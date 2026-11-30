@@ -1,0 +1,19 @@
+﻿Topic,Research protocol / note
+Scope,"Five intentionally selected historical PRs across LlamaIndex, AutoGen, OpenAI Agents SDK and CrewAI."
+Counting unit,Each parametrized test case counts once; controls are included in total test count.
+Success criterion,An MR exposes a targeted fault if the relevant test fails on the buggy commit and passes on the fixed commit.
+Causality caveat,"Passing fixed revision supports fix sensitivity, not generalization to unseen bugs."
+Paper comparison,"Paper: Xue et al., ASE 2025. 9 R codes / 6 S codes, original 1,026 bug instances."
+Paper link,https://doi.org/10.1109/ASE63991.2025.00278
+SHA caveat,Some historical revisions stored as short hashes; resolve full SHA before archival.
+Taxonomy status,Previously reviewed MR01–MR04 labels retained. MR05: R5 / CS; primary S3 provisional (T2/T3 exception traces should be reviewed).
+Follow-up,"Regenerate root cause, symptom and component figures using one primary label per PR; do not interpret counts as prevalence in the framework population."
+Next framework,Next: independent unseen-PR selection and prospective MR generation; assess negative controls and detection reliability.
+Taxonomy review date,2026-11-07
+Taxonomy evidence,MR01–MR04 previously reviewed; MR05 PR #5500 and local buggy/fixed pytest outputs appended.
+Primary categorization,"Single primary R/S/component code per PR; classifications describe observed framework behavior, not pytest assertion failure."
+Alternative categories,"MR03 R3/R5, MR04 R4/R5, MR05 S3/S1 interpretation alternatives; see Taxonomy Evidence."
+Review limitations,"MR01–MR04 counts imported from earlier workbook. MR05 counts based on user-provided local pytest logs, not re-run here."
+MR-05 buggy commit,749fe85325e3cf6df79e7bc39e67992b62ba724c
+MR-05 fixed commit,878a98463eebcda37d8aa8803b5e132dc0648c71
+MR-05 evidence,buggy_results_all.txt and fixed_results_all.txt remain in user's local MR_05_CrewAI worktrees; summary pasted in chat.

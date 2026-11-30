@@ -1,0 +1,2 @@
+﻿Defect_Manifestations,Restricted_Detected,Restricted_Evaluable_Missed,Restricted_Unevaluable,Restricted_Detection_pct,Hybrid_Detected,Hybrid_Detection_pct,Additional_Detected,Detection_Improvement_pp,Comparison_Type
+38,23,2,13,60.53,38,100.0,15,39.47,Retrospective heterogeneous oracle ablation

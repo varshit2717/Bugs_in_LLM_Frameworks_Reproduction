@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0",
+  "date_period": "2025-01-01..2026-03-31",
+  "repos": {
+    "GoogleADK": "google/adk-python",
+    "OpenAIAgents": "openai/openai-agents-python"
+  },
+  "query_keyword": "fix in:title",
+  "seed": 42,
+  "requested_per_repo": 50,
+  "retrieved_candidates": {
+    "GoogleADK": 160,
+    "OpenAIAgents": 300
+  },
+  "selected_per_repo": {
+    "GoogleADK": 50,
+    "OpenAIAgents": 50
+  },
+  "created_utc": "2026-11-02T23:44:57.544523+00:00",
+  "protocol_sha256": "b32608981be861b6676a225c6a1caf76c1780f245f7eb58ebfd70a5596ce33dd",
+  "taxonomy_sha256": "b36ecc9058e2e1e369a66ee90e29a4ab6bf0d80f5f48d911493f9000897d9133",
+  "pool_sha256": "0ca087224892beba8348c3f12b5762e91b2b0e90122ad7147945c2bed3b99e8e",
+  "manifest_sha256": "160373a876f5e5b2f7e3cce4e238b15a1931e8771b5436a3a66abcd1675bf22b",
+  "a1_packet_sha256_at_creation": "6a2d7b0965b1194c4bf3cd6c3825a1c4b47d51e364d66bc9ca1f29fd6078b372",
+  "a2_packet_sha256_at_creation": "8569cc682b8a6d4cb7249ff2a29a75de7a01b83eaf45fa37690511276492ed5a"
+}

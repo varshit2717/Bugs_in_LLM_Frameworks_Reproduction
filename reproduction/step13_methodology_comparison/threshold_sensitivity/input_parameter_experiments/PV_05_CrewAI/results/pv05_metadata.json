@@ -1,0 +1,56 @@
+{
+  "Experiment": "PV05",
+  "Framework": "CrewAI",
+  "PR": 5500,
+  "Root_Cause": "R5",
+  "Symptom": "S3",
+  "Symptom_Classification_Status": "Provisional",
+  "Component": "CS",
+  "Schema_Depths": [
+    2,
+    3,
+    5,
+    10
+  ],
+  "Payload_Depths": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "Parameter_Cases": 14,
+  "Total_Observations": 28,
+  "Historical_Defects": 1,
+  "Random_Seed": 42,
+  "Matched_Test_Order": true,
+  "External_LLM": false,
+  "Test_SHA256": "6d6642117147cb795640cf0a84f28130854f114b425539b1ab80e22f5953a56e",
+  "Defect_Manifestation_Cases": [
+    "R1_depth_2",
+    "R1_depth_3",
+    "R1_depth_5",
+    "R1_depth_10",
+    "R2_depth_1",
+    "R2_depth_2",
+    "R2_depth_3",
+    "R2_depth_5",
+    "R2_depth_10",
+    "R3_depth_2",
+    "R3_depth_3",
+    "R3_depth_5",
+    "R3_depth_10"
+  ],
+  "Limitations": [
+    "One known historical defect.",
+    "Selected finite schema and payload depths.",
+    "R1 and R3 compare selected structural properties, not full schema equivalence.",
+    "Identical recursive utility inputs are cached.",
+    "Cached exceptions are dependent observations.",
+    "Buggy recursive model construction fails before payload depth can be evaluated.",
+    "Oracle comparison is retrospective.",
+    "Alternative relation-only policies may classify target exceptions as failures.",
+    "Execution-budget reduction is design-derived rather than a measured runtime improvement.",
+    "The fixed historical revision may include other changes beyond the specific bug fix."
+  ]
+}

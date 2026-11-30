@@ -1,0 +1,3 @@
+﻿Experiment,Framework,Revision,Total_Cases,Passed,Failed,Pass_Rate_pct,Buffered_Cases,Context_Types_Preserved,Buffer_Sizes_Preserved,Configurations_Preserved,Provider_Relations_Satisfied,Numerical_Relations_Evaluable,Numerical_Relations_Satisfied,Numerical_Relations_Violated,Numerical_Relations_Unevaluable,Explicit_Controls,Controls_Passed,Design_Derived_Round_Trips,Execution_Errors,Outcome_Inconsistencies
+PV03,AutoGen,buggy,9,1,8,11.11,8,0,0,0,8,0,0,0,8,1,1,10,0,0
+PV03,AutoGen,fixed,9,9,0,100.0,8,8,8,8,8,8,8,0,0,1,1,10,0,0

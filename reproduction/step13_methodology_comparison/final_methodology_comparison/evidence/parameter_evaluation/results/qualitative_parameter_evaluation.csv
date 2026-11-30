@@ -1,0 +1,6 @@
+﻿Defect_ID,Improved_Experiment,Transformation,Oracle_Type,Explicit_Oracle,Cross_Execution_Relation,Source_Reuse,Source_Validity_Check,Buggy_Source_Status,Primary_Detection,Followup_Count,Limitation
+MR01,MR_01_V2,Shard substitution,Hybrid,Yes,Yes,Yes,Yes,Valid,Selector invocation consistency,2,Mocked selector; explicit source checks
+MR02,MR_02_V2,Permutation equivariance,Hybrid,Yes,Yes,Yes,Yes,Underlying tool execution valid; summary defective,Summary permutation violation,2,Deterministic replay client; no live model execution
+MR03,MR_03_V2,Configuration transformation,Hybrid,Yes,Yes,Yes,Yes,Invalid,Source context type assertion,2,Numerical relation not reached on buggy revision
+MR04,MR_04_V2,Positive-to-zero boundary,Hybrid,Yes,Yes,Yes,Yes,Valid,Zero-history output assertion,3,Empty-slice assertion equivalent to expected empty output; mocked API
+MR05,MR_05_V3,Inline-to-recursive schema transformation,Hybrid,Yes,Yes,No,Yes,Valid,Follow-up schema assertion or execution exception,3,Additional utility invocations; recursion not isolated from reference introduction

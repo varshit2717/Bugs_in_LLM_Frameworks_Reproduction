@@ -1,0 +1,17 @@
+# Local Python environments and generated caches
+.venv*/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+node_modules/
+
+# Local Git repositories used to fetch historical revisions
+/reproduction/step11_metamorphic_testing/step11_autogen_pr5509/autogen_history/
+/reproduction/step11_metamorphic_testing/step11_autogen_pr6337/autogen_history/
+/reproduction/step11_metamorphic_testing/step11_openai_agents_pr4365/history/

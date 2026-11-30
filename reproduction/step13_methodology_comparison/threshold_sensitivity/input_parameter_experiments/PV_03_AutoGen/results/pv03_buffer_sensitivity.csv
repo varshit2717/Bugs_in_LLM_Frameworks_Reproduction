@@ -1,0 +1,9 @@
+﻿Case_ID,Requested_Buffer_Size,Buggy_Restored_Buffer,Fixed_Restored_Buffer,Buggy_Buffer_Preservation_pct,Fixed_Buffer_Preservation_pct,Expected_Delta,Buggy_Observed_Delta,Fixed_Observed_Delta,Buggy_Numerical_Relation,Fixed_Numerical_Relation
+P01_buffer_1,1,,1,0,100,-1,,-1,Not_Evaluable,Satisfied
+P02_buffer_2,2,,2,0,100,0,,0,Not_Evaluable,Satisfied
+P03_buffer_3,3,,3,0,100,1,,1,Not_Evaluable,Satisfied
+P04_buffer_5,5,,5,0,100,3,,3,Not_Evaluable,Satisfied
+P05_buffer_8,8,,8,0,100,6,,6,Not_Evaluable,Satisfied
+P06_buffer_10,10,,10,0,100,8,,8,Not_Evaluable,Satisfied
+P07_buffer_20,20,,20,0,100,18,,18,Not_Evaluable,Satisfied
+P08_buffer_50,50,,50,0,100,48,,48,Not_Evaluable,Satisfied

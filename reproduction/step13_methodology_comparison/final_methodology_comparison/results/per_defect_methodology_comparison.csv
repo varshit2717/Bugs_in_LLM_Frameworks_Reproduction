@@ -1,0 +1,6 @@
+﻿Defect_ID,Framework,PR,M1_Conventional_Behavioral_Tests,M1_Conventional_Buggy_Failures,M1_Conventional_Fixed_Passes,M1_Conventional_Historical_Defect_Detected,M1_Conventional_Planned_Target_Invocations,M2_Initial_MR_Behavioral_Tests,M2_Initial_MR_Buggy_Failures,M2_Initial_MR_Fixed_Passes,M2_Initial_MR_Historical_Defect_Detected,M2_Initial_MR_Planned_Target_Invocations,M3_Improved_MR_Behavioral_Tests,M3_Improved_MR_Buggy_Failures,M3_Improved_MR_Fixed_Passes,M3_Improved_MR_Historical_Defect_Detected,M3_Improved_MR_Planned_Target_Invocations,Test_Count_Reduction_pct,Invocation_Overhead_pct
+MR01,LlamaIndex,22169,3,1,3,1,3,3,1,3,1,N/A,2,1,2,1,3,33.33,0.0
+MR02,AutoGen,5509,3,3,3,1,3,3,3,3,1,N/A,2,2,2,1,3,33.33,0.0
+MR03,AutoGen,6337,4,3,4,1,4,4,3,4,1,N/A,3,2,3,1,4,25.0,0.0
+MR04,OpenAI Agents SDK,4365,4,3,4,1,4,4,3,4,1,N/A,3,3,3,1,4,25.0,0.0
+MR05,CrewAI,5500,4,3,4,1,4,4,3,4,1,N/A,4,3,4,1,7,0.0,75.0

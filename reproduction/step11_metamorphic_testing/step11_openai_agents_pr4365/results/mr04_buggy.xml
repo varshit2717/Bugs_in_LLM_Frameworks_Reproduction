@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="5" time="3.230" timestamp="2026-11-07T17:28:52.156803-05:00" hostname="Varshit"><testcase classname="test_mr04_sessions" name="test_mr04_zero_history_boundary[explicit_zero]" time="0.019"><failure message="AssertionError: MR-04: expected no history for explicit_zero, got [{'role': 'user', 'content': 'existing-message'}]&#10;assert [{'role': 'us...ing-message'}] == []&#10;  &#10;  Left contains one more item: #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mrole#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33muser#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcontent#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mexisting-message#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m&#10;  &#10;[+6 more lines; full report in element text]">mode = 'explicit_zero'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("mode", [
+        "explicit_zero",
+        "settings_zero",
+        "explicit_override_zero",
+    ])
+    async def test_mr04_zero_history_boundary(mode):
+        """Changing the effective history limit to 0 keeps no history and avoids API listing."""
+        client = mock_client()
+        if mode == "explicit_zero":
+            session = OpenAIConversationsSession(openai_client=client)
+            output = await session.get_items(limit=0)
+        elif mode == "settings_zero":
+            session = OpenAIConversationsSession(
+                openai_client=client,
+                session_settings=SessionSettings(limit=0),
+            )
+            output = await session.get_items()
+        else:
+            session = OpenAIConversationsSession(
+                openai_client=client,
+                session_settings=SessionSettings(limit=5),
+            )
+            output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id", "Session was not initialized"
+        client.conversations.create.assert_awaited_once_with(items=[])
+&gt;       assert output == [], f"MR-04: expected no history for {mode}, got {output!r}"
+E       AssertionError: MR-04: expected no history for explicit_zero, got [{'role': 'user', 'content': 'existing-message'}]
+E       assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mrole#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33muser#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcontent#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mexisting-message#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[91m- []#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+ [#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+     {#x1B[39;49;00m#x1B[90m#x1B[39;49;00m...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr04_sessions.py:70: AssertionError</failure></testcase><testcase classname="test_mr04_sessions" name="test_mr04_zero_history_boundary[settings_zero]" time="0.016"><failure message="AssertionError: MR-04: expected no history for settings_zero, got [{'role': 'user', 'content': 'existing-message'}]&#10;assert [{'role': 'us...ing-message'}] == []&#10;  &#10;  Left contains one more item: #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mrole#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33muser#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcontent#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mexisting-message#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m&#10;  &#10;[+6 more lines; full report in element text]">mode = 'settings_zero'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("mode", [
+        "explicit_zero",
+        "settings_zero",
+        "explicit_override_zero",
+    ])
+    async def test_mr04_zero_history_boundary(mode):
+        """Changing the effective history limit to 0 keeps no history and avoids API listing."""
+        client = mock_client()
+        if mode == "explicit_zero":
+            session = OpenAIConversationsSession(openai_client=client)
+            output = await session.get_items(limit=0)
+        elif mode == "settings_zero":
+            session = OpenAIConversationsSession(
+                openai_client=client,
+                session_settings=SessionSettings(limit=0),
+            )
+            output = await session.get_items()
+        else:
+            session = OpenAIConversationsSession(
+                openai_client=client,
+                session_settings=SessionSettings(limit=5),
+            )
+            output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id", "Session was not initialized"
+        client.conversations.create.assert_awaited_once_with(items=[])
+&gt;       assert output == [], f"MR-04: expected no history for {mode}, got {output!r}"
+E       AssertionError: MR-04: expected no history for settings_zero, got [{'role': 'user', 'content': 'existing-message'}]
+E       assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mrole#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33muser#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcontent#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mexisting-message#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[91m- []#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+ [#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+     {#x1B[39;49;00m#x1B[90m#x1B[39;49;00m...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr04_sessions.py:70: AssertionError</failure></testcase><testcase classname="test_mr04_sessions" name="test_mr04_zero_history_boundary[explicit_override_zero]" time="0.003"><failure message="AssertionError: MR-04: expected no history for explicit_override_zero, got [{'role': 'user', 'content': 'existing-message'}]&#10;assert [{'role': 'us...ing-message'}] == []&#10;  &#10;  Left contains one more item: #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mrole#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33muser#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcontent#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mexisting-message#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m&#10;  &#10;[+6 more lines; full report in element text]">mode = 'explicit_override_zero'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("mode", [
+        "explicit_zero",
+        "settings_zero",
+        "explicit_override_zero",
+    ])
+    async def test_mr04_zero_history_boundary(mode):
+        """Changing the effective history limit to 0 keeps no history and avoids API listing."""
+        client = mock_client()
+        if mode == "explicit_zero":
+            session = OpenAIConversationsSession(openai_client=client)
+            output = await session.get_items(limit=0)
+        elif mode == "settings_zero":
+            session = OpenAIConversationsSession(
+                openai_client=client,
+                session_settings=SessionSettings(limit=0),
+            )
+            output = await session.get_items()
+        else:
+            session = OpenAIConversationsSession(
+                openai_client=client,
+                session_settings=SessionSettings(limit=5),
+            )
+            output = await session.get_items(limit=0)
+    
+        assert session.session_id == "mr04-session-id", "Session was not initialized"
+        client.conversations.create.assert_awaited_once_with(items=[])
+&gt;       assert output == [], f"MR-04: expected no history for {mode}, got {output!r}"
+E       AssertionError: MR-04: expected no history for explicit_override_zero, got [{'role': 'user', 'content': 'existing-message'}]
+E       assert [{'role': 'us...ing-message'}] == []
+E         
+E         Left contains one more item: #x1B[0m{#x1B[33m'#x1B[39;49;00m#x1B[33mrole#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33muser#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m, #x1B[33m'#x1B[39;49;00m#x1B[33mcontent#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m: #x1B[33m'#x1B[39;49;00m#x1B[33mexisting-message#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m}#x1B[90m#x1B[39;49;00m
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[91m- []#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+ [#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+     {#x1B[39;49;00m#x1B[90m#x1B[39;49;00m...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr04_sessions.py:70: AssertionError</failure></testcase><testcase classname="test_mr04_sessions" name="test_positive_limit_control" time="0.002" /><testcase classname="test_mr04_sessions" name="test_record_import_path" time="0.001" /></testsuite></testsuites>

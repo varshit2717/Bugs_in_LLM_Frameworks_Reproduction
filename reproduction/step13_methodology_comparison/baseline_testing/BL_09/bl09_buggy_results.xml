@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="7" time="2.265" timestamp="2026-11-15T15:52:23.593659-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t1_explicit_collection_schema" time="0.002" /><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t2_variadic_tuple_schema" time="0.001"><failure message="AssertionError: assert 'integer' == 'array'&#10;  &#10;  - array&#10;  + integer">def test_bl09_t2_variadic_tuple_schema():
+    
+        schema = make_schema(tuple_variadic)
+    
+        items = schema.params_json_schema[
+            "properties"
+        ]["args"]["items"]
+    
+&gt;       assert items["type"] == "array"
+E       AssertionError: assert 'integer' == 'array'
+E         
+E         - array
+E         + integer
+
+baseline_tests\test_bl09_variadic_schema.py:64: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t3_explicit_collection_invocation" time="0.001" /><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t4_variadic_tuple_invocation" time="0.001"><failure message="pydantic_core._pydantic_core.ValidationError: 2 validation errors for tuple_variadic_args&#10;args.0&#10;  Input should be a valid integer [type=int_type, input_value=[1, 2], input_type=list]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/int_type&#10;args.1&#10;  Input should be a valid integer [type=int_type, input_value=[3, 4], input_type=list]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/int_type">def test_bl09_t4_variadic_tuple_invocation():
+    
+        schema = make_schema(tuple_variadic)
+    
+        payload = {
+            "args": [[1, 2], [3, 4]]
+        }
+    
+&gt;       data = schema.params_pydantic_model.model_validate(
+            payload
+        )
+E       pydantic_core._pydantic_core.ValidationError: 2 validation errors for tuple_variadic_args
+E       args.0
+E         Input should be a valid integer [type=int_type, input_value=[1, 2], input_type=list]
+E           For further information visit https://errors.pydantic.dev/2.14/v/int_type
+E       args.1
+E         Input should be a valid integer [type=int_type, input_value=[3, 4], input_type=list]
+E           For further information visit https://errors.pydantic.dev/2.14/v/int_type
+
+baseline_tests\test_bl09_variadic_schema.py:99: ValidationError</failure></testcase><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t5_invalid_explicit_collection" time="0.001" /><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t6_invalid_variadic_tuple" time="0.001"><failure message="Failed: DID NOT RAISE ValidationError">def test_bl09_t6_invalid_variadic_tuple():
+    
+        schema = make_schema(tuple_variadic)
+    
+        invalid_payload = {
+            "args": [1, 2, 3, 4]
+        }
+    
+&gt;       with pytest.raises(ValidationError):
+E       Failed: DID NOT RAISE ValidationError
+
+baseline_tests\test_bl09_variadic_schema.py:137: Failed</failure></testcase><testcase classname="baseline_tests.test_bl09_variadic_schema" name="test_bl09_t7_scalar_variadic_control" time="0.001" /></testsuite></testsuites>

@@ -1,0 +1,5 @@
+﻿Experiment,Group,Total_Cases,Buggy_Passed,Buggy_Failed,Fixed_Passed,Fixed_Failed,Buggy_Relations_Unevaluable
+PV05,R1_Resolve_Refs,4,0,4,4,0,0
+PV05,R2_Model_Validation,5,0,5,5,0,5
+PV05,R3_Strict_Sanitization,4,0,4,4,0,0
+PV05,Explicit_Control,1,1,0,1,0,0

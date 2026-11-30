@@ -1,0 +1,180 @@
+F.FF                                                                     [100%]
+================================== FAILURES ===================================
+___________________ test_bl05_t3_strict_schema_sanitization ___________________
+
+    def test_bl05_t3_strict_schema_sanitization():
+    
+        sanitized = sanitize_tool_params_for_openai_strict(
+            deepcopy(RECURSIVE_SCHEMA)
+        )
+    
+        recursive_child = (
+            sanitized["properties"]["children"]["items"]
+        )
+    
+>       assert recursive_child != {}
+E       assert {} != {}
+
+baseline_tests\test_bl05_recursive_schema.py:121: AssertionError
+__________________ test_bl05_t2_recursive_model_construction __________________
+
+self = <[<JsonRefError: "Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'"> raised in repr()] JsonRef object at 0x1a62491d160>
+document = <[<JsonRefError: "Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'"> raised in repr()] JsonRef object at 0x1a624822ad0>
+pointer = '/$defs/Node'
+
+    def resolve_pointer(self, document, pointer):
+        """
+        Resolve a json pointer ``pointer`` within the referenced ``document``.
+    
+        :argument document: the referent document
+        :argument str pointer: a json pointer URI fragment to resolve within it
+    
+        """
+        parts = unquote(pointer.lstrip("/")).split("/") if pointer else []
+    
+        for part in parts:
+            part = part.replace("~1", "/").replace("~0", "~")
+    
+            if isinstance(document, Sequence):
+                # Try to turn an array index to an int
+                try:
+                    part = int(part)
+                except ValueError:
+                    pass
+            # If a reference points inside itself, it must mean inside reference object, not the referent data
+            if document is self:
+                document = self.__reference__
+            try:
+>               document = document[part]
+                           ^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\jsonref.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[<JsonRefError: "Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'"> raised in repr()] JsonRef object at 0x1a624822ad0>
+args = [{'properties': {'children': {'items': <[<JsonRefError: "Error while resolving `#/$defs/Node`: Unresolvable JSON point...ect at 0x1a62491d160>, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': ['name'], 'type': 'object'}, '$defs']
+kwargs = {}
+
+    @wraps(func)
+    def proxied(self, *args, **kwargs):
+        args = list(args)
+        args.insert(arg_pos, self.__subject__)
+>       result = func(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: '$defs'
+
+.venv\Lib\site-packages\proxytypes.py:190: KeyError
+
+The above exception was the direct cause of the following exception:
+
+    def test_bl05_t2_recursive_model_construction():
+    
+>       model = create_model_from_schema(
+            deepcopy(RECURSIVE_SCHEMA),
+            model_name="Node",
+        )
+
+baseline_tests\test_bl05_recursive_schema.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+lib\crewai\src\crewai\utilities\pydantic_schema_utils.py:816: in create_model_from_schema
+    json_schema = dict(jsonref.replace_refs(json_schema, proxies=False))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\jsonref.py:337: in replace_refs
+    _walk_refs(result, lambda r: r.__subject__, replace=True)
+.venv\Lib\site-packages\jsonref.py:273: in _walk_refs
+    r = _walk_refs(v, func, replace=replace, _processed=_processed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\jsonref.py:273: in _walk_refs
+    r = _walk_refs(v, func, replace=replace, _processed=_processed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\jsonref.py:273: in _walk_refs
+    r = _walk_refs(v, func, replace=replace, _processed=_processed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\jsonref.py:268: in _walk_refs
+    r = func(obj)
+        ^^^^^^^^^
+.venv\Lib\site-packages\jsonref.py:337: in <lambda>
+    _walk_refs(result, lambda r: r.__subject__, replace=True)
+                                 ^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:163: in __getattribute__
+    return _oga(self, attr)
+           ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:121: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:243: in __subject__
+    self.cache = super(LazyProxy, self).__subject__
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:121: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:227: in __subject__
+    return self.callback()
+           ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:121: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\jsonref.py:140: in callback
+    result = self.resolve_pointer(base_doc, fragment)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\proxytypes.py:121: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[<JsonRefError: "Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'"> raised in repr()] JsonRef object at 0x1a62491d160>
+document = <[<JsonRefError: "Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'"> raised in repr()] JsonRef object at 0x1a624822ad0>
+pointer = '/$defs/Node'
+
+    def resolve_pointer(self, document, pointer):
+        """
+        Resolve a json pointer ``pointer`` within the referenced ``document``.
+    
+        :argument document: the referent document
+        :argument str pointer: a json pointer URI fragment to resolve within it
+    
+        """
+        parts = unquote(pointer.lstrip("/")).split("/") if pointer else []
+    
+        for part in parts:
+            part = part.replace("~1", "/").replace("~0", "~")
+    
+            if isinstance(document, Sequence):
+                # Try to turn an array index to an int
+                try:
+                    part = int(part)
+                except ValueError:
+                    pass
+            # If a reference points inside itself, it must mean inside reference object, not the referent data
+            if document is self:
+                document = self.__reference__
+            try:
+                document = document[part]
+            except (TypeError, LookupError) as e:
+>               raise self._error(
+                    "Unresolvable JSON pointer: %r" % pointer, cause=e
+                ) from e
+E               jsonref.JsonRefError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+
+.venv\Lib\site-packages\jsonref.py:181: JsonRefError
+_________________ test_bl05_t1_recursive_reference_resolution _________________
+
+    def test_bl05_t1_recursive_reference_resolution():
+    
+        resolved = resolve_refs(
+            deepcopy(RECURSIVE_SCHEMA)
+        )
+    
+        recursive_child = (
+            resolved["properties"]["children"]["items"]
+        )
+    
+>       assert recursive_child != {}
+E       assert {} != {}
+
+baseline_tests\test_bl05_recursive_schema.py:78: AssertionError
+=========================== short test summary info ===========================
+FAILED baseline_tests/test_bl05_recursive_schema.py::test_bl05_t3_strict_schema_sanitization
+FAILED baseline_tests/test_bl05_recursive_schema.py::test_bl05_t2_recursive_model_construction
+FAILED baseline_tests/test_bl05_recursive_schema.py::test_bl05_t1_recursive_reference_resolution
+3 failed, 1 passed in 3.10s

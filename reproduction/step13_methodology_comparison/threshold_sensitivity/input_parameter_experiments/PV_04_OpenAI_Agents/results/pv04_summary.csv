@@ -1,0 +1,3 @@
+﻿Experiment,Framework,Revision,Total_Cases,Passed,Failed,Pass_Rate_pct,Output_Oracles_Satisfied,Interaction_Oracles_Satisfied,History_Relations_Satisfied,Listing_Relations_Satisfied,Output_And_Interaction_Violations,Interaction_Only_Violations,Output_Only_Violations,Cached_Sources,Source_Reuses,Design_Derived_Get_Items_Executions,Observed_Mock_Listing_Calls,Observed_Mock_Create_Calls,External_API_Requests,Execution_Errors,Outcome_Inconsistencies
+PV04,OpenAI Agents SDK,buggy,18,11,7,61.11,12,11,12,11,6,1,0,5,13,23,23,23,0,0,0
+PV04,OpenAI Agents SDK,fixed,18,18,0,100.0,18,18,18,18,0,0,0,5,13,23,16,23,0,0,0

@@ -1,0 +1,4 @@
+# Don't accidentally publish annotator work before blind review is completed.
+data/
+__pycache__/
+*.pyc

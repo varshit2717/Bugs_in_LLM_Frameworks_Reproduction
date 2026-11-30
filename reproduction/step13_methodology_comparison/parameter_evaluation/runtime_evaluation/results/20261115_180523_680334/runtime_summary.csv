@@ -1,0 +1,5 @@
+﻿Defect_ID,Framework,Revision,Methodology,Repetitions,Mean_Wall_Time_s,Median_Wall_Time_s,StdDev_Wall_Time_s,Min_Wall_Time_s,Max_Wall_Time_s,P95_Wall_Time_s,Median_Pytest_Suite_Time_s
+MR01,LlamaIndex,buggy,Conventional,1,2.613736,2.613736,0,2.613736,2.613736,2.613736,1.969
+MR01,LlamaIndex,buggy,Improved,1,2.521113,2.521113,0,2.521113,2.521113,2.521113,1.866
+MR01,LlamaIndex,fixed,Conventional,1,2.280232,2.280232,0,2.280232,2.280232,2.280232,1.619
+MR01,LlamaIndex,fixed,Improved,1,2.560918,2.560918,0,2.560918,2.560918,2.560918,1.908

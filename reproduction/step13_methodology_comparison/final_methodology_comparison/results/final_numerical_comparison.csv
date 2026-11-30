@@ -1,0 +1,7 @@
+﻿Metric,Conventional,Initial_MR,Improved_MR,Measurement_Type
+Historical defects evaluated,5,5,5,Matched scope
+Behavioral test cases,18,18,14,Observed and recorded summaries
+Behavioral test failures,13,13,11,Observed and recorded summaries
+Historical defects detected,5,5,5,Historical candidate detection
+Fixed pass rate (%),100,100,100,Selected test configurations
+Planned target invocations,18,N/A,21,Design-derived

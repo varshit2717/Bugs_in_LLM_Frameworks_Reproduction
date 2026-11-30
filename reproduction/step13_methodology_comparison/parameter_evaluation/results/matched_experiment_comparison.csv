@@ -1,0 +1,6 @@
+﻿Defect_ID,Framework,Baseline_Experiment,Improved_Experiment,Baseline_Behavioral_Tests,Improved_Behavioral_Tests,Test_Count_Reduction_pct,Baseline_Planned_Invocations,Improved_Planned_Invocations,Planned_Invocation_Overhead_pct,Baseline_Buggy_Failures,Improved_Buggy_Failures,Baseline_Candidate_Detected,Improved_Candidate_Detected,Baseline_Buggy_Time_s,Improved_Buggy_Time_s,Baseline_Fixed_Time_s,Improved_Fixed_Time_s
+MR01,LlamaIndex,BL_01,MR_01_V2,3,2,33.33,3,3,0.0,1,1,1,1,2.17,2.181,2.083,2.118
+MR02,AutoGen,BL_02,MR_02_V2,3,2,33.33,3,3,0.0,3,2,1,1,0.974,0.45,0.752,0.321
+MR03,AutoGen,BL_03,MR_03_V2,4,3,25.0,4,4,0.0,3,2,1,1,0.476,0.422,0.372,0.33
+MR04,OpenAI Agents SDK,BL_04,MR_04_V2,4,3,25.0,4,4,0.0,3,3,1,1,3.034,2.453,3.029,2.084
+MR05,CrewAI,BL_05,MR_05_V3,4,4,0.0,4,7,75.0,3,3,1,1,3.391,3.345,3.083,3.147

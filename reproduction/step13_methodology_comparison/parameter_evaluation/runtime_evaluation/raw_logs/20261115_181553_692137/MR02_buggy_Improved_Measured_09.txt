@@ -1,0 +1,130 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+______________________ test_mr02_v2_r1_first_permutation ______________________
+
+source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+
+    @pytest.mark.asyncio
+    async def test_mr02_v2_r1_first_permutation(
+        source_results,
+    ):
+    
+>       await verify_permutation(
+            source_results,
+            (2, 0, 1),
+        )
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+permutation = (2, 0, 1)
+
+    async def verify_permutation(
+        source_results,
+        permutation,
+    ):
+    
+        source_summary, source_execution = (
+            source_results
+        )
+    
+        followup_order = tuple(
+            permute(SOURCE_ORDER, permutation)
+        )
+    
+        followup_summary, followup_execution = (
+            await execute_tool_requests(
+                followup_order
+            )
+        )
+    
+        # Validate underlying tool execution.
+        assert len(source_execution) == 3
+        assert len(set(source_execution)) == 3
+    
+        assert source_execution == [
+            f"result:{item}"
+            for item in SOURCE_ORDER
+        ]
+    
+        # MR-1: Summary permutation equivariance.
+>       assert followup_summary == permute(
+            source_summary,
+            permutation,
+        ), (
+            "BUG: summary permutation relation violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert ['result:gamm...result:gamma'] == ['result:alph...result:alpha']
+E         
+E         At index 0 diff: 'result:gamma' != 'result:alpha'
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:167: AssertionError
+_____________________ test_mr02_v2_r2_second_permutation ______________________
+
+source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+
+    @pytest.mark.asyncio
+    async def test_mr02_v2_r2_second_permutation(
+        source_results,
+    ):
+    
+>       await verify_permutation(
+            source_results,
+            (1, 2, 0),
+        )
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+permutation = (1, 2, 0)
+
+    async def verify_permutation(
+        source_results,
+        permutation,
+    ):
+    
+        source_summary, source_execution = (
+            source_results
+        )
+    
+        followup_order = tuple(
+            permute(SOURCE_ORDER, permutation)
+        )
+    
+        followup_summary, followup_execution = (
+            await execute_tool_requests(
+                followup_order
+            )
+        )
+    
+        # Validate underlying tool execution.
+        assert len(source_execution) == 3
+        assert len(set(source_execution)) == 3
+    
+        assert source_execution == [
+            f"result:{item}"
+            for item in SOURCE_ORDER
+        ]
+    
+        # MR-1: Summary permutation equivariance.
+>       assert followup_summary == permute(
+            source_summary,
+            permutation,
+        ), (
+            "BUG: summary permutation relation violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert ['result:beta...'result:beta'] == ['result:alph...result:alpha']
+E         
+E         At index 0 diff: 'result:beta' != 'result:alpha'
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:167: AssertionError
+=========================== short test summary info ===========================
+FAILED improved_metamorphic_tests/test_mr02_v2_permutation.py::test_mr02_v2_r1_first_permutation
+FAILED improved_metamorphic_tests/test_mr02_v2_permutation.py::test_mr02_v2_r2_second_permutation
+2 failed in 0.38s

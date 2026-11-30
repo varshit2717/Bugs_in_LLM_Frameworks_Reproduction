@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="0.314" timestamp="2026-11-15T18:06:51.932434-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl03_context_restoration" name="test_bl03_t1_buffer_size_2" time="0.001"><failure message="assert False&#10; +  where False = isinstance(&lt;autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001E89B685450&gt;, BufferedChatCompletionContext)">def test_bl03_t1_buffer_size_2():
+    
+        restored_context = restore_buffered_agent(2)
+    
+&gt;       assert isinstance(
+            restored_context,
+            BufferedChatCompletionContext,
+        )
+E       assert False
+E        +  where False = isinstance(&lt;autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001E89B685450&gt;, BufferedChatCompletionContext)
+
+baseline_tests\test_bl03_context_restoration.py:69: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl03_context_restoration" name="test_bl03_t2_buffer_size_5" time="0.001"><failure message="assert False&#10; +  where False = isinstance(&lt;autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001E89B684A50&gt;, BufferedChatCompletionContext)">def test_bl03_t2_buffer_size_5():
+    
+        restored_context = restore_buffered_agent(5)
+    
+&gt;       assert isinstance(
+            restored_context,
+            BufferedChatCompletionContext,
+        )
+E       assert False
+E        +  where False = isinstance(&lt;autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001E89B684A50&gt;, BufferedChatCompletionContext)
+
+baseline_tests\test_bl03_context_restoration.py:85: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl03_context_restoration" name="test_bl03_t3_buffer_size_8" time="0.000"><failure message="assert False&#10; +  where False = isinstance(&lt;autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001E89B6F65D0&gt;, BufferedChatCompletionContext)">def test_bl03_t3_buffer_size_8():
+    
+        restored_context = restore_buffered_agent(8)
+    
+&gt;       assert isinstance(
+            restored_context,
+            BufferedChatCompletionContext,
+        )
+E       assert False
+E        +  where False = isinstance(&lt;autogen_core.model_context._unbounded_chat_completion_context.UnboundedChatCompletionContext object at 0x000001E89B6F65D0&gt;, BufferedChatCompletionContext)
+
+baseline_tests\test_bl03_context_restoration.py:101: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl03_context_restoration" name="test_bl03_t4_default_context" time="0.000" /></testsuite></testsuites>

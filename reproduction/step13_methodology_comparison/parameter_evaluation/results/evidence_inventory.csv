@@ -1,0 +1,17 @@
+﻿Experiment,Methodology,Python_Files,XML_Files,TXT_Files,Dependency_Manifests,Buggy_XML,Fixed_XML
+BL_01,Conventional,1,2,2,0,bl01_buggy_results.xml,bl01_fixed_results.xml
+BL_02,Conventional,1,2,4,2,bl02_buggy_results.xml,bl02_fixed_results.xml
+BL_03,Conventional,1,2,4,2,bl03_buggy_results.xml,bl03_fixed_results.xml
+BL_04,Conventional,1,2,4,2,bl04_buggy_results.xml,bl04_fixed_results.xml
+BL_05,Conventional,1,2,4,2,bl05_buggy_results.xml,bl05_fixed_results.xml
+BL_06,Conventional,1,2,2,0,bl06_buggy_results.xml,bl06_fixed_results.xml
+BL_07,Conventional,1,2,2,0,bl07_buggy_results.xml,bl07_fixed_results.xml
+BL_08,Conventional,1,2,2,0,bl08_buggy_results.xml,bl08_fixed_results.xml
+BL_09,Conventional,1,2,2,0,bl09_buggy_results.xml,bl09_fixed_results.xml
+BL_10,Conventional,1,2,2,0,bl10_buggy_results.xml,bl10_fixed_results.xml
+MR_01_V2,Improved,1,2,2,0,mr01_v2_buggy_results.xml,mr01_v2_fixed_results.xml
+MR_02_V2,Improved,1,2,4,2,mr02_v2_buggy_results.xml,mr02_v2_fixed_results.xml
+MR_03_V2,Improved,1,2,4,2,mr03_v2_buggy_results.xml,mr03_v2_fixed_results.xml
+MR_04_V2,Improved,1,2,4,2,mr04_v2_buggy_results.xml,mr04_v2_fixed_results.xml
+MR_05_V2,Improved,1,2,4,2,mr05_v2_buggy_results.xml,mr05_v2_fixed_results.xml
+MR_05_V3,Improved,1,2,4,2,mr05_v3_buggy_results.xml,mr05_v3_fixed_results.xml

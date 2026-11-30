@@ -1,0 +1,3 @@
+﻿Experiment,Framework,Revision,Total_Cases,Passed,Failed,Pass_Rate_pct,Summary_Relations_Satisfied,Summary_Relations_Violated,Execution_Relations_Satisfied,Masked_Defect_Configurations,Execution_Errors,Cached_Sources,Source_Reuses,Design_Derived_Agent_Executions,Design_Derived_Tool_Requests,Outcome_Inconsistencies
+PV02,AutoGen,buggy,13,4,9,30.77,5,8,13,1,0,9,4,22,101,0
+PV02,AutoGen,fixed,13,13,0,100.0,13,0,13,0,0,9,4,22,101,0

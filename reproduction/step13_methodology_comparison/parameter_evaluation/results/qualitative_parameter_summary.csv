@@ -1,0 +1,6 @@
+﻿Metric,Count,Total_Experiments,Percentage
+Hybrid_Oracle_Experiments,5,5,100.0
+Explicit_Oracle_Experiments,5,5,100.0
+Cross_Execution_Relation_Experiments,5,5,100.0
+Source_Reuse_Experiments,4,5,80.0
+Source_Validity_Check_Experiments,5,5,100.0

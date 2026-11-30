@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.050" timestamp="2026-11-15T18:16:13.141059-05:00" hostname="Varshit"><testcase classname="improved_metamorphic_tests.test_mr01_v2_shard_relation" name="test_mr01_v2_r1_zero_substitution" time="0.013"><failure message="AssertionError: BUG: zero identifier changed selector call count&#10;assert 0 == 1&#10; +  where 0 = len([])&#10; +  and   1 = len([call(1)])">source_calls = [call(1)]
+
+    @pytest.mark.asyncio
+    async def test_mr01_v2_r1_zero_substitution(source_calls):
+    
+        followup_calls = await observe_selector_calls(0)
+    
+        # Source sanity check prevents vacuous satisfaction.
+        assert len(source_calls) == 1
+        assert source_calls[0].args == (1,)
+    
+        # MR: preserve selector invocation count.
+&gt;       assert len(followup_calls) == len(source_calls), (
+            "BUG: zero identifier changed selector call count"
+        )
+E       AssertionError: BUG: zero identifier changed selector call count
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +  and   1 = len([call(1)])
+
+improved_metamorphic_tests\test_mr01_v2_shard_relation.py:106: AssertionError</failure></testcase><testcase classname="improved_metamorphic_tests.test_mr01_v2_shard_relation" name="test_mr01_v2_r2_string_substitution" time="0.058" /></testsuite></testsuites>

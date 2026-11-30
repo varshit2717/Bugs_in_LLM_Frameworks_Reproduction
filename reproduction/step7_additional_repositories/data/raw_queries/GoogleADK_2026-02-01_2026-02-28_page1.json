@@ -1,0 +1,10 @@
+{
+  "query": "repo:google/adk-python type:pr is:merged fix in:title merged:2026-02-01..2026-02-28",
+  "total_count": 0,
+  "response": {
+    "total_count": 0,
+    "incomplete_results": false,
+    "items": [],
+    "search_type": "lexical"
+  }
+}

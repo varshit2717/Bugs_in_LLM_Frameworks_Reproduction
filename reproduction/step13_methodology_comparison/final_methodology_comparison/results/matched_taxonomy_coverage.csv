@@ -1,0 +1,10 @@
+﻿Methodology,Dimension,Covered_Categories,Taxonomy_Categories,Coverage_pct,Categories,Scope
+M1_Conventional,Root_Cause,3,9,33.33,"R3, R4, R5",Matched_5
+M1_Conventional,Symptom,2,6,33.33,"S2, S3",Matched_5
+M1_Conventional,Component,4,4,100.0,"AC, CS, DP, FM",Matched_5
+M2_Initial_MR,Root_Cause,3,9,33.33,"R3, R4, R5",Matched_5
+M2_Initial_MR,Symptom,2,6,33.33,"S2, S3",Matched_5
+M2_Initial_MR,Component,4,4,100.0,"AC, CS, DP, FM",Matched_5
+M3_Improved_MR,Root_Cause,3,9,33.33,"R3, R4, R5",Matched_5
+M3_Improved_MR,Symptom,2,6,33.33,"S2, S3",Matched_5
+M3_Improved_MR,Component,4,4,100.0,"AC, CS, DP, FM",Matched_5

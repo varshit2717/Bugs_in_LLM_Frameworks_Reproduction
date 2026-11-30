@@ -1,0 +1,7 @@
+﻿Minimum_Failures,Methodology,Candidate_Defects_Detected,Total_Defects,Detection_Rate_pct
+1,Conventional,5,5,100.0
+1,Improved,5,5,100.0
+2,Conventional,4,5,80.0
+2,Improved,4,5,80.0
+3,Conventional,4,5,80.0
+3,Improved,2,5,40.0

@@ -1,0 +1,5 @@
+﻿Framework,Experiments,Total_Cases,Total_Observations,Buggy_Passed,Buggy_Failed,Fixed_Passed,Fixed_Failed,Defect_Manifesting_Configurations,Historical_Defects_Reproduced,Buggy_Pass_Rate_pct,Fixed_Pass_Rate_pct
+AutoGen,2,22,44,5,17,22,0,17,2,22.73,100.0
+CrewAI,1,14,28,1,13,14,0,13,1,7.14,100.0
+LlamaIndex,1,11,22,10,1,11,0,1,1,90.91,100.0
+OpenAI Agents SDK,1,18,36,11,7,18,0,7,1,61.11,100.0

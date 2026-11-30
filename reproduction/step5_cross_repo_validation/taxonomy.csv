@@ -1,0 +1,20 @@
+Dimension,Code,Label,Description
+Root Cause,R1,R1 API Misuse,Incorrect missing wrong or redundant API usage
+Root Cause,R2,R2 Incompatibility,Version or functional incompatibility
+Root Cause,R3,R3 Assignment Issue,Incorrect assignment initialization value or type
+Root Cause,R4,R4 Parameter/Argument Issue,Missing incorrect or conflicting arguments
+Root Cause,R5,R5 Code Logic Issue,Flawed logic branches sequencing or algorithms
+Root Cause,R6,R6 Import Error,Missing incorrect or redundant import
+Root Cause,R7,R7 Typo,Typographical source-code mistake
+Root Cause,R8,R8 Incorrect Exception Handling,Errors caught or propagated incorrectly
+Root Cause,R9,R9 Incorrect Numerical Computation,Numerical rounding precision or arithmetic error
+Symptom,S1,S1 Crash,Runtime stops or throws exception
+Symptom,S2,S2 Incorrect Functionality,Runs but fails intended function
+Symptom,S3,S3 Unexpected Output,Unexpected output distinct from specified functional failure
+Symptom,S4,S4 Hang,Stalls without terminating
+Symptom,S5,S5 External Connection Failure,Failure to communicate with external component or service
+Symptom,S6,S6 Unidentified,Bug manifestation cannot be determined reliably
+Component,DP,DP Data Preprocessing,Loaders embeddings retrieval indexing and processing
+Component,CS,CS Core Schema,Prompt chat model and parser interfaces
+Component,AC,AC Agent Construction,Agent workflows and tool orchestration
+Component,FM,FM Featured Module,Other framework specific modules

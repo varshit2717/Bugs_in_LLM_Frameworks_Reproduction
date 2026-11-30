@@ -1,0 +1,5 @@
+﻿Parameter,Baseline,Improved,Change_pct,Measurement_Type
+Behavioral_Test_Count,18,14,-22.22,Observed
+Planned_Target_Invocations,18,21,16.67,Design-derived
+Candidate_Defects_Detected,5,5,0.0,XML-derived candidate
+Candidate_Detection_Rate_pct,100.0,100.0,0.0,XML-derived candidate

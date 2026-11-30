@@ -1,0 +1,2657 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="13" time="1.078" timestamp="2026-11-16T17:13:34.911463-05:00" hostname="Varshit"><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P01_one_call]" time="0.004"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1',), id_mode = 'empty', permutation = (0,)
+transformation = 'identity', argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P01_one_call]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1',), call_ids = ('',)
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P02_two_calls]" time="0.014"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2'), id_mode = 'empty', permutation = (1, 0)
+transformation = 'reverse', argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P02_two_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2'), call_ids = ('', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P03_three_calls]" time="0.026"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'empty'
+permutation = (2, 1, 0), transformation = 'reverse', argument_pattern = 'unique'
+source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P03_three_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3'), call_ids = ('', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P04_five_calls]" time="0.003"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5')
+id_mode = 'empty', permutation = (4, 3, 2, 1, 0), transformation = 'reverse'
+argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P04_five_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5')
+call_ids = ('', '', '', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P05_ten_calls]" time="0.003"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+id_mode = 'empty', permutation = (9, 8, 7, 6, 5, 4, ...)
+transformation = 'reverse', argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P05_ten_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+call_ids = ('', '', '', '', '', '', ...)
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P06_three_rotation]" time="0.002"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'empty'
+permutation = (1, 2, 0), transformation = 'left_rotation'
+argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P06_three_rotation]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3'), call_ids = ('', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P07_five_rotation]" time="0.002"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5')
+id_mode = 'empty', permutation = (1, 2, 3, 4, 0)
+transformation = 'left_rotation', argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P07_five_rotation]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5')
+call_ids = ('', '', '', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P08_ten_rotation]" time="0.017"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+id_mode = 'empty', permutation = (1, 2, 3, 4, 5, 6, ...)
+transformation = 'left_rotation', argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P08_ten_rotation]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+call_ids = ('', '', '', '', '', '', ...)
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P09_repeated_arguments]" time="0.003"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('alpha', 'alpha', 'beta'), id_mode = 'empty'
+permutation = (2, 1, 0), transformation = 'reverse'
+argument_pattern = 'partially_repeated', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P09_repeated_arguments]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('alpha', 'alpha', 'beta'), call_ids = ('', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P10_identical_arguments]" time="0.002"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('alpha', 'alpha', 'alpha'), id_mode = 'empty'
+permutation = (2, 1, 0), transformation = 'reverse'
+argument_pattern = 'all_identical', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P10_identical_arguments]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('alpha', 'alpha', 'alpha'), call_ids = ('', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[C01_identity_control]" time="0.025"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'empty'
+permutation = (0, 1, 2), transformation = 'identity'
+argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[C01_identity_control]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3'), call_ids = ('', '', '')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[C02_unique_ids_three]" time="0.003"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'unique'
+permutation = (2, 1, 0), transformation = 'reverse', argument_pattern = 'unique'
+source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[C02_unique_ids_three]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3')
+call_ids = ('call-0', 'call-1', 'call-2')
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[C03_unique_ids_ten]" time="0.002"><failure message="AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+id_mode = 'unique', permutation = (9, 8, 7, 6, 5, 4, ...)
+transformation = 'reverse', argument_pattern = 'unique', source_cache = {}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[C03_unique_ids_ten]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+&gt;                   await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+
+parameter_variation_tests\test_pv02_tool_variation.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+call_ids = ('call-0', 'call-1', 'call-2', 'call-3', 'call-4', 'call-5', ...)
+
+    async def execute_tool_requests(
+        order,
+        call_ids,
+    ):
+    
+        assert len(order) == len(call_ids)
+    
+        calls = [
+    
+            FunctionCall(
+                id=call_id,
+                name="distinct_tool",
+                arguments=json.dumps({
+                    "input": item
+                }),
+            )
+    
+            for item, call_id in zip(
+                order,
+                call_ids,
+            )
+        ]
+    
+        client = ReplayChatCompletionClient([
+    
+            CreateResult(
+                content=calls,
+                finish_reason="function_calls",
+                usage=RequestUsage(
+                    prompt_tokens=1,
+                    completion_tokens=1,
+                ),
+                cached=False,
+            )
+        ])
+    
+        client._model_info[
+            "function_calling"
+        ] = True
+    
+        try:
+    
+            agent = AssistantAgent(
+                "pv02_assistant",
+                model_client=client,
+                tools=[distinct_tool],
+            )
+    
+            run = await agent.run(
+                task=(
+                    "execute all independent "
+                    "tool requests"
+                )
+            )
+    
+            summaries = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallSummaryMessage,
+                )
+            ]
+    
+            execution = [
+    
+                message
+    
+                for message in run.messages
+    
+                if isinstance(
+                    message,
+                    ToolCallExecutionEvent,
+                )
+            ]
+    
+            assert len(summaries) == 1
+    
+            assert len(execution) == 1
+    
+            summary_results = (
+                summaries[0].content.splitlines()
+            )
+    
+            execution_results = [
+    
+                result.content
+    
+                for result in execution[0].content
+            ]
+    
+            return (
+                summary_results,
+                execution_results,
+            )
+    
+        finally:
+    
+&gt;           await client.close()
+                  ^^^^^^^^^^^^
+E           AttributeError: 'ReplayChatCompletionClient' object has no attribute 'close'
+
+parameter_variation_tests\test_pv02_tool_variation.py:317: AttributeError</failure></testcase></testsuite></testsuites>

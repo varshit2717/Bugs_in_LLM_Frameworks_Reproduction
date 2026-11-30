@@ -1,0 +1,3 @@
+﻿Experiment,Oracle,Observed_Defect_Manifestations,Detected_Manifestations,Missed_Manifestations,Configuration_Detection_pct,Historical_Defects_Detected
+PV02,Summary_Relation_Only,9,8,1,88.89,1
+PV02,Hybrid_Oracle,9,9,0,100.0,1

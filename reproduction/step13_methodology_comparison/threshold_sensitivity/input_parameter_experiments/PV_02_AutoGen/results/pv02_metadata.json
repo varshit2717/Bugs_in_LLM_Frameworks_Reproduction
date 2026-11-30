@@ -1,0 +1,38 @@
+{
+  "Experiment": "PV02",
+  "Framework": "AutoGen",
+  "PR": 5509,
+  "Root_Cause": "R5",
+  "Symptom": "S2",
+  "Component": "AC",
+  "Parameter_Cases": 13,
+  "Total_Observations": 26,
+  "Historical_Defects": 1,
+  "Defect_Manifestation_Cases": [
+    "P02_two_calls",
+    "P03_three_calls",
+    "P04_five_calls",
+    "P05_ten_calls",
+    "P06_three_rotation",
+    "P07_five_rotation",
+    "P08_ten_rotation",
+    "P09_repeated_arguments",
+    "C01_identity_control"
+  ],
+  "Masked_Defect_Cases": [
+    "C01_identity_control"
+  ],
+  "Test_SHA256": "9d12d53931fd523f3c564ec310ffc0cac0c0eda57df76d3d3e2ec571d7839d41",
+  "Outcome_Inconsistencies": 0,
+  "Execution_Errors": 0,
+  "External_LLM": false,
+  "Excluded_Attempt": "Initial run with unsupported ReplayChatCompletionClient.close()",
+  "Limitations": [
+    "One known historical defect.",
+    "Targeted input configurations.",
+    "Deterministic replay model client.",
+    "Oracle comparison is retrospective.",
+    "Manifestations are not independent bugs.",
+    "Execution budget is derived from completed configurations, not independent invocation instrumentation."
+  ]
+}

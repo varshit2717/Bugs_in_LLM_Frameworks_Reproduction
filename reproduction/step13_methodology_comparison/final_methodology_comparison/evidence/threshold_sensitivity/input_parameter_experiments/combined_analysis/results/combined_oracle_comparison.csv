@@ -1,0 +1,6 @@
+﻿Experiment,Restricted_Oracle,Defect_Manifestations,Restricted_Detected,Restricted_Evaluable_Missed,Restricted_Unevaluable,Restricted_Detection_pct,Hybrid_Detected,Hybrid_Detection_pct,Additional_Configurations_Detected,Detection_Improvement_pp,Restricted_Historical_Defect_Detected,Hybrid_Historical_Defect_Detected
+PV01,Shard_Selection_Relation,1,1,0,0,100.0,1,100.0,0,0.0,1,1
+PV02,Summary_Relation_Only,9,8,1,0,88.89,9,100.0,1,11.11,1,1
+PV03,Numerical_Relation_Violation_Only,8,0,0,8,0.0,8,100.0,8,100.0,0,1
+PV04,Output_Only,7,6,1,0,85.71,7,100.0,1,14.29,1,1
+PV05,Relation_Violation_Only,13,8,0,5,61.54,13,100.0,5,38.46,1,1

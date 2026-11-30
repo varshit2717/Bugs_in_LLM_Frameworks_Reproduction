@@ -1,0 +1,52 @@
+{
+  "Experiment": "PV04",
+  "Framework": "OpenAI Agents SDK",
+  "PR": 4365,
+  "Root_Cause": "R4",
+  "Symptom": "S2",
+  "Component": "FM",
+  "Parameter_Cases": 18,
+  "Total_Observations": 36,
+  "Historical_Defects": 1,
+  "History_Sizes": [
+    0,
+    1,
+    5,
+    10,
+    20
+  ],
+  "Explicit_Limit_Grid": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "Defect_Manifestation_Cases": [
+    "P01_explicit_zero",
+    "P07_settings_zero",
+    "P11_override_zero",
+    "P14_empty_history",
+    "P15_one_history",
+    "P16_five_history",
+    "P17_twenty_history"
+  ],
+  "Interaction_Only_Cases": [
+    "P14_empty_history"
+  ],
+  "Test_SHA256": "885a29d3ac0a5b396aba2ba792f166ce1ff4b6b5079c5814c1a18ade4e1bf70c",
+  "External_API_Requests": 0,
+  "Execution_Errors": 0,
+  "Outcome_Inconsistencies": 0,
+  "Limitations": [
+    "One known historical defect.",
+    "Targeted exploratory input grid.",
+    "Mocked history listing dependency.",
+    "The mock exposes available items at limit zero to preserve the historical defect-triggering condition.",
+    "No production API cost or network performance measurements.",
+    "Oracle comparison is retrospective.",
+    "Manifestations are not independent bugs.",
+    "Source reuse creates dependent cases."
+  ]
+}

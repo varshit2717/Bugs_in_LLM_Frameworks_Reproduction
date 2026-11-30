@@ -1,0 +1,7 @@
+﻿Evidence item,What is verified,What is not established,Recommended follow-up
+Historical fault detection,Each of five selected PRs has ≥1 buggy FAIL and fixed PASS,No random sampling or unseen-defect performance,Prospectively select new PRs before writing MRs
+MR-05 suite,T1–T3 buggy FAIL/fixed PASS; T4 PASS/PASS,No live MCP tool execution or large integration suite,Test against realistic MCP schemas and nested alternatives
+Root cause labels,MR05 R5 grounded in recursive-reference code path,Inter-rater reliability unmeasured,Second independent manual reviewer
+Symptom labels,T1 shows degraded schema; T2/T3 exception paths,Primary user-facing symptom S3 vs S1 not yet adjudicated,Read full traces and PR discussion; code exactly one primary symptom
+Framework comparison,5 PRs across 4 frameworks,Samples too small and unbalanced for general ranking,Broaden to more PRs per framework
+Historical dependencies,MR05 Python 3.13.18 and CrewAI 1.14.2rc1 both revisions,Some MR01–MR04 SHAs abbreviated,"Archive full SHAs, environment lockfiles, evidence logs"

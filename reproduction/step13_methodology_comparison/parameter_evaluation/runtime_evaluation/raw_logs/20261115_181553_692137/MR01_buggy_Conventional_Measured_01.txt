@@ -1,0 +1,25 @@
+F..                                                                      [100%]
+================================== FAILURES ===================================
+________________________ test_bl01_t1_zero_identifier _________________________
+
+    @pytest.mark.asyncio
+    async def test_bl01_t1_zero_identifier():
+    
+        calls = await observe_selector_calls(0)
+    
+>       assert calls == [((0,), {})]
+E       assert [] == [((0,), {})]
+E         
+E         Right contains one more item: ((0,), {})
+E         Use -v to get more diff
+
+baseline_tests\test_bl01_shard_identifier.py:73: AssertionError
+============================== warnings summary ===============================
+baseline_tests/test_bl01_shard_identifier.py::test_bl01_t1_zero_identifier
+  V:\Concordia\Fall 2026\PROJECT\Project-1\Bugs_in_LLM_Frameworks\reproduction\step11_metamorphic_testing\step11_pr22169\historical\buggy\llama-index-integrations\vector_stores\llama-index-vector-stores-qdrant\llama_index\vector_stores\qdrant\base.py:924: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+    await self._aclient.create_payload_index(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED baseline_tests/test_bl01_shard_identifier.py::test_bl01_t1_zero_identifier
+1 failed, 2 passed, 1 warning in 1.85s

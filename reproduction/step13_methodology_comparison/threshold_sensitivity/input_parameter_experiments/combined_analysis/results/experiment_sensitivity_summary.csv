@@ -1,0 +1,6 @@
+﻿Experiment,Framework,Historical_PR,Parameter,Total_Cases,Total_Observations,Buggy_Passed,Buggy_Failed,Buggy_Pass_Rate_pct,Fixed_Passed,Fixed_Failed,Fixed_Pass_Rate_pct,Defect_Manifesting_Configurations,Historical_Defects_Reproduced,Validated_Outcome_Inconsistencies
+PV01,LlamaIndex,22169,Shard identifier value and type,11,22,10,1,90.91,11,0,100.0,1,1,0
+PV02,AutoGen,5509,"Tool count, order and identifiers",13,26,4,9,30.77,13,0,100.0,9,1,0
+PV03,AutoGen,6337,Context buffer size,9,18,1,8,11.11,9,0,100.0,8,1,0
+PV04,OpenAI Agents SDK,4365,Session history limit and size,18,36,11,7,61.11,18,0,100.0,7,1,0
+PV05,CrewAI,5500,Schema and payload depth,14,28,1,13,7.14,14,0,100.0,13,1,0

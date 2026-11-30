@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="5" time="0.843" timestamp="2026-11-07T16:20:49.385355-05:00" hostname="Varshit"><testcase classname="test_mr03_autogen" name="test_mr03_context_configuration_preserved[2]" time="0.002"><failure message="AssertionError: MR-03 violated with buffer_size=2: original=provider='autogen_core.model_context.BufferedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.' label='BufferedChatCompletionContext' config={'buffer_size': 2}; restored=provider='autogen_core.model_context.UnboundedChatCompletionC...&#10;[+7 more lines; full report in element text]">buffer_size = 2
+
+    @pytest.mark.parametrize('buffer_size', [2, 5, 8])
+    def test_mr03_context_configuration_preserved(buffer_size):
+        """MR: modifying buffer_size must be preserved after a config round-trip."""
+        source_context = BufferedChatCompletionContext(buffer_size=buffer_size)
+        agent = AssistantAgent(
+            name='mr03_agent',
+            model_client=ReplayChatCompletionClient([]),
+            model_context=source_context,
+        )
+        original_context_config = agent.model_context.dump_component()
+        serialized_agent = agent.dump_component()
+        # Check the input actually contains the varied configuration.
+        assert serialized_agent.config['model_context'] == original_context_config.model_dump(), (
+            'Precondition failed: model context was not present in serialized configuration'
+        )
+        restored_agent = AssistantAgent.load_component(serialized_agent)
+        restored_context_config = restored_agent.model_context.dump_component()
+&gt;       assert restored_context_config == original_context_config, (
+            f'MR-03 violated with buffer_size={buffer_size}: '
+            f'original={original_context_config}; restored={restored_context_config}'
+        )
+E       AssertionError: MR-03 violated with buffer_size=2: original=provider='autogen_core.model_context.BufferedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.' label='BufferedChatCompletionContext' config={'buffer_size': 2}; restored=provider='autogen_core.model_context.UnboundedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='An unbounded chat completion context that keeps a view of the all the messages.' label='UnboundedChatCompletionContext' config={}
+E       assert ComponentMode...t', config={}) == ComponentMode...fer_size': 2})
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[91m- ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_context', version=1, component_version=1, description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.', label='BufferedChatCompletionContext', config={'buffer_size': 2})#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+ ComponentModel(provider='autogen_core.model_context.UnboundedChatCompletionCon...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr03_autogen.py:32: AssertionError</failure></testcase><testcase classname="test_mr03_autogen" name="test_mr03_context_configuration_preserved[5]" time="0.001"><failure message="AssertionError: MR-03 violated with buffer_size=5: original=provider='autogen_core.model_context.BufferedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.' label='BufferedChatCompletionContext' config={'buffer_size': 5}; restored=provider='autogen_core.model_context.UnboundedChatCompletionC...&#10;[+7 more lines; full report in element text]">buffer_size = 5
+
+    @pytest.mark.parametrize('buffer_size', [2, 5, 8])
+    def test_mr03_context_configuration_preserved(buffer_size):
+        """MR: modifying buffer_size must be preserved after a config round-trip."""
+        source_context = BufferedChatCompletionContext(buffer_size=buffer_size)
+        agent = AssistantAgent(
+            name='mr03_agent',
+            model_client=ReplayChatCompletionClient([]),
+            model_context=source_context,
+        )
+        original_context_config = agent.model_context.dump_component()
+        serialized_agent = agent.dump_component()
+        # Check the input actually contains the varied configuration.
+        assert serialized_agent.config['model_context'] == original_context_config.model_dump(), (
+            'Precondition failed: model context was not present in serialized configuration'
+        )
+        restored_agent = AssistantAgent.load_component(serialized_agent)
+        restored_context_config = restored_agent.model_context.dump_component()
+&gt;       assert restored_context_config == original_context_config, (
+            f'MR-03 violated with buffer_size={buffer_size}: '
+            f'original={original_context_config}; restored={restored_context_config}'
+        )
+E       AssertionError: MR-03 violated with buffer_size=5: original=provider='autogen_core.model_context.BufferedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.' label='BufferedChatCompletionContext' config={'buffer_size': 5}; restored=provider='autogen_core.model_context.UnboundedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='An unbounded chat completion context that keeps a view of the all the messages.' label='UnboundedChatCompletionContext' config={}
+E       assert ComponentMode...t', config={}) == ComponentMode...fer_size': 5})
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[91m- ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_context', version=1, component_version=1, description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.', label='BufferedChatCompletionContext', config={'buffer_size': 5})#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+ ComponentModel(provider='autogen_core.model_context.UnboundedChatCompletionCon...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr03_autogen.py:32: AssertionError</failure></testcase><testcase classname="test_mr03_autogen" name="test_mr03_context_configuration_preserved[8]" time="0.001"><failure message="AssertionError: MR-03 violated with buffer_size=8: original=provider='autogen_core.model_context.BufferedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.' label='BufferedChatCompletionContext' config={'buffer_size': 8}; restored=provider='autogen_core.model_context.UnboundedChatCompletionC...&#10;[+7 more lines; full report in element text]">buffer_size = 8
+
+    @pytest.mark.parametrize('buffer_size', [2, 5, 8])
+    def test_mr03_context_configuration_preserved(buffer_size):
+        """MR: modifying buffer_size must be preserved after a config round-trip."""
+        source_context = BufferedChatCompletionContext(buffer_size=buffer_size)
+        agent = AssistantAgent(
+            name='mr03_agent',
+            model_client=ReplayChatCompletionClient([]),
+            model_context=source_context,
+        )
+        original_context_config = agent.model_context.dump_component()
+        serialized_agent = agent.dump_component()
+        # Check the input actually contains the varied configuration.
+        assert serialized_agent.config['model_context'] == original_context_config.model_dump(), (
+            'Precondition failed: model context was not present in serialized configuration'
+        )
+        restored_agent = AssistantAgent.load_component(serialized_agent)
+        restored_context_config = restored_agent.model_context.dump_component()
+&gt;       assert restored_context_config == original_context_config, (
+            f'MR-03 violated with buffer_size={buffer_size}: '
+            f'original={original_context_config}; restored={restored_context_config}'
+        )
+E       AssertionError: MR-03 violated with buffer_size=8: original=provider='autogen_core.model_context.BufferedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.' label='BufferedChatCompletionContext' config={'buffer_size': 8}; restored=provider='autogen_core.model_context.UnboundedChatCompletionContext' component_type='chat_completion_context' version=1 component_version=1 description='An unbounded chat completion context that keeps a view of the all the messages.' label='UnboundedChatCompletionContext' config={}
+E       assert ComponentMode...t', config={}) == ComponentMode...fer_size': 8})
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         #x1B[0m#x1B[91m- ComponentModel(provider='autogen_core.model_context.BufferedChatCompletionContext', component_type='chat_completion_context', version=1, component_version=1, description='A buffered chat completion context that keeps a view of the last n messages,\n    where n is the buffer size. The buffer size is set at initialization.', label='BufferedChatCompletionContext', config={'buffer_size': 8})#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[0m#x1B[92m+ ComponentModel(provider='autogen_core.model_context.UnboundedChatCompletionCon...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_mr03_autogen.py:32: AssertionError</failure></testcase><testcase classname="test_mr03_autogen" name="test_mr03_default_context_control" time="0.000" /><testcase classname="test_mr03_autogen" name="test_report_loaded_modules" time="0.000" /></testsuite></testsuites>

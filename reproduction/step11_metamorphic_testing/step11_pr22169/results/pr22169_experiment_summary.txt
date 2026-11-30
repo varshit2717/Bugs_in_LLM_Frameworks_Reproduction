@@ -1,0 +1,12 @@
+﻿Framework: LlamaIndex
+PR: https://github.com/run-llama/llama_index/pull/22169
+
+Buggy commit: 5891d5f4f3e934973c18334902ca8ea4eb6a2e12
+Fixed commit: e43751a
+
+Test: MR-01 Explicit shard identifier preservation
+Buggy: 1 failed, 2 passed
+Fixed: 3 passed
+
+Python: 3.11.9
+Qdrant client: 1.18.0

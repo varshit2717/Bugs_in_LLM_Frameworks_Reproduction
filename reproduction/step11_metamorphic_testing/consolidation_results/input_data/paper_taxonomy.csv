@@ -1,0 +1,16 @@
+﻿Code,Dimension,Paper category,Interpretation
+R1,Root cause,API Misuse,Select only after checking the historical PR and code change
+R2,Root cause,Incompatibility,Select only after checking the historical PR and code change
+R3,Root cause,Assignment Issue,Select only after checking the historical PR and code change
+R4,Root cause,Parameter/Argument Issue,Select only after checking the historical PR and code change
+R5,Root cause,Code Logic Issue,Select only after checking the historical PR and code change
+R6,Root cause,Import Error,Select only after checking the historical PR and code change
+R7,Root cause,Typo,Select only after checking the historical PR and code change
+R8,Root cause,Incorrect Exception Handling,Select only after checking the historical PR and code change
+R9,Root cause,Incorrect Numerical Computation,Select only after checking the historical PR and code change
+S1,Symptom,Crash,"Classify the historical failure, not the form of the test assertion"
+S2,Symptom,Incorrect Functionality,"Classify the historical failure, not the form of the test assertion"
+S3,Symptom,Unexpected Output,"Classify the historical failure, not the form of the test assertion"
+S4,Symptom,Hang,"Classify the historical failure, not the form of the test assertion"
+S5,Symptom,External Connection Failure,"Classify the historical failure, not the form of the test assertion"
+S6,Symptom,Unidentified,"Classify the historical failure, not the form of the test assertion"

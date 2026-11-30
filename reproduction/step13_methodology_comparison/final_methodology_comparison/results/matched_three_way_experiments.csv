@@ -1,0 +1,16 @@
+﻿Defect_ID,Framework,PR,Methodology,Experiment,Collected_Tests,Environment_Tests,Behavioral_Tests,Buggy_Failures,Buggy_Passes,Fixed_Passes,Fixed_Failures,Historical_Defect_Detected,Behavioral_Failure_Rate_pct,Fixed_Pass_Rate_pct,Planned_Target_Invocations,Evidence_Type,Evidence_Source
+MR01,LlamaIndex,22169,M1_Conventional,BL_01,3,0,3,1,2,3,0,1,33.33,100.0,3,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR01,LlamaIndex,22169,M2_Initial_MR,MR-01,3,0,3,1,2,3,0,1,33.33,100.0,N/A,Prior recorded summary,Prior recorded summary; raw MR CSV unavailable
+MR01,LlamaIndex,22169,M3_Improved_MR,MR_01_V2,2,0,2,1,1,2,0,1,50.0,100.0,3,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR02,AutoGen,5509,M1_Conventional,BL_02,4,1,3,3,0,3,0,1,100.0,100.0,3,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR02,AutoGen,5509,M2_Initial_MR,MR-02,4,1,3,3,0,3,0,1,100.0,100.0,N/A,Prior recorded summary,Prior recorded summary; raw MR CSV unavailable
+MR02,AutoGen,5509,M3_Improved_MR,MR_02_V2,2,0,2,2,0,2,0,1,100.0,100.0,3,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR03,AutoGen,6337,M1_Conventional,BL_03,5,1,4,3,1,4,0,1,75.0,100.0,4,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR03,AutoGen,6337,M2_Initial_MR,MR-03,5,1,4,3,1,4,0,1,75.0,100.0,N/A,Prior recorded summary,Prior recorded summary; raw MR CSV unavailable
+MR03,AutoGen,6337,M3_Improved_MR,MR_03_V2,3,0,3,2,1,3,0,1,66.67,100.0,4,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR04,OpenAI Agents SDK,4365,M1_Conventional,BL_04,5,1,4,3,1,4,0,1,75.0,100.0,4,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR04,OpenAI Agents SDK,4365,M2_Initial_MR,MR-04,5,1,4,3,1,4,0,1,75.0,100.0,N/A,Prior recorded summary,Prior recorded summary; raw MR CSV unavailable
+MR04,OpenAI Agents SDK,4365,M3_Improved_MR,MR_04_V2,3,0,3,3,0,3,0,1,100.0,100.0,4,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR05,CrewAI,5500,M1_Conventional,BL_05,4,0,4,3,1,4,0,1,75.0,100.0,4,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv
+MR05,CrewAI,5500,M2_Initial_MR,MR-05,4,0,4,3,1,4,0,1,75.0,100.0,N/A,Prior recorded summary,Prior recorded summary; raw MR CSV unavailable
+MR05,CrewAI,5500,M3_Improved_MR,MR_05_V3,4,0,4,3,1,4,0,1,75.0,100.0,7,XML-derived validated summary,parameter_evaluation/results/experiment_results.csv

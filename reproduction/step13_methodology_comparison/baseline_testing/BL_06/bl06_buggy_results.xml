@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="7" time="0.895" timestamp="2026-11-15T10:59:40.794213-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t1_valid_json" time="0.000" /><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t2_valid_dictionary" time="0.000"><failure message="TypeError: the JSON object must be str, bytes or bytearray, not dict">def test_bl06_t2_valid_dictionary():
+    
+        arguments = {
+            "location": "Berlin",
+            "units": "metric",
+        }
+    
+        expected = {
+            "location": "Berlin",
+            "units": "metric",
+        }
+    
+&gt;       actual = parse_arguments(arguments)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+baseline_tests\test_bl06_tool_arguments.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+baseline_tests\test_bl06_tool_arguments.py:39: in parse_arguments
+    message = ChatMessage.from_openai_dict_format(
+haystack\dataclasses\chat_message.py:822: in from_openai_dict_format
+    arguments=json.loads(raw_arguments) if raw_arguments else {},
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+s = {'location': 'Berlin', 'units': 'metric'}, cls = None, object_hook = None
+parse_float = None, parse_int = None, parse_constant = None
+object_pairs_hook = None, kw = {}
+
+    def loads(s, *, cls=None, object_hook=None, parse_float=None,
+            parse_int=None, parse_constant=None, object_pairs_hook=None, **kw):
+        """Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance
+        containing a JSON document) to a Python object.
+    
+        ``object_hook`` is an optional function that will be called with the
+        result of any object literal decode (a ``dict``). The return value of
+        ``object_hook`` will be used instead of the ``dict``. This feature
+        can be used to implement custom decoders (e.g. JSON-RPC class hinting).
+    
+        ``object_pairs_hook`` is an optional function that will be called with the
+        result of any object literal decoded with an ordered list of pairs.  The
+        return value of ``object_pairs_hook`` will be used instead of the ``dict``.
+        This feature can be used to implement custom decoders.  If ``object_hook``
+        is also defined, the ``object_pairs_hook`` takes priority.
+    
+        ``parse_float``, if specified, will be called with the string
+        of every JSON float to be decoded. By default this is equivalent to
+        float(num_str). This can be used to use another datatype or parser
+        for JSON floats (e.g. decimal.Decimal).
+    
+        ``parse_int``, if specified, will be called with the string
+        of every JSON int to be decoded. By default this is equivalent to
+        int(num_str). This can be used to use another datatype or parser
+        for JSON integers (e.g. float).
+    
+        ``parse_constant``, if specified, will be called with one of the
+        following strings: -Infinity, Infinity, NaN.
+        This can be used to raise an exception if invalid JSON numbers
+        are encountered.
+    
+        To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+        kwarg; otherwise ``JSONDecoder`` is used.
+        """
+        if isinstance(s, str):
+            if s.startswith('\ufeff'):
+                raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                                      s, 0)
+        else:
+            if not isinstance(s, (bytes, bytearray)):
+&gt;               raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+                                f'not {s.__class__.__name__}')
+E               TypeError: the JSON object must be str, bytes or bytearray, not dict
+
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py:339: TypeError</failure></testcase><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t3_empty_json" time="0.000" /><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t4_empty_dictionary" time="0.000" /><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t5_nested_json" time="0.000" /><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t6_nested_dictionary" time="0.000"><failure message="TypeError: the JSON object must be str, bytes or bytearray, not dict">def test_bl06_t6_nested_dictionary():
+    
+        arguments = {
+            "location": "Montreal",
+            "options": {
+                "days": 3,
+                "units": "metric",
+            },
+            "alerts": ["rain", "snow"],
+        }
+    
+        expected = {
+            "location": "Montreal",
+            "options": {
+                "days": 3,
+                "units": "metric",
+            },
+            "alerts": ["rain", "snow"],
+        }
+    
+&gt;       actual = parse_arguments(arguments)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+baseline_tests\test_bl06_tool_arguments.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+baseline_tests\test_bl06_tool_arguments.py:39: in parse_arguments
+    message = ChatMessage.from_openai_dict_format(
+haystack\dataclasses\chat_message.py:822: in from_openai_dict_format
+    arguments=json.loads(raw_arguments) if raw_arguments else {},
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+s = {'location': 'Montreal', 'options': {'days': 3, 'units': 'metric'}, 'alerts': ['rain', 'snow']}
+cls = None, object_hook = None, parse_float = None, parse_int = None
+parse_constant = None, object_pairs_hook = None, kw = {}
+
+    def loads(s, *, cls=None, object_hook=None, parse_float=None,
+            parse_int=None, parse_constant=None, object_pairs_hook=None, **kw):
+        """Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance
+        containing a JSON document) to a Python object.
+    
+        ``object_hook`` is an optional function that will be called with the
+        result of any object literal decode (a ``dict``). The return value of
+        ``object_hook`` will be used instead of the ``dict``. This feature
+        can be used to implement custom decoders (e.g. JSON-RPC class hinting).
+    
+        ``object_pairs_hook`` is an optional function that will be called with the
+        result of any object literal decoded with an ordered list of pairs.  The
+        return value of ``object_pairs_hook`` will be used instead of the ``dict``.
+        This feature can be used to implement custom decoders.  If ``object_hook``
+        is also defined, the ``object_pairs_hook`` takes priority.
+    
+        ``parse_float``, if specified, will be called with the string
+        of every JSON float to be decoded. By default this is equivalent to
+        float(num_str). This can be used to use another datatype or parser
+        for JSON floats (e.g. decimal.Decimal).
+    
+        ``parse_int``, if specified, will be called with the string
+        of every JSON int to be decoded. By default this is equivalent to
+        int(num_str). This can be used to use another datatype or parser
+        for JSON integers (e.g. float).
+    
+        ``parse_constant``, if specified, will be called with one of the
+        following strings: -Infinity, Infinity, NaN.
+        This can be used to raise an exception if invalid JSON numbers
+        are encountered.
+    
+        To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+        kwarg; otherwise ``JSONDecoder`` is used.
+        """
+        if isinstance(s, str):
+            if s.startswith('\ufeff'):
+                raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                                      s, 0)
+        else:
+            if not isinstance(s, (bytes, bytearray)):
+&gt;               raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+                                f'not {s.__class__.__name__}')
+E               TypeError: the JSON object must be str, bytes or bytearray, not dict
+
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py:339: TypeError</failure></testcase><testcase classname="baseline_tests.test_bl06_tool_arguments" name="test_bl06_t7_simple_json" time="0.000" /></testsuite></testsuites>

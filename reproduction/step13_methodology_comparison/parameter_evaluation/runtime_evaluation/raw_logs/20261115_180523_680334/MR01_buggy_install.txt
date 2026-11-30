@@ -1,0 +1,23 @@
+Obtaining file:///V:/Concordia/Fall%202026/PROJECT/Project-1/Bugs_in_LLM_Frameworks/reproduction/step11_metamorphic_testing/step11_pr22169/historical/buggy/llama-index-integrations/vector_stores/llama-index-vector-stores-qdrant
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: llama-index-vector-stores-qdrant
+  Building editable for llama-index-vector-stores-qdrant (pyproject.toml): started
+  Building editable for llama-index-vector-stores-qdrant (pyproject.toml): finished with status 'done'
+  Created wheel for llama-index-vector-stores-qdrant: filename=llama_index_vector_stores_qdrant-0.10.1-py3-none-any.whl size=2435 sha256=89cbd64e4f1f4d16c3609398e5f05046d52d261255269ec3773d0c99557af582
+  Stored in directory: C:\Users\varsh\AppData\Local\Temp\pip-ephem-wheel-cache-jvuibo5z\wheels\23\ab\88\0f35eb53cfc110e61cacf1fadba67866f18a5c8337243b2905
+Successfully built llama-index-vector-stores-qdrant
+Installing collected packages: llama-index-vector-stores-qdrant
+  Attempting uninstall: llama-index-vector-stores-qdrant
+    Found existing installation: llama-index-vector-stores-qdrant 0.10.1
+    Uninstalling llama-index-vector-stores-qdrant-0.10.1:
+      Successfully uninstalled llama-index-vector-stores-qdrant-0.10.1
+Successfully installed llama-index-vector-stores-qdrant-0.10.1

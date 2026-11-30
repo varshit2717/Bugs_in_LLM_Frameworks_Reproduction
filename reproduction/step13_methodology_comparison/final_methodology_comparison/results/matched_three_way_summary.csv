@@ -1,0 +1,4 @@
+﻿Scope,Methodology,Historical_Defects,Frameworks,Collected_Tests,Environment_Tests,Behavioral_Tests,Buggy_Failures,Buggy_Passes,Fixed_Passes,Fixed_Failures,Historical_Defects_Detected,Detection_Rate_pct,Behavioral_Failure_Rate_pct,Fixed_Pass_Rate_pct,Planned_Target_Invocations,Evidence_Type
+Matched_5,M1_Conventional,5,4,21,3,18,13,5,18,0,5,100.0,72.22,100.0,18,XML-derived validated summary
+Matched_5,M2_Initial_MR,5,4,21,3,18,13,5,18,0,5,100.0,72.22,100.0,N/A,Prior recorded summary
+Matched_5,M3_Improved_MR,5,4,14,0,14,11,3,14,0,5,100.0,78.57,100.0,21,XML-derived validated summary

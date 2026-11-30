@@ -1,0 +1,63 @@
+{
+  "Analysis": "Combined input parameter sensitivity",
+  "Experiments": [
+    "PV01",
+    "PV02",
+    "PV03",
+    "PV04",
+    "PV05"
+  ],
+  "Frameworks": [
+    "AutoGen",
+    "CrewAI",
+    "LlamaIndex",
+    "OpenAI Agents SDK"
+  ],
+  "Total_Frameworks": 4,
+  "Total_Experiments": 5,
+  "Overall_Results": {
+    "Total_Cases": 65,
+    "Total_Observations": 130,
+    "Buggy_Passed": 27,
+    "Buggy_Failed": 38,
+    "Fixed_Passed": 65,
+    "Fixed_Failed": 0,
+    "Defect_Manifesting_Configurations": 38,
+    "Historical_Defects_Reproduced": 5,
+    "Buggy_Pass_Rate_pct": 41.54,
+    "Fixed_Pass_Rate_pct": 100.0
+  },
+  "Oracle_Comparison": {
+    "Defect_Manifestations": 38,
+    "Restricted_Detected": 23,
+    "Restricted_Evaluable_Missed": 2,
+    "Restricted_Unevaluable": 13,
+    "Restricted_Detection_pct": 60.53,
+    "Hybrid_Detected": 38,
+    "Hybrid_Detection_pct": 100.0,
+    "Additional_Detected": 15,
+    "Detection_Improvement_pp": 39.47,
+    "Comparison_Type": "Retrospective heterogeneous oracle ablation"
+  },
+  "Experimental_Unit": "Selected paired parameter configuration",
+  "Historical_Defect_Count": 5,
+  "Comparison_Design": "Historical buggy versus fixed revisions",
+  "Outcome_Consistency_Checks": [
+    "Unique case identifiers",
+    "Matched buggy and fixed observations",
+    "Matched comparison file outcomes",
+    "Agreement with individual summaries"
+  ],
+  "Limitations": [
+    "Parameters were selected for known historical defects.",
+    "The 130 observations are not independent defects or random samples.",
+    "Cached and shared executions introduce dependencies between configurations.",
+    "Restricted oracle conditions differ between experiments.",
+    "The pooled oracle comparison is descriptive and retrospective, not a controlled methodology benchmark.",
+    "Alternative metamorphic testing policies may flag unevaluable relations and exceptions as failures.",
+    "Mocked dependency interactions do not establish production performance.",
+    "PV05 symptom classification is provisional.",
+    "No inferential statistical significance is claimed.",
+    "The combined analysis validates derived CSV files and relies on previous individual analyses for raw XML consistency."
+  ]
+}

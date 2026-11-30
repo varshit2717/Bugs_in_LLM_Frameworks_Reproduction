@@ -1,0 +1,11 @@
+Obtaining file:///V:/Concordia/Fall%202026/PROJECT/Project-1/Bugs_in_LLM_Frameworks/reproduction/step11_metamorphic_testing/step11_pr22169/historical/buggy/llama-index-integrations/vector_stores/llama-index-vector-stores-qdrant
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  error: backend-unavailable
+  
+  Cannot import build backend 'hatchling.build'.
+  
+  ModuleNotFoundError: No module named 'hatchling'
+  
+  note: This is likely not a problem with pip.
+ERROR: Failed to build 'file:///V:/Concordia/Fall%202026/PROJECT/Project-1/Bugs_in_LLM_Frameworks/reproduction/step11_metamorphic_testing/step11_pr22169/historical/buggy/llama-index-integrations/vector_stores/llama-index-vector-stores-qdrant' when calling build backend hook supports_feature

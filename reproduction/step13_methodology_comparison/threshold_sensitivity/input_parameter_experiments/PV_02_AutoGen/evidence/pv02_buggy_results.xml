@@ -1,0 +1,3670 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="13" time="0.479" timestamp="2026-11-16T17:30:16.367056-05:00" hostname="Varshit"><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P01_one_call]" time="0.003" /><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P02_two_calls]" time="0.002"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2'), id_mode = 'empty', permutation = (1, 0)
+transformation = 'reverse', argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'result:item-1'], ['result:item-1', 'result:item-2'])}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P02_two_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P03_three_calls]" time="0.003"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'empty'
+permutation = (2, 1, 0), transformation = 'reverse', argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r..., '', '')): (['result:item-1', 'result:item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3'])}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P03_three_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P04_five_calls]" time="0.003"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5')
+id_mode = 'empty', permutation = (4, 3, 2, 1, 0), transformation = 'reverse'
+argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...sult:item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5'])}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P04_five_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P05_ten_calls]" time="0.022"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+id_mode = 'empty', permutation = (9, 8, 7, 6, 5, 4, ...)
+transformation = 'reverse', argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5']), ...}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P05_ten_calls]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P06_three_rotation]" time="0.002"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'empty'
+permutation = (1, 2, 0), transformation = 'left_rotation'
+argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5']), ...}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P06_three_rotation]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P07_five_rotation]" time="0.002"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5')
+id_mode = 'empty', permutation = (1, 2, 3, 4, 0)
+transformation = 'left_rotation', argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5']), ...}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P07_five_rotation]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P08_ten_rotation]" time="0.012"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', ...)
+id_mode = 'empty', permutation = (1, 2, 3, 4, 5, 6, ...)
+transformation = 'left_rotation', argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5']), ...}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P08_ten_rotation]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P09_repeated_arguments]" time="0.013"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert False">source_order = ('alpha', 'alpha', 'beta'), id_mode = 'empty'
+permutation = (2, 1, 0), transformation = 'reverse'
+argument_pattern = 'partially_repeated'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5']), ...}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[P09_repeated_arguments]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+&gt;       assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:768: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[P10_identical_arguments]" time="0.012" /><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[C01_identity_control]" time="0.002"><failure message="AssertionError: BUG: incorrect source summary&#10;assert False">source_order = ('item-1', 'item-2', 'item-3'), id_mode = 'empty'
+permutation = (0, 1, 2), transformation = 'identity'
+argument_pattern = 'unique'
+source_cache = {(('item-1',), ('',)): (['result:item-1'], ['result:item-1']), (('item-1', 'item-2'), ('', '')): (['result:item-1', 'r...item-1', 'result:item-1'], ['result:item-1', 'result:item-2', 'result:item-3', 'result:item-4', 'result:item-5']), ...}
+request = &lt;FixtureRequest for &lt;Coroutine test_pv02_tool_variation[C01_identity_control]&gt;&gt;
+
+    @pytest.mark.asyncio
+    
+    @pytest.mark.parametrize(
+    
+        (
+            "source_order",
+            "id_mode",
+            "permutation",
+            "transformation",
+            "argument_pattern",
+        ),
+    
+        PARAMETERS,
+    )
+    
+    async def test_pv02_tool_variation(
+    
+        source_order,
+        id_mode,
+        permutation,
+        transformation,
+        argument_pattern,
+        source_cache,
+        request,
+    
+    ):
+    
+        case_id = request.node.callspec.id
+    
+        count = len(source_order)
+    
+        source_ids = get_call_ids(
+            count,
+            id_mode,
+        )
+    
+        cache_key = (
+            source_order,
+            source_ids,
+        )
+    
+        source_reused = (
+            cache_key in source_cache
+        )
+    
+        followup_order = tuple(
+            permute(
+                source_order,
+                permutation,
+            )
+        )
+    
+        followup_ids = tuple(
+            permute(
+                source_ids,
+                permutation,
+            )
+        )
+    
+        # Keep tool IDs attached to their
+        # corresponding requests.
+    
+        expected_source = [
+    
+            f"result:{item}"
+    
+            for item in source_order
+        ]
+    
+        expected_followup = [
+    
+            f"result:{item}"
+    
+            for item in followup_order
+        ]
+    
+        stage = "Source"
+    
+        try:
+    
+            if not source_reused:
+    
+                source_cache[cache_key] = (
+                    await execute_tool_requests(
+                        source_order,
+                        source_ids,
+                    )
+                )
+    
+            source_summary, source_execution = (
+                source_cache[cache_key]
+            )
+    
+            stage = "Followup"
+    
+            followup_summary, followup_execution = (
+                await execute_tool_requests(
+                    followup_order,
+                    followup_ids,
+                )
+            )
+    
+        except Exception as exc:
+    
+            print(
+    
+                "PV02_OBSERVATION "
+    
+                + json.dumps({
+    
+                    "Case_ID": case_id,
+                    "Tool_Call_Count": count,
+                    "ID_Mode": id_mode,
+                    "Argument_Pattern": argument_pattern,
+                    "Transformation": transformation,
+                    "Failure_Stage": stage,
+                    "Exception_Type": type(exc).__name__,
+                    "Exception_Message": str(exc),
+                    "Outcome": "Execution_Error",
+    
+                })
+            )
+    
+            raise
+    
+        # ======================================
+        # 6. Evaluate all assertions separately
+        # ======================================
+    
+        source_execution_valid = (
+    
+            source_execution == expected_source
+        )
+    
+        followup_execution_valid = (
+    
+            followup_execution == expected_followup
+        )
+    
+        source_summary_correct = (
+    
+            source_summary == expected_source
+        )
+    
+        followup_summary_correct = (
+    
+            followup_summary == expected_followup
+        )
+    
+        summary_relation_satisfied = (
+    
+            followup_summary
+    
+            == permute(
+                source_summary,
+                permutation,
+            )
+        )
+    
+        execution_relation_satisfied = (
+    
+            followup_execution
+    
+            == permute(
+                source_execution,
+                permutation,
+            )
+        )
+    
+        source_consistency = (
+    
+            source_summary == source_execution
+        )
+    
+        followup_consistency = (
+    
+            followup_summary == followup_execution
+        )
+    
+        def count_mismatches(actual, expected):
+    
+            return (
+    
+                sum(
+                    a != b
+    
+                    for a, b in zip(
+                        actual,
+                        expected,
+                    )
+                )
+    
+                + abs(
+                    len(actual) - len(expected)
+                )
+            )
+    
+        source_mismatches = count_mismatches(
+    
+            source_summary,
+            expected_source,
+        )
+    
+        followup_mismatches = count_mismatches(
+    
+            followup_summary,
+            expected_followup,
+        )
+    
+        complete_pass = all([
+    
+            source_execution_valid,
+            followup_execution_valid,
+            source_summary_correct,
+            followup_summary_correct,
+            summary_relation_satisfied,
+            execution_relation_satisfied,
+            source_consistency,
+            followup_consistency,
+    
+        ])
+    
+        # ======================================
+        # 7. Classify failure mechanism
+        # ======================================
+    
+        if not source_execution_valid:
+    
+            classification = (
+                "Invalid_Source_Execution"
+            )
+    
+        elif not followup_execution_valid:
+    
+            classification = (
+                "Invalid_Followup_Execution"
+            )
+    
+        elif (
+    
+            not summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Summary_Relation_Violation"
+            )
+    
+        elif (
+    
+            summary_relation_satisfied
+    
+            and (
+                not source_summary_correct
+                or not followup_summary_correct
+            )
+    
+        ):
+    
+            classification = (
+                "Defect_Masked_By_Relation"
+            )
+    
+        elif not complete_pass:
+    
+            classification = (
+                "Other_Oracle_Violation"
+            )
+    
+        else:
+    
+            classification = "Passed"
+    
+        # ======================================
+        # 8. Structured observation
+        # ======================================
+    
+        observation = {
+    
+            "Case_ID": case_id,
+    
+            "Tool_Call_Count": count,
+    
+            "Argument_Pattern": argument_pattern,
+    
+            "ID_Mode": id_mode,
+    
+            "Transformation": transformation,
+    
+            "Permutation": list(permutation),
+    
+            "Source_Order": list(source_order),
+    
+            "Followup_Order": list(followup_order),
+    
+            "Source_IDs": list(source_ids),
+    
+            "Followup_IDs": list(followup_ids),
+    
+            "Source_Reused": source_reused,
+    
+            "Source_Execution_Valid": (
+                source_execution_valid
+            ),
+    
+            "Followup_Execution_Valid": (
+                followup_execution_valid
+            ),
+    
+            "Source_Summary_Correct": (
+                source_summary_correct
+            ),
+    
+            "Followup_Summary_Correct": (
+                followup_summary_correct
+            ),
+    
+            "Source_Summary": source_summary,
+    
+            "Followup_Summary": followup_summary,
+    
+            "Source_Execution": source_execution,
+    
+            "Followup_Execution": followup_execution,
+    
+            "Summary_Relation_Satisfied": (
+                summary_relation_satisfied
+            ),
+    
+            "Execution_Relation_Satisfied": (
+                execution_relation_satisfied
+            ),
+    
+            "Source_Consistency": (
+                source_consistency
+            ),
+    
+            "Followup_Consistency": (
+                followup_consistency
+            ),
+    
+            "Source_Summary_Mismatches": (
+                source_mismatches
+            ),
+    
+            "Followup_Summary_Mismatches": (
+                followup_mismatches
+            ),
+    
+            "Followup_Mismatch_pct": round(
+    
+                followup_mismatches
+                / count * 100,
+    
+                2,
+            ),
+    
+            "Classification": classification,
+    
+            "Outcome": (
+    
+                "Passed"
+    
+                if complete_pass
+    
+                else "Failed"
+            ),
+    
+        }
+    
+        print(
+    
+            "PV02_OBSERVATION "
+    
+            + json.dumps(observation)
+        )
+    
+        # ======================================
+        # 9. Final pytest assertions
+        # ======================================
+    
+        assert source_execution_valid, (
+            "SOURCE INVALID: tool execution"
+        )
+    
+        assert followup_execution_valid, (
+            "FOLLOWUP INVALID: tool execution"
+        )
+    
+        assert summary_relation_satisfied, (
+            "BUG: summary permutation relation "
+            "violated"
+        )
+    
+        assert execution_relation_satisfied, (
+            "Tool execution permutation violated"
+        )
+    
+&gt;       assert source_summary_correct, (
+            "BUG: incorrect source summary"
+        )
+E       AssertionError: BUG: incorrect source summary
+E       assert False
+
+parameter_variation_tests\test_pv02_tool_variation.py:777: AssertionError</failure></testcase><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[C02_unique_ids_three]" time="0.002" /><testcase classname="parameter_variation_tests.test_pv02_tool_variation" name="test_pv02_tool_variation[C03_unique_ids_ten]" time="0.020" /></testsuite></testsuites>

@@ -1,0 +1,7 @@
+﻿Finding_ID,Dimension,Finding,Limitation
+F01,Historical defect detection,All three methods detect the five matched historical defects.,Selected known defects; not prospective bug detection effectiveness.
+F02,Test-case count,The improved method reduces matched behavioral tests by 22.22%.,Fewer test cases do not necessarily mean fewer target executions.
+F03,Execution budget,Planned target invocations increase by 16.67%.,Design-derived counts; target operations have different computational costs.
+F04,Oracle observability,The hybrid oracle flags 38 of 38 defect-manifesting configurations.,"Retrospective heterogeneous oracle ablation, with dependent configurations."
+F05,Parameter sensitivity,65 paired configurations were evaluated across five historical defects.,Targeted inputs rather than a representative random sample.
+F06,Runtime,Repeated runtime measurements are available for conventional and improved testing.,No equivalent repeated runtime benchmark for the initial MR methodology.

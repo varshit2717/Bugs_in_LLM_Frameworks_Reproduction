@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.303" timestamp="2026-11-15T18:18:02.496608-05:00" hostname="Varshit"><testcase classname="improved_metamorphic_tests.test_mr02_v2_permutation" name="test_mr02_v2_r1_first_permutation" time="0.003"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert ['result:gamm...result:gamma'] == ['result:alph...result:alpha']&#10;  &#10;  At index 0 diff: 'result:gamma' != 'result:alpha'&#10;  Use -v to get more diff">source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+
+    @pytest.mark.asyncio
+    async def test_mr02_v2_r1_first_permutation(
+        source_results,
+    ):
+    
+&gt;       await verify_permutation(
+            source_results,
+            (2, 0, 1),
+        )
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+permutation = (2, 0, 1)
+
+    async def verify_permutation(
+        source_results,
+        permutation,
+    ):
+    
+        source_summary, source_execution = (
+            source_results
+        )
+    
+        followup_order = tuple(
+            permute(SOURCE_ORDER, permutation)
+        )
+    
+        followup_summary, followup_execution = (
+            await execute_tool_requests(
+                followup_order
+            )
+        )
+    
+        # Validate underlying tool execution.
+        assert len(source_execution) == 3
+        assert len(set(source_execution)) == 3
+    
+        assert source_execution == [
+            f"result:{item}"
+            for item in SOURCE_ORDER
+        ]
+    
+        # MR-1: Summary permutation equivariance.
+&gt;       assert followup_summary == permute(
+            source_summary,
+            permutation,
+        ), (
+            "BUG: summary permutation relation violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert ['result:gamm...result:gamma'] == ['result:alph...result:alpha']
+E         
+E         At index 0 diff: 'result:gamma' != 'result:alpha'
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:167: AssertionError</failure></testcase><testcase classname="improved_metamorphic_tests.test_mr02_v2_permutation" name="test_mr02_v2_r2_second_permutation" time="0.005"><failure message="AssertionError: BUG: summary permutation relation violated&#10;assert ['result:beta...'result:beta'] == ['result:alph...result:alpha']&#10;  &#10;  At index 0 diff: 'result:beta' != 'result:alpha'&#10;  Use -v to get more diff">source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+
+    @pytest.mark.asyncio
+    async def test_mr02_v2_r2_second_permutation(
+        source_results,
+    ):
+    
+&gt;       await verify_permutation(
+            source_results,
+            (1, 2, 0),
+        )
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_results = (['result:alpha', 'result:alpha', 'result:alpha'], ['result:alpha', 'result:beta', 'result:gamma'])
+permutation = (1, 2, 0)
+
+    async def verify_permutation(
+        source_results,
+        permutation,
+    ):
+    
+        source_summary, source_execution = (
+            source_results
+        )
+    
+        followup_order = tuple(
+            permute(SOURCE_ORDER, permutation)
+        )
+    
+        followup_summary, followup_execution = (
+            await execute_tool_requests(
+                followup_order
+            )
+        )
+    
+        # Validate underlying tool execution.
+        assert len(source_execution) == 3
+        assert len(set(source_execution)) == 3
+    
+        assert source_execution == [
+            f"result:{item}"
+            for item in SOURCE_ORDER
+        ]
+    
+        # MR-1: Summary permutation equivariance.
+&gt;       assert followup_summary == permute(
+            source_summary,
+            permutation,
+        ), (
+            "BUG: summary permutation relation violated"
+        )
+E       AssertionError: BUG: summary permutation relation violated
+E       assert ['result:beta...'result:beta'] == ['result:alph...result:alpha']
+E         
+E         At index 0 diff: 'result:beta' != 'result:alpha'
+E         Use -v to get more diff
+
+improved_metamorphic_tests\test_mr02_v2_permutation.py:167: AssertionError</failure></testcase></testsuite></testsuites>

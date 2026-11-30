@@ -1,0 +1,16 @@
+﻿Experiment,Methodology,Defect_ID,Framework,PR,Root_Cause,Symptom,Component,Classification_Status,Candidate_Detected
+BL_01,Conventional,MR01,LlamaIndex,22169,R5,S2,DP,Reviewed,1
+BL_02,Conventional,MR02,AutoGen,5509,R5,S2,AC,Reviewed,1
+BL_03,Conventional,MR03,AutoGen,6337,R3,S2,AC,Reviewed,1
+BL_04,Conventional,MR04,OpenAI Agents SDK,4365,R4,S2,FM,Reviewed,1
+BL_05,Conventional,MR05,CrewAI,5500,R5,S3,CS,Provisional; S1 also observed,1
+BL_06,Conventional,EV01,Haystack,12790,R4,S1,CS,Reviewed,1
+BL_07,Conventional,EV02,LlamaIndex,21780,R3,S2,AC,Reviewed,1
+BL_08,Conventional,EV03,CrewAI,7435,R5,S1,FM,Reviewed,1
+BL_09,Conventional,EV04,OpenAI Agents SDK,4655,R5,S2,CS,Reviewed,1
+BL_10,Conventional,EV05,LlamaIndex,20839,R4,S2,AC,Reviewed,1
+MR_01_V2,Improved,MR01,LlamaIndex,22169,R5,S2,DP,Reviewed,1
+MR_02_V2,Improved,MR02,AutoGen,5509,R5,S2,AC,Reviewed,1
+MR_03_V2,Improved,MR03,AutoGen,6337,R3,S2,AC,Reviewed,1
+MR_04_V2,Improved,MR04,OpenAI Agents SDK,4365,R4,S2,FM,Reviewed,1
+MR_05_V3,Improved,MR05,CrewAI,5500,R5,S3,CS,Provisional; S1 also observed,1

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="2.246" timestamp="2026-11-07T13:55:46.627246-05:00" hostname="Varshit"><testcase classname="test_pr22169_integration" name="test_explicit_shard_identifier_is_forwarded[0]" time="0.007"><failure message="AssertionError: Expected '_generate_shard_key_selector' to be called once. Called 0 times.">identifier = 0
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('identifier', [0, 1, 'shard-a'])
+    async def test_explicit_shard_identifier_is_forwarded(identifier):
+        client = AsyncQdrantClient(':memory:')
+        store = QdrantVectorStore(collection_name='metamorphic_shard_22169',
+                                  aclient=client, client=None)
+        node = TextNode(text='hello', id_='cccccccc-cccc-cccc-cccc-cccccccccccc',
+                        embedding=[1.0, 0.0])
+        await store.async_add([node])
+        query = VectorStoreQuery(query_embedding=[1.0, 0.0], similarity_top_k=1)
+        with patch.object(store, '_generate_shard_key_selector', return_value=None) as selector:
+            await store.aquery(query, shard_identifier=identifier)
+&gt;           selector.assert_called_once_with(identifier)
+
+test_pr22169_integration.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;MagicMock name='_generate_shard_key_selector' id='2137751577488'&gt;, args = (0,), kwargs = {}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+&gt;           raise AssertionError(msg)
+E           AssertionError: Expected '_generate_shard_key_selector' to be called once. Called 0 times.
+
+C:\Users\varsh\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py:950: AssertionError</failure></testcase><testcase classname="test_pr22169_integration" name="test_explicit_shard_identifier_is_forwarded[1]" time="0.007" /><testcase classname="test_pr22169_integration" name="test_explicit_shard_identifier_is_forwarded[shard-a]" time="0.020" /></testsuite></testsuites>

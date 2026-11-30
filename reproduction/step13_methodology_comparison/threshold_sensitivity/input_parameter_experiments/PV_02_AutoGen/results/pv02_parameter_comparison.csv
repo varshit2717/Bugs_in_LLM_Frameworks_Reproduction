@@ -1,0 +1,14 @@
+﻿Experiment,Case_ID,Tool_Call_Count,Argument_Pattern,ID_Mode,Transformation,Buggy_Outcome,Fixed_Outcome,Buggy_Summary_Relation,Fixed_Summary_Relation,Buggy_Source_Mismatches,Fixed_Source_Mismatches,Buggy_Followup_Mismatches,Fixed_Followup_Mismatches,Buggy_Mismatch_pct,Fixed_Mismatch_pct,Buggy_Classification,Fixed_Classification,Defect_Manifestation
+PV02,P01_one_call,1,unique,empty,identity,Passed,Passed,True,True,0,0,0,0,0.0,0.0,Passed,Passed,False
+PV02,P02_two_calls,2,unique,empty,reverse,Failed,Passed,False,True,1,0,1,0,50.0,0.0,Summary_Relation_Violation,Passed,True
+PV02,P03_three_calls,3,unique,empty,reverse,Failed,Passed,False,True,2,0,2,0,66.67,0.0,Summary_Relation_Violation,Passed,True
+PV02,P04_five_calls,5,unique,empty,reverse,Failed,Passed,False,True,4,0,4,0,80.0,0.0,Summary_Relation_Violation,Passed,True
+PV02,P05_ten_calls,10,unique,empty,reverse,Failed,Passed,False,True,9,0,9,0,90.0,0.0,Summary_Relation_Violation,Passed,True
+PV02,P06_three_rotation,3,unique,empty,left_rotation,Failed,Passed,False,True,2,0,2,0,66.67,0.0,Summary_Relation_Violation,Passed,True
+PV02,P07_five_rotation,5,unique,empty,left_rotation,Failed,Passed,False,True,4,0,4,0,80.0,0.0,Summary_Relation_Violation,Passed,True
+PV02,P08_ten_rotation,10,unique,empty,left_rotation,Failed,Passed,False,True,9,0,9,0,90.0,0.0,Summary_Relation_Violation,Passed,True
+PV02,P09_repeated_arguments,3,partially_repeated,empty,reverse,Failed,Passed,False,True,1,0,2,0,66.67,0.0,Summary_Relation_Violation,Passed,True
+PV02,P10_identical_arguments,3,all_identical,empty,reverse,Passed,Passed,True,True,0,0,0,0,0.0,0.0,Passed,Passed,False
+PV02,C01_identity_control,3,unique,empty,identity,Failed,Passed,True,True,2,0,2,0,66.67,0.0,Defect_Masked_By_Relation,Passed,True
+PV02,C02_unique_ids_three,3,unique,unique,reverse,Passed,Passed,True,True,0,0,0,0,0.0,0.0,Passed,Passed,False
+PV02,C03_unique_ids_ten,10,unique,unique,reverse,Passed,Passed,True,True,0,0,0,0,0.0,0.0,Passed,Passed,False

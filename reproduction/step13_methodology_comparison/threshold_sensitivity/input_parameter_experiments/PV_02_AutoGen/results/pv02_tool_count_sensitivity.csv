@@ -1,0 +1,6 @@
+﻿Case_ID,Tool_Call_Count,ID_Mode,Expected_Buggy_Mismatch_pct,Observed_Buggy_Mismatch_pct,Observed_Fixed_Mismatch_pct,Hypothesis_Satisfied
+P01_one_call,1,empty,0.0,0.0,0.0,True
+P02_two_calls,2,empty,50.0,50.0,0.0,True
+P03_three_calls,3,empty,66.67,66.67,0.0,True
+P04_five_calls,5,empty,80.0,80.0,0.0,True
+P05_ten_calls,10,empty,90.0,90.0,0.0,True

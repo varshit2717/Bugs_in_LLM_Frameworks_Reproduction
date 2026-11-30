@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="14" time="2.880" timestamp="2026-11-17T19:34:26.547613-05:00" hostname="Varshit"><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_reference_resolution[R1_depth_2]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:661: in test_pv05_reference_resolution
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_model_validation[R2_depth_1]" time="0.002"><failure message="AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1004: in test_pv05_model_validation
+    assert followup_model_result["Completed"], (
+E   AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_reference_resolution[R1_depth_3]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:661: in test_pv05_reference_resolution
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_model_validation[R2_depth_3]" time="0.002"><failure message="AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1004: in test_pv05_model_validation
+    assert followup_model_result["Completed"], (
+E   AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_reference_resolution[R1_depth_10]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:661: in test_pv05_reference_resolution
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_model_validation[R2_depth_2]" time="0.001"><failure message="AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1004: in test_pv05_model_validation
+    assert followup_model_result["Completed"], (
+E   AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_reference_resolution[R1_depth_5]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:661: in test_pv05_reference_resolution
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_model_validation[R2_depth_5]" time="0.002"><failure message="AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1004: in test_pv05_model_validation
+    assert followup_model_result["Completed"], (
+E   AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_strict_sanitization[R3_depth_5]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1048: in test_pv05_strict_sanitization
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_nonrecursive_control" time="0.001" /><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_strict_sanitization[R3_depth_10]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1048: in test_pv05_strict_sanitization
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_strict_sanitization[R3_depth_3]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1048: in test_pv05_strict_sanitization
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_strict_sanitization[R3_depth_2]" time="0.001"><failure message="AssertionError: BUG: recursive schema structure lost&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1048: in test_pv05_strict_sanitization
+    evaluate_schema_transformation(
+parameter_variation_tests\test_pv05_recursive_variation.py:623: in evaluate_schema_transformation
+    assert followup_valid, (
+E   AssertionError: BUG: recursive schema structure lost
+E   assert False</failure></testcase><testcase classname="parameter_variation_tests.test_pv05_recursive_variation" name="test_pv05_model_validation[R2_depth_10]" time="0.004"><failure message="AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'&#10;assert False">parameter_variation_tests\test_pv05_recursive_variation.py:1004: in test_pv05_model_validation
+    assert followup_model_result["Completed"], (
+E   AssertionError: Error while resolving `#/$defs/Node`: Unresolvable JSON pointer: '/$defs/Node'
+E   assert False</failure></testcase></testsuite></testsuites>

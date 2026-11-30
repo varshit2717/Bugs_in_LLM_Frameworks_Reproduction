@@ -1,0 +1,8 @@
+..                                                                       [100%]
+============================== warnings summary ===============================
+improved_metamorphic_tests/test_mr01_v2_shard_relation.py::test_mr01_v2_r1_zero_substitution
+  V:\Concordia\Fall 2026\PROJECT\Project-1\Bugs_in_LLM_Frameworks\reproduction\step11_metamorphic_testing\step11_pr22169\historical\fixed\llama-index-integrations\vector_stores\llama-index-vector-stores-qdrant\llama_index\vector_stores\qdrant\base.py:924: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+    await self._aclient.create_payload_index(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 1.69s
