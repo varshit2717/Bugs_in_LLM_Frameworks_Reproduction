@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="1.901" timestamp="2026-11-15T11:31:41.846488-05:00" hostname="Varshit"><testcase classname="baseline_tests.test_bl07_state_isolation" name="test_bl07_t1_multi_agent_state" time="0.003"><failure message="AssertionError: assert {'counter': 1...y': ['run-1']} == {'counter': 0, 'history': []}&#10;  &#10;  Differing items:&#10;  {'counter': 10} != {'counter': 0}&#10;  {'history': ['run-1']} != {'history': []}&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    {...&#10;  &#10;  ...Full output truncated, use '-vv' to show">@pytest.mark.asyncio
+    async def test_bl07_t1_multi_agent_state():
+    
+        original = {
+            "counter": 0,
+            "history": [],
+        }
+    
+        first = await init_multi_agent(original)
+        first_state = await first.store.get("state")
+    
+        first_state["counter"] = 10
+        first_state["history"].append("run-1")
+    
+        second = await init_multi_agent(original)
+        second_state = await second.store.get("state")
+    
+        expected = {
+            "counter": 0,
+            "history": [],
+        }
+    
+&gt;       assert original == expected
+E       AssertionError: assert {'counter': 1...y': ['run-1']} == {'counter': 0, 'history': []}
+E         
+E         Differing items:
+E         {'counter': 10} != {'counter': 0}
+E         {'history': ['run-1']} != {'history': []}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+baseline_tests\test_bl07_state_isolation.py:113: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl07_state_isolation" name="test_bl07_t2_nested_dictionary" time="0.002"><failure message="AssertionError: assert {'settings': ...': 'default'}} == {'settings': ...': 'default'}}&#10;  &#10;  Differing items:&#10;  {'settings': {'temperature': 0.9, 'mode': 'default'}} != {'settings': {'temperature': 0.5, 'mode': 'default'}}&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    {&#10;        'settings': {...&#10;  &#10;  ...Full output truncated, use '-vv' to show">@pytest.mark.asyncio
+    async def test_bl07_t2_nested_dictionary():
+    
+        original = {
+            "settings": {
+                "temperature": 0.5,
+                "mode": "default",
+            }
+        }
+    
+        ctx = await init_single_agent(original)
+        state = await ctx.store.get("state")
+    
+        state["settings"]["temperature"] = 0.9
+    
+        expected = {
+            "settings": {
+                "temperature": 0.5,
+                "mode": "default",
+            }
+        }
+    
+&gt;       assert original == expected
+E       AssertionError: assert {'settings': ...': 'default'}} == {'settings': ...': 'default'}}
+E         
+E         Differing items:
+E         {'settings': {'temperature': 0.9, 'mode': 'default'}} != {'settings': {'temperature': 0.5, 'mode': 'default'}}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'settings': {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+baseline_tests\test_bl07_state_isolation.py:141: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl07_state_isolation" name="test_bl07_t3_nested_list" time="0.002"><failure message="AssertionError: assert {'messages': ... 'modified']}} == {'messages': ...['baseline']}}&#10;  &#10;  Differing items:&#10;  {'metadata': {'tags': ['baseline', 'modified']}} != {'metadata': {'tags': ['baseline']}}&#10;  {'messages': ['initial', 'new-message']} != {'messages': ['initial']}&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    {...&#10;  &#10;  ...Full output truncated, use '-vv' to show">@pytest.mark.asyncio
+    async def test_bl07_t3_nested_list():
+    
+        original = {
+            "messages": ["initial"],
+            "metadata": {
+                "tags": ["baseline"],
+            },
+        }
+    
+        ctx = await init_single_agent(original)
+        state = await ctx.store.get("state")
+    
+        state["messages"].append("new-message")
+        state["metadata"]["tags"].append("modified")
+    
+        expected = {
+            "messages": ["initial"],
+            "metadata": {
+                "tags": ["baseline"],
+            },
+        }
+    
+&gt;       assert original == expected
+E       AssertionError: assert {'messages': ... 'modified']}} == {'messages': ...['baseline']}}
+E         
+E         Differing items:
+E         {'metadata': {'tags': ['baseline', 'modified']}} != {'metadata': {'tags': ['baseline']}}
+E         {'messages': ['initial', 'new-message']} != {'messages': ['initial']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+baseline_tests\test_bl07_state_isolation.py:169: AssertionError</failure></testcase><testcase classname="baseline_tests.test_bl07_state_isolation" name="test_bl07_t4_scalar_control" time="0.001" /></testsuite></testsuites>

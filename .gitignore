@@ -15,3 +15,21 @@ node_modules/
 /reproduction/step11_metamorphic_testing/step11_autogen_pr5509/autogen_history/
 /reproduction/step11_metamorphic_testing/step11_autogen_pr6337/autogen_history/
 /reproduction/step11_metamorphic_testing/step11_openai_agents_pr4365/history/
+
+# Upstream checkouts listed in reproduction/upstream-checkouts.md.
+/reproduction/step11_metamorphic_testing/MR_05_CrewAI/crewAI/
+/reproduction/step11_metamorphic_testing/MR_05_CrewAI/crewAI_buggy/
+/reproduction/step11_metamorphic_testing/MR_05_CrewAI/crewAI_fixed/
+/reproduction/step12_methodology_evaluation/EV_01_Haystack/haystack/
+/reproduction/step12_methodology_evaluation/EV_01_Haystack/haystack_buggy/
+/reproduction/step12_methodology_evaluation/EV_01_Haystack/haystack_fixed/
+/reproduction/step12_methodology_evaluation/EV_02_LlamaIndex/llama_buggy/
+/reproduction/step12_methodology_evaluation/EV_02_LlamaIndex/llama_fixed/
+/reproduction/step12_methodology_evaluation/EV_02_LlamaIndex/llama_index/
+/reproduction/step12_methodology_evaluation/EV_03_CrewAI/crewai_buggy/
+/reproduction/step12_methodology_evaluation/EV_03_CrewAI/crewai_fixed/
+/reproduction/step12_methodology_evaluation/EV_04_OpenAI_Agents/agents_buggy/
+/reproduction/step12_methodology_evaluation/EV_04_OpenAI_Agents/agents_fixed/
+/reproduction/step12_methodology_evaluation/EV_04_OpenAI_Agents/openai_agents/
+/reproduction/step12_methodology_evaluation/EV_05_LlamaIndex/llama_buggy/
+/reproduction/step12_methodology_evaluation/EV_05_LlamaIndex/llama_fixed/
